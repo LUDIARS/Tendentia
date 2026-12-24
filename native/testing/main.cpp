@@ -8,6 +8,18 @@
 #include <string>
 #include <system_error>
 
+#if defined(__has_feature)
+#if __has_feature(thread_sanitizer)
+// SQLite の WAL は、共有メモリの見出しを鍵なしで読み、2 つの写しと検査値で書きかけを見分ける。
+// 中途半端に読んでも読み直す作りなので、ここだけは競合として扱わない (sqlite3.c の walIndexTryHdr
+// の説明)
+extern "C" const char* __tsan_default_suppressions();  // NOLINT(bugprone-reserved-identifier)
+extern "C" const char* __tsan_default_suppressions() { // NOLINT(bugprone-reserved-identifier)
+    return "race:walIndexTryHdr\n";
+}
+#endif
+#endif
+
 namespace tendentia::testing {
 namespace {
 

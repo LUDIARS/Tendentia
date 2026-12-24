@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - run: git submodule update --init --depth=1 lib/portus lib/lapilli lib/lorica
         working-directory: .
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-19 libclang-rt-19-dev clang-format-19 libssl-dev ninja-build
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-19 libclang-rt-19-dev llvm-19 clang-format-19 libssl-dev ninja-build
       - name: Check the formatting
         if: matrix.parity
         run: git ls-files '*.cpp' '*.h' | xargs clang-format-19 --dry-run --Werror
