@@ -25,6 +25,7 @@ struct RuntimeConfig {
     std::string host = "127.0.0.1";
     int port = 0;
     std::filesystem::path data_dir;
+    std::filesystem::path web_dir; // 画面のファイル
 };
 
 // root_dir は、相対の TENDENTIA_DATA_DIR の起点 (Excubitor が渡す作業ディレクトリ = リポの直下)

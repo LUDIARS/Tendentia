@@ -11,10 +11,6 @@
 namespace tendentia::crawl {
 namespace {
 
-support::UtcTime current_time() {
-    return std::chrono::floor<std::chrono::milliseconds>(std::chrono::system_clock::now());
-}
-
 std::string failed_sources(const std::vector<SourceFailure>& failures) {
     std::string text = std::to_string(failures.size()) + " source(s) failed: ";
     for (const SourceFailure& failure : failures) {
@@ -31,18 +27,21 @@ CrawlWorker::CrawlWorker(WorkerOptions options)
       thread_([this, database = store::open_database(options_.data_dir)](
                   const std::stop_token& stop) mutable { run(database, stop); }) {}
 
-CrawlWorker::~CrawlWorker() {
+CrawlWorker::~CrawlWorker() { stop(); }
+
+void CrawlWorker::stop() {
     cancel_->store(true);
     thread_.request_stop();
 }
 
 std::optional<std::future<CrawlWorker::Result>> CrawlWorker::request(
     std::optional<std::string> only_source_id) {
-    if (!begin()) return std::nullopt;
     Job job{.only_source_id = std::move(only_source_id), .done = {}};
     std::future<Result> result = job.done.get_future();
     {
         const std::scoped_lock lock(mutex_);
+        if (is_busy_) return std::nullopt;
+        is_busy_ = true;
         job_ = std::move(job);
     }
     wake_.notify_all();
@@ -87,12 +86,21 @@ void CrawlWorker::run(lapilli::sqlite::Database& database, const std::stop_token
             check_schedule(database, stop);
         }
     }
+    refuse_jobs();
+}
+
+// 始める前に止まった頼みを捨てる (待っている側には broken_promise が届く)
+void CrawlWorker::refuse_jobs() {
+    const std::scoped_lock lock(mutex_);
+    is_busy_ = true;
+    job_.reset();
 }
 
 void CrawlWorker::run_job(lapilli::sqlite::Database& database, const std::stop_token& stop,
                           Job job) {
-    Result result = crawl(database, stop,
-                          {.now = current_time(), .only_source_id = std::move(job.only_source_id)});
+    Result result =
+        crawl(database, stop,
+              {.now = support::current_time(), .only_source_id = std::move(job.only_source_id)});
     // 応答を組み立てる側が is_busy() を見るので、結果を渡す前に空ける
     end();
     job.done.set_value(std::move(result));
@@ -100,7 +108,7 @@ void CrawlWorker::run_job(lapilli::sqlite::Database& database, const std::stop_t
 
 void CrawlWorker::check_schedule(lapilli::sqlite::Database& database, const std::stop_token& stop) {
     try {
-        const support::UtcTime now = current_time();
+        const support::UtcTime now = support::current_time();
         const auto config = trend_store::load_crawler_config(database);
         if (!config) return options_.report("crawl failed: " + config.error().message);
         if (!is_crawl_due(*config, trend_store::last_crawled_at(database), now, last_attempt_))

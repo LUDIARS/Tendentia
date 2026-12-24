@@ -166,15 +166,18 @@ TENDENTIA_TEST("受け持つスレッド: 巡回は 1 つずつ。終わる前�
     TENDENTIA_CHECK(first->get().value().ok_count == 1);
     TENDENTIA_CHECK(!worker->is_busy());
 
-    // a1 の次の a2 は 3 秒待つ。その間に worker が壊れても、すぐに終わる
+    // a1 の次の a2 は 3 秒待つ。その間に止めても、すぐに終わる
     const auto begun = std::chrono::steady_clock::now();
     auto second = worker->request(std::nullopt);
     TENDENTIA_CHECK(second.has_value());
     while (store::latest_ok_snapshots(fixture.database, "b1", 9).size() < 2)
         std::this_thread::sleep_for(5ms);
+    worker->stop();
+    TENDENTIA_CHECK(!second->get().has_value());
+    // 止めたあとの頼みは、断られるか、待たずに終わる
+    if (const auto late = worker->request(std::nullopt)) late->wait();
     worker.reset();
     TENDENTIA_CHECK(std::chrono::steady_clock::now() - begun < 2s);
-    TENDENTIA_CHECK(!second->get().has_value());
 }
 
 TENDENTIA_TEST("受け持つスレッド: 時刻が来れば自分で巡回し、失敗した取得元を知らせる") {

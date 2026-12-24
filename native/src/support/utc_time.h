@@ -10,6 +10,7 @@ namespace tendentia::support {
 
 using UtcTime = std::chrono::sys_time<std::chrono::milliseconds>;
 
+[[nodiscard]] UtcTime current_time();
 [[nodiscard]] std::string iso_text(UtcTime time); // "2026-10-14T09:00:00.000Z"
 [[nodiscard]] std::optional<UtcTime> time_from_iso(std::string_view text); // 読めなければ nullopt
 [[nodiscard]] std::string iso_date(std::chrono::sys_days day);             // "2026-10-14"

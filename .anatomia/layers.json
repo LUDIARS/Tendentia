@@ -34,6 +34,10 @@
       "layer": "presentation"
     },
     {
+      "glob": "native/src/access/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "native/src/app/*",
       "layer": "application"
     },

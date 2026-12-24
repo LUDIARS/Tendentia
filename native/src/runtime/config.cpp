@@ -50,6 +50,8 @@ support::Expected<RuntimeConfig> read_runtime_config(const support::EnvironmentL
     if (data_dir.empty()) data_dir = "data";
     config.data_dir = (root_dir / support::path_from_utf8(data_dir)).lexically_normal();
 
+    config.web_dir = root_dir / "dist" / "web";
+
     const std::string role = trimmed(environment("TENDENTIA_ROLE"));
     if (role == "viewer") {
         config.role = Role::Viewer;
