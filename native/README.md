@@ -19,6 +19,8 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 | `src/store/` | `tendentia.db` を開き、表をそろえる |
 | `src/trend/` | 比較キー、順位の動き、注目、興味、マップ、設定の形、応答の JSON。DB は知らない |
 | `src/trend_store/` | 取得の記録、設定、開いた記録の読み書きと、一覧と傾向の組み立て |
+| `src/trend_source/` | 取得元 7 種類の応答を一覧にする。通信は差し替えられる |
+| `src/crawl/` | 巡回 1 回分、サイトごとの間隔、巡回を受け持つスレッド |
 | `src/runtime/` | 起動の設定 |
 | `src/app/` | HTTP の経路の表と `main()` |
 | `tests/`、`testing/` | 単体テストと、その枠 |
