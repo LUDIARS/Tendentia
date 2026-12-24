@@ -50,6 +50,13 @@ export const PUBLIC = [
   write('POST', `${API}/click`, clickOf(), { origin: PUBLIC_ORIGIN }),
   write('POST', `${API}/click`, clickOf(), { origin: 'https://evil.example' }),
   write('PUT', `${API}/interest`, {}, {}),
+  write('POST', '/api/session/logout', {}, { origin: PUBLIC_ORIGIN }),
+  write('POST', '/api/session/logout', {}),
+  write('POST', '/api/session/login/start', {}, { origin: PUBLIC_ORIGIN }),
+  write('POST', '/api/session/login/complete', {}, { origin: PUBLIC_ORIGIN }),
+  write('POST', '/api/session/login/cancel', {}, { origin: PUBLIC_ORIGIN }),
+  write('POST', '/api/session/login/cancel', { nonce: 'n'.repeat(43) }, { origin: PUBLIC_ORIGIN }),
+  write('POST', '/api/session/unknown', {}, { origin: PUBLIC_ORIGIN }),
 ].map((request) => ({ ...request, headers: { ...request.headers, host: PUBLIC_HOST } }));
 
 /** 知らない名前で来た要求 (DNS rebinding)。/health のほかは断る。 */

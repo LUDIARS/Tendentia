@@ -15,7 +15,7 @@ import { rowsOf, seed, shapeOf } from './lib/seed.mjs';
 const { values: args } = parseArgs({ options: { native: { type: 'string' } } });
 assert(args.native, '--native <tendentia-server> が要ります');
 
-const COMPARED_HEADERS = ['content-type', 'cache-control'];
+const COMPARED_HEADERS = ['content-type', 'cache-control', 'set-cookie'];
 
 // fetch は Host を選べないので、node:http で送る
 async function answer(edition, { method, path, headers, body }) {

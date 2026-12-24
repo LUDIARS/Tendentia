@@ -1,6 +1,7 @@
 // Domain: service-runtime
 #include "access/gate.h"
 #include "app/service.h"
+#include "app/session_api.h"
 #include "app/sync_export_route.h"
 #include "app/trend_api.h"
 #include "app/view_cache.h"
@@ -15,6 +16,7 @@
 #include <portus/json.hpp>
 #include <portus/net.hpp>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <fstream>
@@ -61,6 +63,7 @@ public:
                                             .run_personal = std::move(run_personal)});
         std::vector<portus::RouteDef> routes = trend_->routes();
         routes.push_back(app::sync_export_route(pool_, gate_));
+        std::ranges::move(app::session_routes(gate_, nullptr), std::back_inserter(routes));
         const portus::HttpServerOptions options =
             app::http_options({.version = "9.8.7",
                                .web_dir = folder_.path() / "web",

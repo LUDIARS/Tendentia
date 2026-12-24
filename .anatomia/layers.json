@@ -62,6 +62,10 @@
       "layer": "domain-logic"
     },
     {
+      "glob": "native/src/login/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "native/src/replica/*",
       "layer": "application"
     },

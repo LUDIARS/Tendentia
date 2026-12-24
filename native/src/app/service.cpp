@@ -4,8 +4,6 @@
 #include "app/pages.h"
 #include "app/reply.h"
 
-#include <portus/http_cookie.hpp>
-
 #include <utility>
 
 namespace tendentia::app {
@@ -19,18 +17,6 @@ constexpr std::size_t kWorkerThreads = 8;
 constexpr int kForbidden = 403;
 constexpr int kNotFound = 404;
 constexpr int kInternalError = 500;
-
-// ログインの口はまだ無い (P6)。cookie を持って来た人を、名無しの人として扱わない
-Reply session_reply(portus::RequestContext& request) {
-    const auto cookie = portus::get_cookie(request.headers, access::kSessionCookie);
-    Json session =
-        Json::object({{"loginAvailable", false}, {"cernereUrl", Json()}, {"user", Json()}});
-    const bool is_attempt = cookie && !cookie->empty();
-    if (is_attempt) session.set("error", "ログインをやり直してください");
-    Reply reply = json_reply(session, is_attempt ? kForbidden : 200);
-    reply.headers.emplace_back("cache-control", "no-store");
-    return reply;
-}
 
 } // namespace
 
@@ -51,7 +37,6 @@ portus::HttpServerOptions http_options(ServiceOptions options, const portus::Log
         Json::object({{"ok", true}, {"service", "tendentia"}, {"version", options.version}});
     http.routes.emplace_back("GET", "/health",
                              [health](portus::RequestContext&) { return json_reply(health); });
-    http.routes.emplace_back("GET", "/api/session", session_reply);
     for (portus::RouteDef& route : options.api_routes) http.routes.push_back(std::move(route));
     http.routes.emplace_back(
         "GET", "/{rest:*}",
