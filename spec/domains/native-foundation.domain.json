@@ -1,0 +1,28 @@
+{
+  "name": "native-foundation",
+  "description": "C++ 版の土台。失敗の型、環境変数とパスの扱い、テストの枠、Node 版との見比べ、ビルドの設定と CI を持つ。Tendentia の機能の決まりは持たない。",
+  "presetRules": [],
+  "templateRules": [],
+  "membership": [
+    {
+      "pathPattern": "^native/(?:src/support|tests/support|testing|parity|cmake)/(?:.*/)?[^/]+$"
+    },
+    {
+      "pathPattern": "^native/[^/]+$"
+    },
+    {
+      "pathPattern": "^native/src/[^/]+/CMakeLists\\.txt$"
+    },
+    {
+      "pathPattern": "^\\.github/workflows/native\\.yml$"
+    },
+    {
+      "pathPattern": "^\\.gitmodules$"
+    }
+  ],
+  "specRefs": [
+    "spec/plan/cpp-port.md#決めたこと",
+    "spec/plan/cpp-port.md#確かめ方"
+  ],
+  "rationale": "どのドメインからも使う最下層。機能のドメインに入れると依存の向きが逆になる。"
+}

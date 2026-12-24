@@ -34,6 +34,26 @@
       "layer": "presentation"
     },
     {
+      "glob": "native/src/app/*",
+      "layer": "application"
+    },
+    {
+      "glob": "native/src/runtime/*",
+      "layer": "infrastructure"
+    },
+    {
+      "glob": "native/src/store/*",
+      "layer": "infrastructure"
+    },
+    {
+      "glob": "native/src/support/*",
+      "layer": "infrastructure"
+    },
+    {
+      "glob": "native/testing/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "scripts/*",
       "layer": "infrastructure"
     },

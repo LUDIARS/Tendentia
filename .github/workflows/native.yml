@@ -1,0 +1,83 @@
+# C++ 版 (native/) のビルド、単体テスト、Node 版との見比べ
+name: native
+
+on:
+  push:
+    branches: [main, feat/cpp-native]
+    paths: &native ['native/**', 'src/**', 'lib/**', '.gitmodules', 'package-lock.json', '.github/workflows/native.yml']
+  pull_request:
+    paths: *native
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    name: linux (${{ matrix.compiler }}, ${{ matrix.preset }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { compiler: clang-19, preset: verify, parity: true }
+          - { compiler: clang-19, preset: asan-ubsan }
+          - { compiler: clang-19, preset: tsan }
+          - { compiler: gcc-13, preset: verify }
+    env:
+      CC: ${{ matrix.compiler }}
+      CXX: ${{ matrix.compiler == 'gcc-13' && 'g++-13' || 'clang++-19' }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init --depth=1 lib/portus lib/lapilli lib/lorica
+        working-directory: .
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-19 libclang-rt-19-dev clang-format-19 libssl-dev ninja-build
+      - name: Check the formatting
+        if: matrix.parity
+        run: git ls-files '*.cpp' '*.h' | xargs clang-format-19 --dry-run --Werror
+      # ランナーの既定 (アドレス空間の乱数化が強い) だと、TSan が起動時に落ちる
+      - if: matrix.preset == 'tsan'
+        run: sudo sysctl vm.mmap_rnd_bits=28
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - run: ctest --preset ${{ matrix.preset }}
+      - uses: actions/setup-node@v4
+        if: matrix.parity
+        with:
+          node-version: 24
+      - name: Compare with the Node edition
+        if: matrix.parity
+        run: |
+          npm ci --prefix ..
+          node parity/run.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
+
+  windows:
+    name: windows (msvc)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: cmd
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git submodule update --init --depth=1 lib/portus lib/lapilli lib/lorica
+        working-directory: .
+      - name: Build and test
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          cmake --preset verify -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl || exit /b 1
+          cmake --build --preset verify -- -k 0 || exit /b 1
+          ctest --preset verify || exit /b 1
