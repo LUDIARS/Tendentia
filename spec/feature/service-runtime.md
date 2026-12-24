@@ -59,4 +59,5 @@ runtime-config に書き、Excubitor が `EXCUBITOR_SERVICE_CONFIG_JSON` で渡�
 - 待受は 127.0.0.1。API は同一端末判定 (接続元が同じ端末で、Host が自分の名前、Origin が一致) で守る。
 - ポート番号はコードに既定値を持たない (catalog が正本)。
 - 個人データ (開いた記録・興味の設定) は `data/tendentia.db` に閉じ、外へ送らない。
-- LLM は使わない (2026-10-14 に AI 要約と Claude Code CLI の呼び出しを廃止)。
+- 今の Node 版は LLM を使わない (2026-10-14 に AI 要約と Claude Code CLI の呼び出しを廃止)。C++ 版で足すトレンド解析は、理由と背景の文章に
+  限って使う (`spec/plan/cpp-port.md`)。

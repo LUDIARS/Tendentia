@@ -8,3 +8,4 @@ data/
 .anatomia/*
 !.anatomia/layers.json
 data-viewer/
+native/build/

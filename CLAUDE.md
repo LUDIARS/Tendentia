@@ -15,7 +15,8 @@ LUDIARS 短縮コード: **Td**。トレンドの集積とトレンドマップ�
 - 常駐は事前ビルド (`npm run build`) した `node dist/server.js`。tsx は使わない (2026-10-14 neco)。テストは Node 24+ の
   型除去で `node --test` が `.ts` を直接読む。相対 import は `.ts` 拡張子で書き、型だけの import は `import type`。
   enum・引数プロパティ (`constructor(private x)`) など消せない構文は使わない (tsconfig の `erasableSyntaxOnly` で検出)。
-- LLM は使わない (注目は決まったルールで選ぶ)。
+- LLM は、トレンド解析の理由と背景の文章に限って使う (`spec/plan/cpp-port.md`)。巡回、注目、数字、予測には使わない (決まったルールと式で出す)。
+- C++ 版は `native/` (移植中。本番は Node 版)。書き方は AIFormat の `cpp/RULE_CODE_CPP.md`、作業用の枝は `feat/cpp-native`。
 - 個人データ (開いた記録・興味の設定) は `data/tendentia.db` に閉じる。
 - 表を変えたら `scripts/site/data-bundle.mjs` の `SCHEMA_SQL` も合わせる (一致はテストで確かめる)。
 - 新しいファイルは `spec/domains/*.domain.json` のどれかの `membership` に入れる (pathPattern は `(^|/)` で書く)。

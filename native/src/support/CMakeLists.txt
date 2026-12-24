@@ -1,0 +1,5 @@
+tendentia_add_unit(support
+  SOURCES environment.cpp path_text.cpp
+  LINK portus::portus)
+tendentia_add_test(support expected)
+tendentia_add_test(support support_concepts)
