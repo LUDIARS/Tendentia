@@ -15,9 +15,12 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 
 | 場所 | 中身 |
 |---|---|
-| `src/support/` | 失敗の型、環境変数、パス |
+| `src/support/` | 失敗の型、環境変数、パス、時刻 |
 | `src/store/` | `tendentia.db` を開き、表をそろえる |
+| `src/trend/` | 比較キー、順位の動き、注目、興味、マップ、設定の形、応答の JSON。DB は知らない |
+| `src/trend_store/` | 取得の記録、設定、開いた記録の読み書きと、一覧と傾向の組み立て |
 | `src/runtime/` | 起動の設定 |
 | `src/app/` | HTTP の経路の表と `main()` |
 | `tests/`、`testing/` | 単体テストと、その枠 |
+| `tools/` | Unicode の記号の表と、Node 版を動かして作る見本 (`tests/*/golden/`) の作り直し |
 | `parity/` | Node 版と並べて動かし、DB と応答を比べる (`node parity/run.mjs --native <tendentia-server>`、先にリポの直下で `npm ci`) |
