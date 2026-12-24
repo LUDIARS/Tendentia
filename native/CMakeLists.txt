@@ -23,6 +23,7 @@ add_subdirectory(src/trend_store)
 add_subdirectory(src/trend_source)
 add_subdirectory(src/crawl)
 add_subdirectory(src/access)
+add_subdirectory(src/replica)
 add_subdirectory(src/runtime)
 add_subdirectory(src/app)
 

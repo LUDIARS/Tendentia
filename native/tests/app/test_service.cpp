@@ -1,6 +1,7 @@
 // Domain: service-runtime
 #include "access/gate.h"
 #include "app/service.h"
+#include "app/sync_export_route.h"
 #include "app/trend_api.h"
 #include "app/view_cache.h"
 #include "crawl/crawl_worker.h"
@@ -58,11 +59,13 @@ public:
                                             .gate = gate_,
                                             .crawler = crawler_ ? &*crawler_ : nullptr,
                                             .run_personal = std::move(run_personal)});
+        std::vector<portus::RouteDef> routes = trend_->routes();
+        routes.push_back(app::sync_export_route(pool_, gate_));
         const portus::HttpServerOptions options =
             app::http_options({.version = "9.8.7",
                                .web_dir = folder_.path() / "web",
                                .gate = gate_,
-                               .trend = *trend_},
+                               .api_routes = std::move(routes)},
                               portus::Logger());
         router_.emplace(options.routes, options.routing);
         http_.emplace(loop_.loop(), options);
@@ -263,6 +266,18 @@ TENDENTIA_TEST("ログインした人: 自分の好みと記録だけで作っ�
         !(Json::parse(send("GET", "map", "b").body).at("map").at("prefs") == Json::parse(prefs)));
     is_confirmed = false;
     TENDENTIA_CHECK(send("GET", "map", "a").status == 503);
+}
+
+TENDENTIA_TEST("書き出し口: 位置の誤りは 400、知らない名前からは 403") {
+    RunningService service(local_gate(), two_topics);
+    TENDENTIA_CHECK(service.send("POST", "/api/trend-crawler/refresh").status == 200);
+    TENDENTIA_CHECK(service.get("/api/sync/export").at("snapshots").items().size() == 2);
+    TENDENTIA_CHECK(service.get("/api/sync/export?after=1").at("snapshots").items().size() == 1);
+    for (const char* wrong : {"-1", "x", "1.5", "1e300"}) {
+        TENDENTIA_CHECK(
+            service.send("GET", std::string("/api/sync/export?after=") + wrong).status == 400);
+    }
+    TENDENTIA_CHECK(service.send_to("rebind.example", "GET", "/api/sync/export").status == 403);
 }
 
 TENDENTIA_TEST("ログインの口が無いとき、cookie を持って来た人を名無しとして扱わない") {

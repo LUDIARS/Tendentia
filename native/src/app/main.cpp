@@ -6,8 +6,10 @@
 #include "access/entrance.h"
 #include "access/gate.h"
 #include "app/service.h"
+#include "app/sync_export_route.h"
 #include "app/trend_api.h"
 #include "crawl/crawl_worker.h"
+#include "replica/puller.h"
 #include "runtime/config.h"
 #include "store/connection_pool.h"
 #include "store/database.h"
@@ -27,6 +29,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -74,6 +77,23 @@ crawl::WorkerOptions crawler_options(const std::filesystem::path& data_dir,
     return options;
 }
 
+// 本社 (collector) からの写し
+replica::PullerOptions puller_options(const runtime::RuntimeConfig& config,
+                                      const portus::Logger& log) {
+    replica::PullerOptions options;
+    options.data_dir = config.data_dir;
+    options.upstream_url = config.upstream_url.value_or("");
+    options.report = [log](const support::Expected<replica::PullResult>& result) {
+        if (!result) {
+            log.warn("replication failed: " + result.error().message);
+        } else if (result->applied.snapshots > 0) {
+            log.info("replicated " + std::to_string(result->applied.snapshots) + " snapshots / " +
+                     std::to_string(result->applied.items) + " items");
+        }
+    };
+    return options;
+}
+
 int serve(const portus::Logger& log) {
     const auto config =
         runtime::read_runtime_config(support::read_environment, std::filesystem::current_path());
@@ -90,17 +110,24 @@ int serve(const portus::Logger& log) {
     store::ConnectionPool database(config->data_dir);
     (void)database.borrow(); // 表をそろえる。開けなければ、ここで止まる
     std::optional<crawl::CrawlWorker> crawler;
-    if (!is_viewer) crawler.emplace(crawler_options(config->data_dir, log));
+    std::optional<replica::ReplicaPuller> puller;
+    if (is_viewer) {
+        puller.emplace(puller_options(*config, log));
+    } else {
+        crawler.emplace(crawler_options(config->data_dir, log));
+    }
     app::TrendApi trend({.database = database,
                          .gate = *gate,
                          .crawler = crawler ? &*crawler : nullptr,
                          .run_personal = {}});
+    std::vector<portus::RouteDef> api_routes = trend.routes();
+    if (!is_viewer) api_routes.push_back(app::sync_export_route(database, *gate));
 
     portus::EventLoop loop;
     portus::HttpServer http(loop, app::http_options({.version = TENDENTIA_APP_VERSION,
                                                      .web_dir = config->web_dir,
                                                      .gate = *gate,
-                                                     .trend = trend},
+                                                     .api_routes = std::move(api_routes)},
                                                     log));
     const portus::StopSignal stop(loop, [&](portus::StopReason reason) {
         log.info(std::string("stopping (") + portus::stop_reason_name(reason) + ")");

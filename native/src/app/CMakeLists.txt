@@ -1,6 +1,6 @@
 tendentia_add_unit(app
-  SOURCES pages.cpp reply.cpp service.cpp trend_api.cpp view_cache.cpp
-  LINK tendentia_access tendentia_crawl tendentia_runtime tendentia_store tendentia_trend tendentia_trend_store)
+  SOURCES pages.cpp reply.cpp service.cpp sync_export_route.cpp trend_api.cpp view_cache.cpp
+  LINK tendentia_access tendentia_crawl tendentia_replica tendentia_runtime tendentia_store tendentia_trend tendentia_trend_store)
 tendentia_add_test(app service)
 
 add_executable(tendentia_server main.cpp)

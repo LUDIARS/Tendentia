@@ -12,6 +12,7 @@ const write = (method, path, body, headers = {}) =>
 
 const reads = [
   '/health', '/', '/index.html', '/unknown/page', '/api/unknown', '/api/session', `${API}`, `${API}/unknown`,
+  '/api/sync/export', '/api/sync/export?after=20', '/api/sync/export?after=-1', '/api/sync/export?after=x', '/api/sync/export?after=',
   ...['access', 'tendency', 'config', 'overview', 'map', 'interest'].map((name) => `${API}/${name}`),
 ];
 const clickOf = (extra = {}) => ({ key: '見本まつり', genre: 'game', sourceId: 'game-a', title: '見本まつり', ...extra });

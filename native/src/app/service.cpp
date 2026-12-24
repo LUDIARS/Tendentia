@@ -34,7 +34,7 @@ Reply session_reply(portus::RequestContext& request) {
 
 } // namespace
 
-portus::HttpServerOptions http_options(const ServiceOptions& options, const portus::Logger& log) {
+portus::HttpServerOptions http_options(ServiceOptions options, const portus::Logger& log) {
     portus::HttpServerOptions http;
     http.log = log;
     http.worker_threads = kWorkerThreads;
@@ -52,7 +52,7 @@ portus::HttpServerOptions http_options(const ServiceOptions& options, const port
     http.routes.emplace_back("GET", "/health",
                              [health](portus::RequestContext&) { return json_reply(health); });
     http.routes.emplace_back("GET", "/api/session", session_reply);
-    for (portus::RouteDef& route : options.trend.routes()) http.routes.push_back(std::move(route));
+    for (portus::RouteDef& route : options.api_routes) http.routes.push_back(std::move(route));
     http.routes.emplace_back(
         "GET", "/{rest:*}",
         [&gate = options.gate, web_dir = options.web_dir](portus::RequestContext& request) {
