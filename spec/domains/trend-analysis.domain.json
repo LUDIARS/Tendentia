@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:analysis|audience|grok|research)/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:analysis|audience|grok|research|x_sample)/[^/]+\\.(?:cpp|h)$"
     }
   ],
   "specRefs": [
@@ -37,6 +37,12 @@
     "spec/feature/trend-audience.md#年代の構成",
     "spec/feature/trend-audience.md#声を出した人と目にした人",
     "spec/feature/trend-audience.md#幅と信頼度",
-    "spec/feature/trend-audience.md#制約"
+    "spec/feature/trend-audience.md#制約",
+    "spec/feature/x-sample.md#目的",
+    "spec/feature/x-sample.md#入切と上限額",
+    "spec/feature/x-sample.md#取るもの",
+    "spec/feature/x-sample.md#プロフィールの読み方",
+    "spec/feature/x-sample.md#失敗したとき",
+    "spec/feature/x-sample.md#制約"
   ]
 }

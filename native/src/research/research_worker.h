@@ -62,8 +62,9 @@ struct ResearchState {
     std::string grok_problem;     // Grok に頼めない理由。頼めるなら空
     bool is_grok_stopped = false; // 続けて失敗したので、今日はもう頼まない
     bool is_writer_stopped = false;
-    std::vector<RunRecord> recent;                         // 新しい順に 10 件
-    std::map<std::string, std::vector<ContextNote>> notes; // 最新の日の、話題ごとの文
+    std::vector<RunRecord> recent;                              // 新しい順に 10 件
+    std::map<std::string, std::vector<ContextNote>> notes;      // 最新の日の、話題ごとの文
+    std::map<std::string, std::vector<std::string>> population; // 話題ごとの、母数の手がかり
 };
 class ResearchBoard {
 public:

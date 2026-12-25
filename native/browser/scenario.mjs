@@ -91,6 +91,14 @@ async function checkOutlook(page) {
   await click(page, '[data-save-research]');
   await until(page, '保存の知らせ', ...says('#researchStatus', '保存しました'));
   assert.equal(await page.run(() => document.querySelector('[data-research-cap="T-6"]').value), '4');
+  assert.equal(await page.run(() => document.getElementById('xEnabled').checked), false); // X も、はじめは「切」
+  await write(page, '[data-x-amount="topicsPerDay"]', '21');
+  await click(page, '[data-save-x]');
+  await until(page, '量の範囲の知らせ', ...says('#xStatus', '0〜20 の整数'));
+  await write(page, '[data-x-amount="topicsPerDay"]', '1');
+  await click(page, '[data-save-x]');
+  await until(page, 'X の設定の保存', ...says('#xStatus', '保存しました'));
+  assert.equal(await page.run(() => document.querySelector('[data-x-amount="topicsPerDay"]').value), '1');
   await click(page, '[data-mode="list"]');
 }
 

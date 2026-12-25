@@ -125,6 +125,18 @@ async function saveResearch() {
   }
 }
 
+async function saveX() {
+  const cap = by('xCap').value;
+  const amounts = [...document.querySelectorAll('[data-x-amount]')].map(({ dataset, value }) => [dataset.xAmount, Number(value)]);
+  const settings = { enabled: by('xEnabled').checked, monthlyCapDollars: cap === '' ? null : Number(cap), ...Object.fromEntries(amounts) };
+  try {
+    put(by('xForm'), await send('PUT', '/screen/outlook/x', settings));
+    say('xStatus', '保存しました');
+  } catch (error) {
+    say('xStatus', `保存失敗: ${textOf(error)}`);
+  }
+}
+
 const leaving = new AbortController();
 window.addEventListener('pagehide', () => leaving.abort());
 async function changeAccount(button, task) {
@@ -147,6 +159,7 @@ const onClick = {
   rename: () => loadMap({ renaming: 1 }),
   renameSave: renameMap,
   saveResearch,
+  saveX,
   saveKeywords: () => savePrefs((prefs) => ({ ...prefs, keywords: keywordsIn(by('mapKeywords').value) })),
   listGenre: ({ dataset }) => { listGenre = dataset.listGenre; return loadList(); },
   more: (button) => {

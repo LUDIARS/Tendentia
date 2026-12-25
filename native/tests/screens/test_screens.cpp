@@ -306,9 +306,10 @@ TENDENTIA_TEST("傾向と枠の画面: 記録が無ければ案内を出し、�
 }
 
 TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せない予測は数を書かずに理由を出す") {
-    TENDENTIA_CHECK(outlook_screen({.outlook = nullptr, .research = nullptr, .source_names = {}})
-                        .str()
-                        .contains("まだありません"));
+    TENDENTIA_CHECK(
+        outlook_screen({.outlook = nullptr, .research = nullptr, .x = nullptr, .source_names = {}})
+            .str()
+            .contains("まだありません"));
     analysis::Outlook outlook;
     outlook.day = analysis::day_from_text("2026-12-25").value();
     outlook.stay_shortage = "過去の話題が 3 件で、30 件に足りない";
@@ -356,10 +357,21 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
                                               .reason = {},
                                               .kept = 2,
                                               .dropped = 5}},
-                                  .notes = {{"星空", {{.text = "<i>発表", .evidence = {1, 2}}}}}};
+                                  .notes = {{"星空", {{.text = "<i>発表", .evidence = {1, 2}}}}},
+                                  .population = {{"星空", {"<b>会員: 12.5万人 (架空市)"}}}};
+    x_sample::XState x;
+    x.problem = "X はまだつながっていません (鍵が無い)";
+    x.spent = 1'505'000;
+    x_sample::TopicEstimate& estimate = x.topics["星空"];
+    estimate.counts = {.last_day = 1'200, .day_before = 300};
+    estimate.sampled_people = 100;
+    estimate.age_shortage = "年代を書いた人が 20 人で、30 人に足りない";
+    estimate.groups = {
+        {.group = x_sample::Group::Gamer, .lift = {.value = 2.14, .low = 1.5, .high = 3}}};
+    estimate.speaking = {.value = 900, .low = 604, .high = 1'200};
     const std::string html =
         outlook_screen(
-            {.outlook = &outlook, .research = &state, .source_names = {{"wiki", "百科"}}})
+            {.outlook = &outlook, .research = &state, .x = &x, .source_names = {{"wiki", "百科"}}})
             .str();
     TENDENTIA_CHECK(html.contains("&lt;i&gt;発表 <span class=\"muted\">[1][2]"));
     TENDENTIA_CHECK(html.contains("Grok の仕事は止まっています: 合言葉が無い"));
@@ -373,6 +385,13 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
     TENDENTIA_CHECK(html.contains("きっかけの候補: 発売 (3 媒体)。12/24 12:00 ごろから広がった"));
     TENDENTIA_CHECK(html.contains("&lt;b&gt;発売 <span class=\"muted\">架空新聞・12/24 12:00"));
     TENDENTIA_CHECK(html.contains("30 件に足りない"));
+    TENDENTIA_CHECK(
+        html.contains("24 時間で 1,200 件 (その前は 300 件)。声を出した人: 600人〜1,200人"));
+    TENDENTIA_CHECK(html.contains("年代の差はまだ出せない: 年代を書いた人が 20 人で"));
+    TENDENTIA_CHECK(html.contains("ゲームをする人: ふだんの 2.1 倍 (1.5〜3.0)"));
+    TENDENTIA_CHECK(html.contains("<li>&lt;b&gt;会員: 12.5万人 (架空市)</li>"));
+    TENDENTIA_CHECK(html.contains("X はまだつながっていません (鍵が無い)") &&
+                    html.contains("今月使った額は 1.50 ドル、この量で 30 日取ると約 128.13 ドル"));
     TENDENTIA_CHECK(
         html.contains("ゲームをする人で、X も使う人</p>")); // 話題の分野の、刺さりうる人
     TENDENTIA_CHECK(html.contains("趣味で本を読む人で、X も使う人</h3>") &&

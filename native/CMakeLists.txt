@@ -32,6 +32,7 @@ add_subdirectory(src/research)
 add_subdirectory(src/runtime)
 add_subdirectory(src/screens)
 add_subdirectory(src/transfer)
+add_subdirectory(src/x_sample)
 add_subdirectory(src/app)
 
 ludiars_cxx_check_targets(PREFIX tendentia_ MODE WARNING)

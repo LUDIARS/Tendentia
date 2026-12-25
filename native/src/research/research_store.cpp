@@ -2,8 +2,10 @@
 #include "research/research_store.h"
 
 #include "analysis/analysis_store.h"
+#include "x_sample/x_store.h"
 
 #include <algorithm>
+#include <format>
 #include <optional>
 #include <utility>
 
@@ -51,7 +53,10 @@ CREATE TABLE IF NOT EXISTS analysis_notes (
 
 } // namespace
 
-void ensure_research_tables(Database& analysis) { analysis.exec(kTables); }
+void ensure_research_tables(Database& analysis) {
+    analysis.exec(kTables);
+    x_sample::ensure_x_tables(analysis); // T-7 は、標本を取った話題だけに頼む
+}
 
 ResearchSettings load_settings(Database& analysis) {
     std::optional<std::string> text;
@@ -205,6 +210,26 @@ std::vector<Miss> misses_on(Database& analysis, analysis::TrendDay day) {
                               .is_listed = row.column_int64(4) != 0});
         });
     return misses;
+}
+
+std::map<std::string, std::vector<std::string>> population_sources(Database& analysis,
+                                                                   analysis::TrendDay from) {
+    std::map<std::string, std::vector<std::string>> sources;
+    analysis
+        .prepare(
+            "SELECT r.subject, w.row FROM research_rows w JOIN research_runs r ON r.id = w.run_id "
+            "WHERE r.job = ? AND r.finished_on >= ? ORDER BY w.run_id, w.number")
+        .bind_all(grok::job_id(grok::Job::Population), day_text(from))
+        .for_each([&](const Statement& row) {
+            const Json source = Json::parse(row.column_text(1));
+            const auto part = [&](const char* name) { return source.at(name).as_string(); };
+            std::string text = std::format("{}: {}{} ({}、{}", part("scope"), part("value"),
+                                           part("unit"), part("group"), part("region"));
+            for (const char* name : {"period", "publisher"})
+                if (!part(name).empty()) text += "、" + part(name);
+            sources[row.column_text(0)].push_back(text + ")");
+        });
+    return sources;
 }
 
 void prune_research_before(Database& analysis, analysis::TrendDay day) {

@@ -2,6 +2,7 @@
 #include "research/desk.h"
 
 #include "research/answer_check.h"
+#include "x_sample/x_store.h"
 
 #include <portus/json.hpp>
 
@@ -167,8 +168,15 @@ Progress work_once(Database& analysis, const analysis::Outlook* outlook, const D
     const std::vector<RunRecord> runs = runs_since(analysis, japan_date(now) - kPlanMemory);
     const std::vector<Miss> misses =
         outlook == nullptr ? std::vector<Miss>() : misses_on(analysis, outlook->day);
-    const PlanView input{
-        .settings = settings, .runs = runs, .outlook = outlook, .misses = misses, .now = now};
+    const std::vector<std::string> sampled = outlook == nullptr
+                                                 ? std::vector<std::string>()
+                                                 : x_sample::sampled_topics(analysis, outlook->day);
+    const PlanView input{.settings = settings,
+                         .runs = runs,
+                         .outlook = outlook,
+                         .misses = misses,
+                         .sampled = sampled,
+                         .now = now};
     if (const std::optional<PlannedJob> planned = next_job(input))
         return ask_grok(analysis, outlook, *planned, tools);
     if (const analysis::TopicOutlook* topic = next_topic_to_write(input))

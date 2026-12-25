@@ -75,7 +75,8 @@ ResearchState ResearchBoard::read(support::UtcTime now) const {
                         .is_grok_stopped = is_stopped_today(runs, false, today),
                         .is_writer_stopped = is_stopped_today(runs, true, today),
                         .recent = {},
-                        .notes = {}};
+                        .notes = {},
+                        .population = population_sources(analysis, today - std::chrono::days(3))};
     if (const std::optional<analysis::TrendDay> day = analysis::last_day(analysis))
         state.notes = notes_on(analysis, *day);
     std::ranges::reverse(runs);

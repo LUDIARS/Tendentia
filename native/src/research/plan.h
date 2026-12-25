@@ -24,6 +24,7 @@ struct PlanView {
     std::span<const RunRecord> runs; // 直近 40 日分。古い順
     const analysis::Outlook* outlook = nullptr;
     std::span<const Miss> misses;
+    std::span<const std::string> sampled; // 今日 X の標本を取った話題のキー
     support::UtcTime now{};
 };
 inline constexpr std::chrono::days kPlanMemory{40};

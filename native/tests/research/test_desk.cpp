@@ -3,8 +3,10 @@
 #include "analysis/cause_store.h"
 #include "research/desk.h"
 #include "testing.h"
+#include "x_sample/x_store.h"
 
 #include <chrono>
+#include <format>
 #include <fstream>
 #include <functional>
 #include <map>
@@ -161,6 +163,30 @@ TENDENTIA_TEST("机: 広がりの大きい話題から理由を調べ、ペー�
     TENDENTIA_CHECK(fixture.step() == Progress::Idle);
 }
 
+TENDENTIA_TEST(
+    "机: 母数の手がかりは、X の標本を取った話題だけに頼み、ページに値のある資料だけを残す") {
+    Fixture fixture;
+    fixture.enable(Job::Population);
+    TENDENTIA_CHECK(fixture.step() == Progress::Idle);
+    x_sample::add_tally(fixture.analysis, fixture.day, "架空祭り", {});
+    const auto source = [](const char* value, const char* page) {
+        return std::format(
+            R"({{"scope":"祭りの来場者","measure":"来場者数","value":"{}","unit":"万人",)"
+            R"("group":"全体","region":"日本","sample_size":"","period":"2025年",)"
+            R"("publisher":"架空市","url":"https://n.example/{}"}})",
+            value, page);
+    };
+    fixture.grok.answer = R"({"sources":[)" + source("12.5", "1") + "," + source("99", "1") + "]}";
+    fixture.pages["https://n.example/1"] = "来場者数は 12.5 万人でした";
+    TENDENTIA_CHECK(fixture.step() == Progress::Worked);
+    TENDENTIA_CHECK_TEXT(fixture.grok.asked.front().at("topic").as_string(), "架空祭り");
+    TENDENTIA_CHECK_TEXT(fixture.grok.asked.front().at("genre").as_string(), "総合 (検索・閲覧)");
+    TENDENTIA_CHECK(fixture.runs().front().kept == 1 && fixture.runs().front().dropped == 1);
+    TENDENTIA_CHECK_TEXT(population_sources(fixture.analysis, fixture.day).at("架空祭り").front(),
+                         "祭りの来場者: 12.5万人 (全体、日本、2025年、架空市)");
+    TENDENTIA_CHECK(fixture.step() == Progress::Idle);
+}
+
 TENDENTIA_TEST("机: 続けて 3 回失敗すると、その日は Grok を呼ばず、次の日にまた始める") {
     Fixture fixture;
     fixture.enable(Job::Daily);
@@ -188,7 +214,8 @@ TENDENTIA_TEST("予定: 定期の仕事は決めた時刻から 1 回だけ頼�
     ResearchSettings settings = default_settings();
     std::vector<RunRecord> runs;
     const auto next = [&](const char* time) {
-        return next_job({.settings = settings, .runs = runs, .misses = {}, .now = at(time)});
+        return next_job(
+            {.settings = settings, .runs = runs, .misses = {}, .sampled = {}, .now = at(time)});
     };
     settings.jobs.at(static_cast<std::size_t>(Job::Daily)).is_enabled = true;
     TENDENTIA_CHECK(!next("2026-12-24T22:04:00.000Z")); // 7:04
