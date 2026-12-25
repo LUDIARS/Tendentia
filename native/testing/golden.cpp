@@ -1,13 +1,13 @@
 // Domain: native-foundation
 #include "golden.h"
 
+#include "support/file_text.h"
 #include "support/path_text.h"
 
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
-#include <fstream>
-#include <iterator>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
@@ -70,10 +70,9 @@ std::string compare(const Json& actual, const Json& expected, double tolerance,
 Json read_golden(std::string_view path) {
     const std::filesystem::path file =
         support::path_from_utf8(TENDENTIA_TESTS_DIR) / support::path_from_utf8(path);
-    std::ifstream in(file, std::ios::binary);
-    if (!in) throw std::runtime_error("見本を開けません: " + std::string(path));
-    const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
-    return Json::parse(text);
+    const std::optional<std::string> text = support::read_file(file);
+    if (!text) throw std::runtime_error("見本を開けません: " + std::string(path));
+    return Json::parse(*text);
 }
 
 std::string first_difference(const Json& actual, const Json& expected, double tolerance) {
