@@ -3,11 +3,11 @@
 
 #include "app/reply.h"
 #include "screens/page.h"
+#include "support/file_text.h"
 
 #include <algorithm>
 #include <array>
-#include <fstream>
-#include <iterator>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -40,9 +40,9 @@ portus::Reply page_reply(const std::filesystem::path& web_dir, std::string_view 
     const auto* const asset = std::ranges::find(kAssets, path, &AssetView::path);
     if (asset == kAssets.end())
         return revalidated(screens::page(can_edit).str(), "text/html; charset=utf-8");
-    std::ifstream file(web_dir / asset->file, std::ios::binary);
-    if (!file) return text_reply(kUnavailable, "画面のファイルがありません (web/)");
-    return revalidated(std::string(std::istreambuf_iterator<char>(file), {}), asset->type);
+    std::optional<std::string> body = support::read_file(web_dir / asset->file);
+    if (!body) return text_reply(kUnavailable, "画面のファイルがありません (web/)");
+    return revalidated(*std::move(body), asset->type);
 }
 
 } // namespace tendentia::app
