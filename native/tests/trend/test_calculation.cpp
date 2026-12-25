@@ -21,6 +21,7 @@ std::vector<KeyedItem> ranked(std::initializer_list<const char*> titles) {
 
 InterestInput tech_topic() {
     return {.key = "話題",
+            .title = "話題",
             .genre = Genre::Tech,
             .rank = 1,
             .items_in_source = 10,
@@ -95,7 +96,8 @@ TENDENTIA_TEST("トレンドの強さ: 上位、新登場、複数のサイト�
 
 TENDENTIA_TEST("興味: 理由が付き、0 のジャンルも消えず、少ない記録からは学ばない") {
     InterestInput input = tech_topic();
-    input.key = trend_key("Sample 4 の発表");
+    input.key = "Ｓａｍｐｌｅ 4 の発表"; // 今の作り方と違うキーで保存された行
+    input.title = "Ｓａｍｐｌｅ 4 の発表";
     const InterestPrefs none;
     const InterestPrefs keen{.genre_weights = {{Genre::Tech, 2}}, .keywords = {"sample"}};
     const InterestScore boosted = score_interest(input, keen, {});
