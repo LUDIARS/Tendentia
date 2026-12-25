@@ -6,6 +6,7 @@
 #include "screens/list_screen.h"
 #include "screens/map_presets.h"
 #include "screens/map_screen.h"
+#include "screens/outlook_screen.h"
 #include "screens/page.h"
 #include "screens/settings_screen.h"
 #include "screens/tendency_screen.h"
@@ -37,6 +38,7 @@ constexpr int kForbidden = 403;
 constexpr int kNotFound = 404;
 constexpr const char* kSettingsAreClosed =
     "巡回の設定は、本社の Tendentia を動かす端末から変えます";
+constexpr const char* kOutlookIsClosed = "見通しは、本社の Tendentia を動かす端末だけで見られます";
 
 Reply html_reply(const Html& screen) {
     return {kOk, screen.str(), {{"content-type", "text/html; charset=utf-8"}}};
@@ -92,6 +94,7 @@ std::vector<portus::RouteDef> ScreenApi::routes() {
     add("GET", "tendency", &ScreenApi::get_tendency);
     add("GET", "map", &ScreenApi::get_map);
     add("GET", "list", &ScreenApi::get_list);
+    add("GET", "outlook", &ScreenApi::get_outlook);
     add("GET", "settings", &ScreenApi::get_settings);
     add("GET", "settings/source", &ScreenApi::get_new_source);
     add("PUT", "settings", &ScreenApi::put_settings);
@@ -166,6 +169,17 @@ Reply ScreenApi::get_list(Call& call) {
     const bool is_busy = options_.is_busy && options_.is_busy();
     reply.headers.emplace_back("x-tendentia-busy", is_busy ? "1" : "0");
     return reply;
+}
+
+// 解析は、公開の画面には出さない。変更できる端末だけに見せる
+Reply ScreenApi::get_outlook(Call& call) {
+    if (!options_.latest_outlook) return no_such_screen(call);
+    if (!call.caller.can_edit) return error_reply(kForbidden, kOutlookIsClosed);
+    const std::shared_ptr<const analysis::Outlook> outlook = options_.latest_outlook();
+    screens::OutlookView view{.outlook = outlook.get(), .source_names = {}};
+    for (const trend::Source& source : config_of(*options_.database.borrow()).sources)
+        view.source_names.emplace(source.id, source.name);
+    return html_reply(screens::outlook_screen(view));
 }
 
 Reply ScreenApi::get_settings(Call& call) {

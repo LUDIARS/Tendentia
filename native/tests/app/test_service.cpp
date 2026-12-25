@@ -69,7 +69,8 @@ public:
                                   .views = views_,
                                   .login = nullptr,
                                   .run_personal = std::move(run_personal),
-                                  .is_busy = [this] { return crawler_ && crawler_->is_busy(); }});
+                                  .is_busy = [this] { return crawler_ && crawler_->is_busy(); },
+                                  .latest_outlook = [] { return nullptr; }});
         std::vector<portus::RouteDef> routes = trend_->routes();
         std::ranges::move(screens_->routes(), std::back_inserter(routes));
         routes.push_back(app::sync_export_route(pool_, gate_));
@@ -261,6 +262,15 @@ TENDENTIA_TEST("公開の URL の画面: 見るだけなら、操作の部品を
     TENDENTIA_CHECK(service.send_to("td.example.com", "GET", "/screen/settings").status == 403);
     TENDENTIA_CHECK(service.send_to("td.example.com", "PUT", "/screen/settings").status == 403);
     TENDENTIA_CHECK(service.send_to("rebind.example", "GET", "/screen/map").status == 403);
+}
+
+TENDENTIA_TEST("見通し: 変更できる端末だけに見せ、公開の URL には出さない") {
+    access::GateOptions gate = local_gate();
+    gate.entrance = {.origin = "https://td.example.com", .hosts = {"td.example.com"}};
+    RunningService service(std::move(gate));
+    const portus::FetchResponse local = service.send("GET", "/screen/outlook");
+    TENDENTIA_CHECK(local.status == 200 && local.body.contains("見通しはまだありません"));
+    TENDENTIA_CHECK(service.send_to("td.example.com", "GET", "/screen/outlook").status == 403);
 }
 
 TENDENTIA_TEST("巡回を頼むと、終わってから結果と新しい一覧を返す。動いている間は 409") {

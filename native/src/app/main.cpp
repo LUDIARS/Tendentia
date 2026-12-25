@@ -7,6 +7,7 @@
 #include "access/cf_access.h"
 #include "access/entrance.h"
 #include "access/gate.h"
+#include "analysis/analysis_worker.h"
 #include "app/screen_api.h"
 #include "app/service.h"
 #include "app/session_api.h"
@@ -158,10 +159,14 @@ int serve(const portus::Logger& log) {
     (void)database.borrow(); // 表をそろえる。開けなければ、ここで止まる
     std::optional<crawl::CrawlWorker> crawler;
     std::optional<replica::ReplicaPuller> puller;
+    std::optional<analysis::AnalysisWorker> analyst;
     if (is_viewer) {
         puller.emplace(puller_options(*config, log));
     } else {
         crawler.emplace(crawler_options(config->data_dir, log));
+        analyst.emplace(analysis::WorkerOptions{
+            .data_dir = config->data_dir,
+            .report = [log](const std::string& message) { log.warn(message); }});
     }
     const app::PersonalRunner run_personal =
         login ? app::personal_runner(*login) : app::PersonalRunner();
@@ -171,12 +176,15 @@ int serve(const portus::Logger& log) {
                          .views = views,
                          .crawler = crawler ? &*crawler : nullptr,
                          .run_personal = run_personal});
-    app::ScreenApi screens({.database = database,
-                            .gate = *gate,
-                            .views = views,
-                            .login = login_service,
-                            .run_personal = run_personal,
-                            .is_busy = [&] { return crawler && crawler->is_busy(); }});
+    app::ScreenApiOptions screen_options{.database = database,
+                                         .gate = *gate,
+                                         .views = views,
+                                         .login = login_service,
+                                         .run_personal = run_personal,
+                                         .is_busy = [&] { return crawler && crawler->is_busy(); },
+                                         .latest_outlook = {}};
+    if (analyst) screen_options.latest_outlook = [&] { return analyst->latest(); };
+    app::ScreenApi screens(std::move(screen_options));
     std::vector<portus::RouteDef> api_routes = trend.routes();
     std::ranges::move(screens.routes(), std::back_inserter(api_routes));
     std::ranges::move(app::session_routes(*gate, login_service), std::back_inserter(api_routes));

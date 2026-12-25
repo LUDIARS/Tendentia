@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/grok/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:analysis|grok)/[^/]+\\.(?:cpp|h)$"
     }
   ],
   "specRefs": [
@@ -14,6 +14,13 @@
     "spec/feature/grok-jobs.md#頼み方",
     "spec/feature/grok-jobs.md#終わり方",
     "spec/feature/grok-jobs.md#設定",
-    "spec/feature/grok-jobs.md#制約"
+    "spec/feature/grok-jobs.md#制約",
+    "spec/feature/trend-forecast.md#目的",
+    "spec/feature/trend-forecast.md#動く所",
+    "spec/feature/trend-forecast.md#1-日の区切り",
+    "spec/feature/trend-forecast.md#話題",
+    "spec/feature/trend-forecast.md#予測",
+    "spec/feature/trend-forecast.md#答え合わせ",
+    "spec/feature/trend-forecast.md#制約"
   ]
 }

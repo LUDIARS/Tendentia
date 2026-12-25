@@ -1,6 +1,6 @@
 tendentia_add_unit(app
   SOURCES pages.cpp personal.cpp reply.cpp screen_api.cpp service.cpp session_api.cpp sync_export_route.cpp trend_api.cpp view_cache.cpp
-  LINK tendentia_access tendentia_crawl tendentia_login tendentia_replica tendentia_runtime tendentia_screens tendentia_store tendentia_trend tendentia_trend_store)
+  LINK tendentia_access tendentia_analysis tendentia_crawl tendentia_login tendentia_replica tendentia_runtime tendentia_screens tendentia_store tendentia_trend tendentia_trend_store)
 tendentia_add_test(app service)
 tendentia_add_test(app login)
 

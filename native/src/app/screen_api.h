@@ -3,6 +3,7 @@
 // 画面の経路。/screen/* は、画面に差し込む HTML の部品を返す
 //   見せてよい範囲は /api/* と同じ判定で決める
 #include "access/gate.h"
+#include "analysis/outlook.h"
 #include "app/personal.h"
 #include "app/view_cache.h"
 #include "login/login_service.h"
@@ -12,6 +13,7 @@
 #include <portus/http.hpp>
 
 #include <functional>
+#include <memory>
 #include <vector>
 
 namespace tendentia::app {
@@ -23,6 +25,8 @@ struct ScreenApiOptions {
     login::LoginService* login = nullptr; // 無ければ、ログインのボタンを出さない
     PersonalRunner run_personal;          // gate がログインを扱うなら必ず渡す
     std::function<bool()> is_busy;        // 巡回しているか。無ければ、していない扱い
+    // 解析の見通し。解析を動かしていない所 (viewer) では渡さない
+    std::function<std::shared_ptr<const analysis::Outlook>()> latest_outlook = nullptr;
     std::function<support::UtcTime()> clock = support::current_time;
 };
 
@@ -46,6 +50,7 @@ private:
     portus::Reply get_tendency(Call& call);
     portus::Reply get_map(Call& call);
     portus::Reply get_list(Call& call);
+    portus::Reply get_outlook(Call& call);
     portus::Reply get_settings(Call& call);
     portus::Reply get_new_source(Call& call);
     portus::Reply put_settings(Call& call);

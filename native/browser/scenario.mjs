@@ -78,6 +78,14 @@ async function checkList(page) {
   }
 }
 
+/** 起動してすぐは、解析の記録がまだ無いことも、もうあることもある。どちらでも失敗の表示にはならない。 */
+async function checkOutlook(page) {
+  await click(page, '[data-mode="outlook"]');
+  await until(page, '見通し', () => document.querySelector('#outlook .to-view') || document.getElementById('outlook').textContent.includes('見通しはまだありません'));
+  assert(await page.run(() => document.getElementById('list').classList.contains('hidden')));
+  await click(page, '[data-mode="list"]');
+}
+
 async function checkSettings(page, api) {
   await click(page, '#settingsPanel summary');
   await until(page, '設定', ...has('#settingsForm'));
@@ -123,6 +131,7 @@ async function checkReturn(page, url, clicks) {
 export async function runScenario(page, { url, api, clicks }) {
   await checkMap(page, api);
   await checkList(page);
+  await checkOutlook(page);
   await checkSettings(page, api);
   await checkReturn(page, url, clicks);
   assert.deepEqual(page.problems, []);

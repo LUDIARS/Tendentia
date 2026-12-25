@@ -5,6 +5,7 @@
 #include "screens/map_layout.h"
 #include "screens/map_presets.h"
 #include "screens/map_screen.h"
+#include "screens/outlook_screen.h"
 #include "screens/page.h"
 #include "screens/settings_screen.h"
 #include "screens/tendency_screen.h"
@@ -294,10 +295,53 @@ TENDENTIA_TEST("傾向と枠の画面: 記録が無ければ案内を出し、�
     TENDENTIA_CHECK(page(true).str().contains("settingsPanel"));
     TENDENTIA_CHECK(!page(false).str().contains("settingsPanel"));
     TENDENTIA_CHECK(!page(false).str().contains("data-refresh"));
+    TENDENTIA_CHECK(page(true).str().contains("data-mode=\"outlook\""));
+    TENDENTIA_CHECK(!page(false).str().contains("outlook")); // 解析は公開の画面に出さない
     TENDENTIA_CHECK(account({.cernere_url = "https://cr.example.com", .user_name = std::nullopt})
                         .str()
                         .contains("data-login=\"https://cr.example.com\""));
     TENDENTIA_CHECK(account({.cernere_url = "https://cr.example.com", .user_name = "<K>"})
                         .str()
                         .contains("&lt;K&gt; さん"));
+}
+
+TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せない予測は数を書かずに理由を出す") {
+    TENDENTIA_CHECK(
+        outlook_screen({.outlook = nullptr, .source_names = {}}).str().contains("まだありません"));
+    analysis::Outlook outlook;
+    outlook.day = analysis::day_from_text("2026-12-25").value();
+    outlook.stay_shortage = "過去の話題が 3 件で、30 件に足りない";
+    analysis::TopicOutlook& topic = outlook.topics.emplace_back();
+    topic.topic.topic.title = "<script>星空";
+    topic.topic.topic.site_count = 4;
+    topic.topic.first_day = outlook.day;
+    topic.stay[1] = {.topic_key = "k",
+                     .subject = "stay",
+                     .horizon_days = 1,
+                     .value = 0.724,
+                     .low = 0.6,
+                     .high = 0.81,
+                     .unchanged = 1,
+                     .overall = 0.5,
+                     .sample_count = 57,
+                     .basis = "出た日",
+                     .method = "stay-1"};
+    topic.amounts.push_back({.source_id = "wiki",
+                             .last = 12345,
+                             .direction = analysis::Direction::Falling,
+                             .forecasts = {}});
+    outlook.scores.stay = {{.horizon_days = 1,
+                            .count = 80,
+                            .brier = 0.2,
+                            .unchanged_brier = 0.4,
+                            .overall_brier = 0.19}};
+    const std::string html =
+        outlook_screen({.outlook = &outlook, .source_names = {{"wiki", "百科"}}}).str();
+    TENDENTIA_CHECK(html.contains("2026-12-25 の朝") && html.contains("&lt;script&gt;星空"));
+    TENDENTIA_CHECK(html.contains("72%") && html.contains("60%〜81%") &&
+                    html.contains("出た日 の話題 57 件から"));
+    TENDENTIA_CHECK(html.contains("7 日後</span><span class=\"muted\">出せない"));
+    TENDENTIA_CHECK(html.contains("百科: 12,345、これから減りそう"));
+    TENDENTIA_CHECK(html.contains("30 件に足りない"));
+    TENDENTIA_CHECK(html.contains("<strong>目安にならない</strong>")); // 全体の割合に負けている
 }
