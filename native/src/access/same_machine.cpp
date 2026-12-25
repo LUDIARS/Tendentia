@@ -2,7 +2,13 @@
 #include "access/same_machine.h"
 
 #ifdef _WIN32
-#include <winsock2.h>
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
 #else
 #include <unistd.h>
 #endif
@@ -32,7 +38,13 @@ std::string without_trailing_dot(std::string name) {
 std::string machine_hostname() {
     constexpr std::size_t kHostnameBytes = 256;
     std::array<char, kHostnameBytes> name{};
-    if (gethostname(name.data(), static_cast<int>(name.size() - 1)) != 0) return {};
+#ifdef _WIN32
+    // gethostname は WSAStartup の前だと失敗する。同じ名前を、いつでも引ける方で引く
+    DWORD capacity = kHostnameBytes;
+    if (GetComputerNameExA(ComputerNameDnsHostname, name.data(), &capacity) == 0) return {};
+#else
+    if (gethostname(name.data(), name.size() - 1) != 0) return {};
+#endif
     return without_trailing_dot(portus::to_lower(name.data()));
 }
 
