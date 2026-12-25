@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:analysis|grok|research)/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:analysis|audience|grok|research)/[^/]+\\.(?:cpp|h)$"
     }
   ],
   "specRefs": [
@@ -30,6 +30,13 @@
     "spec/feature/trend-context.md#順番",
     "spec/feature/trend-context.md#答えの検査",
     "spec/feature/trend-context.md#文の検査",
-    "spec/feature/trend-context.md#制約"
+    "spec/feature/trend-context.md#制約",
+    "spec/feature/trend-audience.md#目的",
+    "spec/feature/trend-audience.md#土台",
+    "spec/feature/trend-audience.md#刺さりうる人",
+    "spec/feature/trend-audience.md#年代の構成",
+    "spec/feature/trend-audience.md#声を出した人と目にした人",
+    "spec/feature/trend-audience.md#幅と信頼度",
+    "spec/feature/trend-audience.md#制約"
   ]
 }

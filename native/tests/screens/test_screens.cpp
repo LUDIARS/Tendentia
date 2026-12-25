@@ -315,6 +315,7 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
     analysis::TopicOutlook& topic = outlook.topics.emplace_back();
     topic.topic.topic.title = "<script>星空";
     topic.topic.topic.site_count = 4;
+    topic.topic.topic.genre = trend::Genre::Game;
     topic.topic.first_day = outlook.day;
     topic.stay[1] = {.topic_key = "k",
                      .subject = "stay",
@@ -372,5 +373,9 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
     TENDENTIA_CHECK(html.contains("きっかけの候補: 発売 (3 媒体)。12/24 12:00 ごろから広がった"));
     TENDENTIA_CHECK(html.contains("&lt;b&gt;発売 <span class=\"muted\">架空新聞・12/24 12:00"));
     TENDENTIA_CHECK(html.contains("30 件に足りない"));
+    TENDENTIA_CHECK(
+        html.contains("ゲームをする人で、X も使う人</p>")); // 話題の分野の、刺さりうる人
+    TENDENTIA_CHECK(html.contains("趣味で本を読む人で、X も使う人</h3>") &&
+                    html.contains("総務省 社会生活基本調査 令和 3 年"));
     TENDENTIA_CHECK(html.contains("<strong>目安にならない</strong>")); // 全体の割合に負けている
 }

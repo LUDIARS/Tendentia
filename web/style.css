@@ -204,6 +204,7 @@ body[data-personal="false"] .td-personal { display: none !important; }
 .to-title { font-size: 14px; margin-right: 8px; }
 .to-stays { display: grid; gap: 4px; margin-top: 6px; font-size: 12px; }
 .to-stay { display: grid; grid-template-columns: 4em 1fr 3em 7em; gap: 8px; align-items: center; }
+.to-stay.to-age { grid-template-columns: 8em 1fr 9em; margin-top: 4px; font-size: 12px; }
 .to-amount { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
 .to-scores { font-size: 12px; }
 .to-switches { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }

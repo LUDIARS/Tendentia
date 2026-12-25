@@ -1,6 +1,9 @@
 // Domain: trend-crawler
 #include "screens/outlook_screen.h"
 
+#include "audience/age_mix.h"
+#include "audience/head_count.h"
+#include "audience/reach.h"
 #include "screens/look.h"
 #include "trend/types.h"
 
@@ -125,12 +128,82 @@ Html cause_part(const TopicOutlook& topic, const OutlookView& view) {
                 evidence);
 }
 
+// 1 万人より細かい数は、推定の幅より小さいので出さない
+std::string people_text(double people) {
+    constexpr double kUnit = 10'000;
+    return portus::web::js::grouped_number(std::round(people / kUnit)) + "万人";
+}
+
+std::string reach_text(const audience::Reach& reach) {
+    // 3 つの統計を掛けた 1 つの推定なので、独立した出どころは 1 つ
+    const audience::Confidence confidence = audience::confidence_of(reach.people, 1);
+    return std::format("約 {} ({}〜{}、信頼度は{})", people_text(reach.people.value),
+                       people_text(reach.people.low), people_text(reach.people.high),
+                       audience::confidence_label(confidence));
+}
+
+Html reach_line(const analysis::Topic& topic) {
+    const audience::Reach* reach = audience::reach_of(topic.genre);
+    if (reach == nullptr) return {};
+    return html(R"(<p class="to-amount muted">刺さりうる人: {}。{}で、X も使う人</p>)",
+                reach_text(*reach), audience::hobby_label(reach->hobby));
+}
+
+Html age_row(audience::AgeBand band, double share, std::string_view text) {
+    return html(R"(<div class="to-stay to-age"><span class="to-when">{}</span>)"
+                R"(<span class="tt-bar"><span data-style="width:{}%"></span></span>)"
+                R"(<span>{}</span></div>)",
+                audience::age_band_label(band), std::lround(share * 100), text);
+}
+
+Html usual_ages() {
+    const audience::ByAge<audience::Range>& mix = audience::usual_mix();
+    Html rows;
+    for (const audience::AgeBand band : audience::all_age_bands()) {
+        const audience::Range& share = mix.at(static_cast<std::size_t>(band));
+        rows += age_row(band, share.value,
+                        std::format("{} ({}〜{})", percent(share.value), percent(share.low),
+                                    percent(share.high)));
+    }
+    return html(R"(<section><h3>{}</h3>{}</section>)", "X を使う人の年代", rows);
+}
+
+Html hobby_ages(trend::Genre genre) {
+    const audience::Reach* reach = audience::reach_of(genre);
+    if (reach == nullptr) return {};
+    Html rows;
+    for (const audience::AgeBand band : audience::all_age_bands()) {
+        const double people = reach->by_age.at(static_cast<std::size_t>(band)).value;
+        rows += age_row(band, people / reach->people.value, people_text(people));
+    }
+    return html(R"(<section><h3>{}で、X も使う人</h3><p class="muted">{}</p>{}</section>)",
+                audience::hobby_label(reach->hobby), reach_text(*reach), rows);
+}
+
+// 話題ごとの差ではなく、分野ごとの土台。X の標本が無くても出せる
+Html audience_part() {
+    Html sources;
+    for (const audience::PublicationView& publication : audience::publications())
+        sources += html(R"(<li>{} {}</li>)", publication.name, publication.edition);
+    Html parts = usual_ages();
+    for (const trend::Genre genre :
+         {trend::Genre::Game, trend::Genre::Manga, trend::Genre::Book, trend::Genre::Music})
+        parts += hobby_ages(genre);
+    return html(
+        R"(<details class="tc-settings"><summary>年代と、刺さりうる人の数</summary>)"
+        R"(<p class="tc-caution">公的な統計だけから出した、分野ごとの推定です。話題ごとの年代の差と、)"
+        R"(声を出した人の数は、X の標本が無いので出せません。13〜79 歳だけを数えています。</p>)"
+        R"(<div class="tt-grid">{}</div><ul class="to-scores muted">{}</ul></details>)",
+        parts, sources);
+}
+
 Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidden) {
     const analysis::Topic& facts = topic.topic.topic;
     Html stays;
     for (const int horizon : analysis::kHorizonDays) stays += stay_cell(topic, horizon);
     Html amounts;
     for (const AmountOutlook& amount : topic.amounts) amounts += amount_line(amount, view);
+    amounts += reach_line(facts);
     return html(
         R"(<li class="to-topic{}"><div class="to-head"><span class="tt-dot" data-style="{}"></span>)"
         R"(<strong class="to-title">{}</strong><span class="muted">{}・{} サイト・{}・{}</span></div>)"
@@ -250,10 +323,11 @@ Html outlook_screen(const OutlookView& view) {
     return html(
         R"(<div class="to-view"><p class="tc-caution">{} の朝の時点。過去に似た話題がどれだけ残ったかを)"
         R"(数えた割合で、幅は 90% の範囲です。外れは 0 が満点で、小さいほど当たっています。</p>{}{})"
-        R"(<div class="tt-grid">{}{}</div>{}</div>)",
+        R"(<div class="tt-grid">{}{}</div>{}{}</div>)",
         analysis::day_text(outlook.day), shortage, topic_list(view),
         score_list("前もって出した予測の答え合わせ", outlook.scores),
-        score_list("過去の記録で試した答え合わせ", outlook.replay_scores), research);
+        score_list("過去の記録で試した答え合わせ", outlook.replay_scores), audience_part(),
+        research);
 }
 
 } // namespace tendentia::screens
