@@ -41,19 +41,20 @@ bool is_part_of_longer(const std::string& key, const Candidate& candidate,
 
 std::optional<double> amount_in(std::string_view metric) {
     const auto is_digit = [](char c) { return c >= '0' && c <= '9'; };
-    const auto* const first = std::ranges::find_if(metric, is_digit);
+    std::size_t at = 0;
+    while (at < metric.size() && !is_digit(metric[at])) ++at;
     std::string digits;
-    const auto* at = first;
-    for (; at != metric.end() && (is_digit(*at) || *at == ',' || *at == '.'); ++at)
-        if (*at != ',') digits += *at;
+    for (; at < metric.size() && (is_digit(metric[at]) || metric[at] == ',' || metric[at] == '.');
+         ++at)
+        if (metric[at] != ',') digits += metric[at];
     double amount = 0;
     const char* const end = digits.data() + digits.size();
     if (digits.empty() || std::from_chars(digits.data(), end, amount).ec != std::errc{})
         return std::nullopt;
-    const std::string_view rest(at, metric.end());
-    const auto* const unit = std::ranges::find_if(
-        kUnits, [&](const UnitView& candidate) { return rest.starts_with(candidate.text); });
-    return unit == kUnits.end() ? amount : amount * unit->scale;
+    const std::string_view rest = metric.substr(at);
+    for (const UnitView& unit : kUnits)
+        if (rest.starts_with(unit.text)) return amount * unit.scale;
+    return amount;
 }
 
 ListedDay::ListedDay(std::span<const ListedEntry> entries, WordSet common_words)

@@ -87,8 +87,9 @@ std::string_view momentum_id(Momentum momentum) { return name_of(momentum).id; }
 std::string_view momentum_label(Momentum momentum) { return name_of(momentum).label; }
 
 Momentum momentum_from_id(std::string_view id) {
-    const auto* const found = std::ranges::find(kMomentumNames, id, &MomentumNameView::id);
-    return found == kMomentumNames.end() ? Momentum::Unknown : found->momentum;
+    for (const MomentumNameView& name : kMomentumNames)
+        if (name.id == id) return name.momentum;
+    return Momentum::Unknown;
 }
 
 GenreGroup group_of(trend::Genre genre) {
