@@ -74,6 +74,15 @@ void keep_presets(Reply& reply, const screens::MapPresets& presets, bool is_secu
                                                          screens::presets_text(presets), options));
 }
 
+// 読めなければ空のまま渡す。それぞれの検査が、間違いとして返す
+portus::Json body_json(const std::string& body) {
+    try {
+        return portus::Json::parse(body);
+    } catch (const portus::JsonError&) {
+        return {};
+    }
+}
+
 trend::CrawlerConfig config_of(lapilli::sqlite::Database& database) {
     support::Expected<trend::CrawlerConfig> config = trend_store::load_crawler_config(database);
     if (!config) throw std::runtime_error(config.error().message);
@@ -95,6 +104,7 @@ std::vector<portus::RouteDef> ScreenApi::routes() {
     add("GET", "map", &ScreenApi::get_map);
     add("GET", "list", &ScreenApi::get_list);
     add("GET", "outlook", &ScreenApi::get_outlook);
+    add("PUT", "outlook/research", &ScreenApi::put_research);
     add("GET", "settings", &ScreenApi::get_settings);
     add("GET", "settings/source", &ScreenApi::get_new_source);
     add("PUT", "settings", &ScreenApi::put_settings);
@@ -176,10 +186,24 @@ Reply ScreenApi::get_outlook(Call& call) {
     if (!options_.latest_outlook) return no_such_screen(call);
     if (!call.caller.can_edit) return error_reply(kForbidden, kOutlookIsClosed);
     const std::shared_ptr<const analysis::Outlook> outlook = options_.latest_outlook();
-    screens::OutlookView view{.outlook = outlook.get(), .source_names = {}};
+    std::optional<research::ResearchState> research;
+    if (options_.research != nullptr) research = options_.research->read(options_.clock());
+    screens::OutlookView view{
+        .outlook = outlook.get(), .research = research ? &*research : nullptr, .source_names = {}};
     for (const trend::Source& source : config_of(*options_.database.borrow()).sources)
         view.source_names.emplace(source.id, source.name);
     return html_reply(screens::outlook_screen(view));
+}
+
+// 入れた仕事は、同じ PC の契約の枠を使って自動で動く。だから変更できる端末だけに限る
+Reply ScreenApi::put_research(Call& call) {
+    if (options_.research == nullptr) return no_such_screen(call);
+    if (!call.caller.can_edit) return error_reply(kForbidden, kOutlookIsClosed);
+    const support::Expected<research::ResearchSettings> settings =
+        research::read_settings(body_json(call.http.body));
+    if (!settings) return error_reply(kBadRequest, settings.error().message);
+    options_.research->save(*settings);
+    return html_reply(screens::research_form(options_.research->read(options_.clock())));
 }
 
 Reply ScreenApi::get_settings(Call& call) {
@@ -193,13 +217,8 @@ Reply ScreenApi::get_new_source(Call& call) {
 }
 
 Reply ScreenApi::put_settings(Call& call) {
-    portus::Json written;
-    try {
-        written = portus::Json::parse(call.http.body);
-    } catch (const portus::JsonError&) { // 空のまま渡す。下の検査が、間違いとして返す
-        written = {};
-    }
-    support::Expected<trend::CrawlerConfig> config = screens::read_settings(written);
+    support::Expected<trend::CrawlerConfig> config =
+        screens::read_settings(body_json(call.http.body));
     if (!config) return error_reply(kBadRequest, config.error().message);
     return html_reply(screens::settings_screen(
         trend_store::save_crawler_config(*options_.database.borrow(), std::move(config).value())));

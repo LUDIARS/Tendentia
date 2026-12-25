@@ -7,6 +7,7 @@
 #include "app/personal.h"
 #include "app/view_cache.h"
 #include "login/login_service.h"
+#include "research/research_worker.h"
 #include "store/connection_pool.h"
 #include "support/utc_time.h"
 
@@ -27,6 +28,7 @@ struct ScreenApiOptions {
     std::function<bool()> is_busy;        // 巡回しているか。無ければ、していない扱い
     // 解析の見通し。解析を動かしていない所 (viewer) では渡さない
     std::function<std::shared_ptr<const analysis::Outlook>()> latest_outlook = nullptr;
+    const research::ResearchBoard* research = nullptr; // 解析と同じく、viewer では渡さない
     std::function<support::UtcTime()> clock = support::current_time;
 };
 
@@ -51,6 +53,7 @@ private:
     portus::Reply get_map(Call& call);
     portus::Reply get_list(Call& call);
     portus::Reply get_outlook(Call& call);
+    portus::Reply put_research(Call& call);
     portus::Reply get_settings(Call& call);
     portus::Reply get_new_source(Call& call);
     portus::Reply put_settings(Call& call);

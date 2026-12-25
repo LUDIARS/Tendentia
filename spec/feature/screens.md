@@ -26,6 +26,7 @@ HTML は `portus::markup` だけで作るので、取得した題名や URL が�
 | `GET /screen/map?width=&do=&value=&renaming=` | マップ。`do` があれば、選び方を変えて cookie に残す |
 | `GET /screen/list?genre=` | リスト。巡回しているかを `x-tendentia-busy` で返す |
 | `GET /screen/outlook` | 見通し ([話題の予測](trend-forecast.md))。collector の、変更できる端末だけ |
+| `PUT /screen/outlook/research` | Grok と Claude に頼む仕事の入切と上限を保存する。同じ端末だけ |
 | `GET /screen/settings`、`/screen/settings/source` | 設定の欄と、足す行。変更できる端末だけ |
 | `PUT /screen/settings` | 設定の JSON を確かめて保存し、保存した欄を返す。誤りは、直すところを日本語で返す |
 

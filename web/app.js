@@ -111,6 +111,20 @@ async function addSource() {
   }
 }
 
+async function saveResearch() {
+  const jobs = Object.fromEntries([...document.querySelectorAll('[data-research-job]')].map(({ checked, dataset }) => {
+    const cap = document.querySelector(`[data-research-cap="${dataset.researchJob}"]`);
+    return [dataset.researchJob, { enabled: checked, ...(cap && { dailyCap: Number(cap.value) }) }];
+  }));
+  const { writer, ...rest } = jobs;
+  try {
+    put(by('researchForm'), await send('PUT', '/screen/outlook/research', { jobs: rest, writer }));
+    say('researchStatus', '保存しました');
+  } catch (error) {
+    say('researchStatus', `保存失敗: ${textOf(error)}`);
+  }
+}
+
 const leaving = new AbortController();
 window.addEventListener('pagehide', () => leaving.abort());
 async function changeAccount(button, task) {
@@ -132,6 +146,7 @@ const onClick = {
   do: ({ dataset }) => loadMap({ do: dataset.do, value: dataset.value ?? '' }),
   rename: () => loadMap({ renaming: 1 }),
   renameSave: renameMap,
+  saveResearch,
   saveKeywords: () => savePrefs((prefs) => ({ ...prefs, keywords: keywordsIn(by('mapKeywords').value) })),
   listGenre: ({ dataset }) => { listGenre = dataset.listGenre; return loadList(); },
   more: (button) => {

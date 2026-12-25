@@ -6,7 +6,7 @@ include_guard(GLOBAL)
 include(FetchContent)
 
 get_filename_component(tendentia_lib "${CMAKE_CURRENT_LIST_DIR}/../../lib" ABSOLUTE)
-foreach(check IN ITEMS lorica/CMakeLists.txt portus/cpp/CMakeLists.txt lapilli/cpp/sqlite/CMakeLists.txt)
+foreach(check IN ITEMS lorica/CMakeLists.txt portus/cpp/CMakeLists.txt lapilli/cpp/sqlite/CMakeLists.txt lapilli/native/CMakeLists.txt)
   if(NOT EXISTS "${tendentia_lib}/${check}")
     message(FATAL_ERROR "lib/${check} がありません。`git submodule update --init lib/portus lib/lapilli lib/lorica` を実行してください")
   endif()
@@ -57,6 +57,13 @@ list(PREPEND CMAKE_MODULE_PATH "${CMAKE_BINARY_DIR}/find")
 set(LAPILLI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(LAPILLI_LORICA_DIR "${tendentia_lib}/lorica" CACHE PATH "" FORCE)
 add_subdirectory("${tendentia_lib}/lapilli/cpp/sqlite" "${CMAKE_BINARY_DIR}/_deps/lapilli_sqlite" EXCLUDE_FROM_ALL)
+
+# --- Lapilli native (one_shot) -------------------------------------------------------------------
+# 契約でログイン済みの Claude CLI を起こす口。通信と暗号の部品は使わない (Portus のものがある)
+set(LAPILLI_NATIVE_NET OFF CACHE BOOL "" FORCE)
+set(LAPILLI_NATIVE_CRYPTO OFF CACHE BOOL "" FORCE)
+set(LAPILLI_NATIVE_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${tendentia_lib}/lapilli/native" "${CMAKE_BINARY_DIR}/_deps/lapilli_native" EXCLUDE_FROM_ALL)
 
 # --- Portus ------------------------------------------------------------------------------------
 if(WIN32)

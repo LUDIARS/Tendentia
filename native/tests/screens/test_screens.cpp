@@ -306,8 +306,9 @@ TENDENTIA_TEST("傾向と枠の画面: 記録が無ければ案内を出し、�
 }
 
 TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せない予測は数を書かずに理由を出す") {
-    TENDENTIA_CHECK(
-        outlook_screen({.outlook = nullptr, .source_names = {}}).str().contains("まだありません"));
+    TENDENTIA_CHECK(outlook_screen({.outlook = nullptr, .research = nullptr, .source_names = {}})
+                        .str()
+                        .contains("まだありません"));
     analysis::Outlook outlook;
     outlook.day = analysis::day_from_text("2026-12-25").value();
     outlook.stay_shortage = "過去の話題が 3 件で、30 件に足りない";
@@ -344,8 +345,25 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
                             .brier = 0.2,
                             .unchanged_brier = 0.4,
                             .overall_brier = 0.19}};
+    topic.topic.topic.key = "星空";
+    research::ResearchState state{.settings = research::default_settings(),
+                                  .grok_problem = "合言葉が無い",
+                                  .recent = {{.job = "T-6",
+                                              .subject = "星空",
+                                              .finished_on = outlook.day,
+                                              .is_ok = true,
+                                              .reason = {},
+                                              .kept = 2,
+                                              .dropped = 5}},
+                                  .notes = {{"星空", {{.text = "<i>発表", .evidence = {1, 2}}}}}};
     const std::string html =
-        outlook_screen({.outlook = &outlook, .source_names = {{"wiki", "百科"}}}).str();
+        outlook_screen(
+            {.outlook = &outlook, .research = &state, .source_names = {{"wiki", "百科"}}})
+            .str();
+    TENDENTIA_CHECK(html.contains("&lt;i&gt;発表 <span class=\"muted\">[1][2]"));
+    TENDENTIA_CHECK(html.contains("Grok の仕事は止まっています: 合言葉が無い"));
+    TENDENTIA_CHECK(html.contains("2026-12-25 話題の理由と背景: 使えた 2 件、捨てた 5 件"));
+    TENDENTIA_CHECK(!html.contains(" checked"));
     TENDENTIA_CHECK(html.contains("2026-12-25 の朝") && html.contains("&lt;script&gt;星空"));
     TENDENTIA_CHECK(html.contains("72%") && html.contains("60%〜81%") &&
                     html.contains("出た日 の話題 57 件から"));

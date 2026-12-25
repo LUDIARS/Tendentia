@@ -23,7 +23,8 @@ struct Mention {
     std::string site;
     std::string site_name;
     trend::Genre genre = trend::Genre::General;
-    support::UtcTime at{}; // その媒体の一覧で、初めて見えた時刻
+    support::UtcTime at{};     // その媒体の一覧で、初めて見えた時刻
+    bool is_from_grok = false; // Grok が挙げ、こちらでページを確かめたもの。text は Grok の要約
 };
 
 enum class Trigger : std::uint8_t {

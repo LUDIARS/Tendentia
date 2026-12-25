@@ -42,16 +42,8 @@ std::string_view kind_label(trend::SourceKind kind) {
 }
 
 std::string time_text(std::string_view iso) {
-    constexpr std::chrono::hours kJapanOffset{9};
     const std::optional<support::UtcTime> time = support::time_from_iso(iso);
-    if (!time) return std::string(iso);
-    const support::UtcTime local = *time + kJapanOffset;
-    const auto day = std::chrono::floor<std::chrono::days>(local);
-    const std::chrono::year_month_day date(day);
-    const std::chrono::hh_mm_ss clock(local - day);
-    return std::format("{}/{} {:02}:{:02}", static_cast<unsigned>(date.month()),
-                       static_cast<unsigned>(date.day()), clock.hours().count(),
-                       clock.minutes().count());
+    return time ? support::japan_time_text(*time) : std::string(iso);
 }
 
 Html empty_notice(std::string_view text) { return html(R"(<div class="empty">{}</div>)", text); }

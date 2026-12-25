@@ -14,9 +14,12 @@
 #include "app/sync_export_route.h"
 #include "app/trend_api.h"
 #include "crawl/crawl_worker.h"
+#include "grok/concordia_launcher.h"
 #include "login/login_config.h"
 #include "login/login_service.h"
 #include "replica/puller.h"
+#include "research/claude_writer.h"
+#include "research/research_worker.h"
 #include "runtime/config.h"
 #include "store/connection_pool.h"
 #include "store/database.h"
@@ -121,6 +124,33 @@ replica::PullerOptions puller_options(const runtime::RuntimeConfig& config,
     return options;
 }
 
+// Grok と Claude に頼む仕事。画面で入れるまでは、どちらも起きない
+research::WorkerOptions research_options(const std::filesystem::path& data_dir,
+                                         analysis::AnalysisWorker& analyst,
+                                         std::optional<grok::ConcordiaAccess> concordia,
+                                         const portus::Logger& log) {
+    research::WorkerOptions options;
+    options.data_dir = data_dir;
+    options.latest_outlook = [&analyst] { return analyst.latest(); };
+    options.on_change = [&analyst] { analyst.refresh(); };
+    options.report = [log](const std::string& message) { log.warn(message); };
+    options.make_grok =
+        [concordia = std::move(concordia)](
+            const research::CancelFlag& cancel) -> std::unique_ptr<grok::GrokJobLauncher> {
+        return concordia ? std::make_unique<grok::ConcordiaLauncher>(*concordia, cancel) : nullptr;
+    };
+    options.make_writer = [data_dir](const research::CancelFlag& cancel) {
+        return std::make_unique<research::ClaudeWriter>(
+            research::ClaudeOptions{.work_dir = data_dir / "claude-empty"}, cancel);
+    };
+    options.make_page_reader = [](const research::CancelFlag& cancel) -> research::PageReader {
+        return [pages = trend_source::public_pages(cancel)](const std::string& url) {
+            return pages.get(url, "text/html, application/xhtml+xml, */*;q=0.5");
+        };
+    };
+    return options;
+}
+
 int serve(const portus::Logger& log) {
     const auto config =
         runtime::read_runtime_config(support::read_environment, std::filesystem::current_path());
@@ -160,6 +190,8 @@ int serve(const portus::Logger& log) {
     std::optional<crawl::CrawlWorker> crawler;
     std::optional<replica::ReplicaPuller> puller;
     std::optional<analysis::AnalysisWorker> analyst;
+    std::optional<research::ResearchBoard> research_board;
+    std::optional<research::ResearchWorker> researcher; // analyst を使うので、後に置く
     if (is_viewer) {
         puller.emplace(puller_options(*config, log));
     } else {
@@ -167,6 +199,11 @@ int serve(const portus::Logger& log) {
         analyst.emplace(analysis::WorkerOptions{
             .data_dir = config->data_dir,
             .report = [log](const std::string& message) { log.warn(message); }});
+        const auto concordia = grok::read_concordia_access(support::read_environment);
+        research_board.emplace(config->data_dir,
+                               concordia ? std::string() : concordia.error().message);
+        researcher.emplace(research_options(
+            config->data_dir, *analyst, concordia ? std::optional(*concordia) : std::nullopt, log));
     }
     const app::PersonalRunner run_personal =
         login ? app::personal_runner(*login) : app::PersonalRunner();
@@ -182,7 +219,8 @@ int serve(const portus::Logger& log) {
                                          .login = login_service,
                                          .run_personal = run_personal,
                                          .is_busy = [&] { return crawler && crawler->is_busy(); },
-                                         .latest_outlook = {}};
+                                         .latest_outlook = {},
+                                         .research = research_board ? &*research_board : nullptr};
     if (analyst) screen_options.latest_outlook = [&] { return analyst->latest(); };
     app::ScreenApi screens(std::move(screen_options));
     std::vector<portus::RouteDef> api_routes = trend.routes();

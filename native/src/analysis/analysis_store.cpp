@@ -160,6 +160,14 @@ std::optional<TrendDay> day_before(Database& analysis, TrendDay day) {
     return read_day(statement);
 }
 
+support::UtcTime observed_at(Database& analysis, TrendDay day) {
+    std::optional<support::UtcTime> at;
+    analysis.prepare("SELECT observed_at FROM analysis_days WHERE day = ?")
+        .bind_all(day_text(day))
+        .for_each([&](const Statement& row) { at = support::time_from_iso(row.column_text(0)); });
+    return at.value_or(start_of(day));
+}
+
 void record_day(Database& analysis, TrendDay day, support::UtcTime observed_at,
                 std::span<const RecordedTopic> topics) {
     const std::string text = day_text(day);

@@ -21,6 +21,7 @@ using analysis::RecordedForecast;
 using analysis::Scores;
 using analysis::StayScore;
 using analysis::TopicOutlook;
+using portus::markup::checked;
 using portus::markup::html;
 using portus::markup::Html;
 
@@ -95,16 +96,33 @@ Html hint_line(const analysis::TopicCause& found) {
     return html(R"(<p class="to-amount">{}</p>)", line);
 }
 
-Html cause_part(const TopicOutlook& topic) {
+// Claude の文。どれも証拠の番号を持つ
+Html note_list(const TopicOutlook& topic, const OutlookView& view) {
+    if (view.research == nullptr) return {};
+    const auto found = view.research->notes.find(topic.topic.topic.key);
+    if (found == view.research->notes.end() || found->second.empty()) return {};
+    Html rows;
+    for (const research::ContextNote& note : found->second) {
+        std::string numbers;
+        for (const int number : note.evidence) numbers += std::format("[{}]", number);
+        rows += html(R"(<li>{} <span class="muted">{}</span></li>)", note.text, numbers);
+    }
+    return html(R"(<div class="to-notes"><strong>{}</strong><ul>{}</ul></div>)",
+                "証拠からのまとめ (Claude)", rows);
+}
+
+Html cause_part(const TopicOutlook& topic, const OutlookView& view) {
     if (!topic.cause) return {};
     Html evidence;
     for (const analysis::Mention& mention : topic.cause->cause.evidence) {
-        evidence += html(R"(<li>{} <span class="muted">{}・{}</span></li>)", mention.text,
-                         mention.site_name, time_text(support::iso_text(mention.at)));
+        evidence += html(R"(<li>{} <span class="muted">{}・{}{}</span></li>)", mention.text,
+                         mention.site_name, time_text(support::iso_text(mention.at)),
+                         mention.is_from_grok ? "・Grok の調べ (ページは確認済み)" : "");
     }
-    return html(R"(<details class="to-cause"><summary>理由の手がかり ({} 件)</summary>{})"
+    return html(R"({}<details class="to-cause"><summary>理由の手がかり ({} 件)</summary>{})"
                 R"(<ol>{}</ol></details>)",
-                topic.cause->cause.evidence.size(), hint_line(*topic.cause), evidence);
+                note_list(topic, view), topic.cause->cause.evidence.size(), hint_line(*topic.cause),
+                evidence);
 }
 
 Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidden) {
@@ -121,7 +139,7 @@ Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidde
         trend::genre_label(facts.genre), facts.site_count,
         analysis::momentum_label(topic.topic.momentum),
         analysis::age_label(topic.topic.segment_on(view.outlook->day).age), stays, amounts,
-        cause_part(topic));
+        cause_part(topic, view));
 }
 
 Html topic_list(const OutlookView& view) {
@@ -166,11 +184,64 @@ Html score_list(std::string_view title, const Scores& scores) {
     return html(R"(<section><h3>{}</h3><ul class="to-scores">{}</ul></section>)", title, rows);
 }
 
+Html switch_row(std::string_view id, std::string_view label, const research::JobSetting& setting,
+                bool has_cap) {
+    const Html cap = has_cap ? html(R"(<label>1 日 <input type="number" min="1" max="50" )"
+                                    R"(data-research-cap="{}" value="{}"> 件まで</label>)",
+                                    id, setting.daily_cap)
+                             : Html();
+    return html(R"(<li><label><input type="checkbox" data-research-job="{}" {}> {}</label>{}</li>)",
+                id, checked(setting.is_enabled), label, cap);
+}
+
+std::string run_text(const research::RunRecord& run) {
+    const auto job = research::job_from_id(run.job);
+    const std::string name = job ? std::string(research::job_label(*job)) : "理由の文 (Claude)";
+    const std::string result =
+        run.is_ok ? std::format("使えた {} 件、捨てた {} 件", run.kept, run.dropped)
+                  : "失敗: " + run.reason;
+    return std::format("{} {}: {}", analysis::day_text(run.finished_on), name, result);
+}
+
 } // namespace
 
+Html research_form(const research::ResearchState& state) {
+    Html rows;
+    for (const grok::Job job : research::all_jobs())
+        rows += switch_row(grok::job_id(job), research::job_label(job), state.settings.of(job),
+                           !research::is_scheduled(job));
+    rows += switch_row(research::kWriterJob, "理由と背景の文 (Claude)",
+                       {.is_enabled = state.settings.is_writer_enabled,
+                        .daily_cap = state.settings.writer_daily_cap},
+                       true);
+    Html notices;
+    const auto add_notice = [&](bool is_shown, std::string_view text) {
+        if (is_shown) notices += html(R"(<p class="tc-error">{}</p>)", text);
+    };
+    add_notice(!state.grok_problem.empty(), "Grok の仕事は止まっています: " + state.grok_problem);
+    add_notice(state.is_grok_stopped, "Grok が続けて失敗したので、今日はもう頼みません");
+    add_notice(state.is_writer_stopped, "Claude が続けて失敗したので、今日はもう頼みません");
+    Html recent;
+    for (const research::RunRecord& run : state.recent)
+        recent += html(R"(<li>{}</li>)", run_text(run));
+    return html(
+        R"(<ul class="to-switches">{}</ul><button type="button" data-save-research>保存</button> )"
+        R"(<span id="researchStatus" class="muted"></span>{}<ul class="to-scores">{}</ul>)",
+        rows, notices, recent);
+}
+
 Html outlook_screen(const OutlookView& view) {
-    if (view.outlook == nullptr)
-        return empty_notice("見通しはまだありません。朝 7 時より後の巡回が終わると作ります");
+    const Html research =
+        view.research == nullptr
+            ? Html()
+            : html(R"(<details class="tc-settings"><summary>Grok と Claude に頼む仕事</summary>)"
+                   R"(<div id="researchForm">{}</div></details>)",
+                   research_form(*view.research));
+    if (view.outlook == nullptr) {
+        Html notice = empty_notice("見通しはまだありません。朝 7 時より後の巡回が終わると作ります");
+        notice += research;
+        return notice;
+    }
     const analysis::Outlook& outlook = *view.outlook;
     const Html shortage = outlook.stay_shortage.empty()
                               ? Html()
@@ -179,10 +250,10 @@ Html outlook_screen(const OutlookView& view) {
     return html(
         R"(<div class="to-view"><p class="tc-caution">{} の朝の時点。過去に似た話題がどれだけ残ったかを)"
         R"(数えた割合で、幅は 90% の範囲です。外れは 0 が満点で、小さいほど当たっています。</p>{}{})"
-        R"(<div class="tt-grid">{}{}</div></div>)",
+        R"(<div class="tt-grid">{}{}</div>{}</div>)",
         analysis::day_text(outlook.day), shortage, topic_list(view),
         score_list("前もって出した予測の答え合わせ", outlook.scores),
-        score_list("過去の記録で試した答え合わせ", outlook.replay_scores));
+        score_list("過去の記録で試した答え合わせ", outlook.replay_scores), research);
 }
 
 } // namespace tendentia::screens
