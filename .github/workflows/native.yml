@@ -63,6 +63,7 @@ jobs:
           node tools/generate_source_golden.mjs
           git diff --exit-code -- tests
           node parity/run.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
+          node parity/transfer.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
 
   windows:
     name: windows (msvc)

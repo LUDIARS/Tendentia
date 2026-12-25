@@ -26,7 +26,8 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 | `src/login/` | Cernere のログイン。交換、途中の試み、ログインしている人、操作ごとの許可 |
 | `src/replica/` | 写し。collector の書き出しと、viewer が取りに行って入れるところ |
 | `src/runtime/` | 起動の設定 |
+| `src/transfer/` | データの書き出しと取り込み、Memoria からの移行 ([仕様](../spec/feature/data-migration.md)) |
 | `src/app/` | HTTP の経路、応答の使い回し、画面のファイル、`main()` |
 | `tests/`、`testing/` | 単体テストと、その枠 |
 | `tools/` | Unicode の記号の表と、Node 版を動かして作る見本 (`tests/*/golden/`) の作り直し |
-| `parity/` | Node 版と並べて動かし、DB と応答を比べる (`node parity/run.mjs --native <tendentia-server>`、先にリポの直下で `npm ci`) |
+| `parity/` | Node 版と並べて動かし、DB と応答を比べる (`run.mjs` は応答と DB、`transfer.mjs` はデータの書き出しと取り込み。`--native <tendentia-server>` を付けて動かす。先にリポの直下で `npm ci`) |

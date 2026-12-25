@@ -66,6 +66,10 @@
       "layer": "infrastructure"
     },
     {
+      "glob": "native/src/transfer/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "native/src/login/*",
       "layer": "infrastructure"
     },

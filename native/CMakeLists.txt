@@ -27,6 +27,7 @@ add_subdirectory(src/grok)
 add_subdirectory(src/login)
 add_subdirectory(src/replica)
 add_subdirectory(src/runtime)
+add_subdirectory(src/transfer)
 add_subdirectory(src/app)
 
 ludiars_cxx_check_targets(PREFIX tendentia_ MODE WARNING)
