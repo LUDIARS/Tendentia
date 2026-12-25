@@ -67,10 +67,12 @@ std::string compare(const Json& actual, const Json& expected, double tolerance,
 
 } // namespace
 
+std::filesystem::path golden_path(std::string_view path) {
+    return support::path_from_utf8(TENDENTIA_TESTS_DIR) / support::path_from_utf8(path);
+}
+
 Json read_golden(std::string_view path) {
-    const std::filesystem::path file =
-        support::path_from_utf8(TENDENTIA_TESTS_DIR) / support::path_from_utf8(path);
-    const std::optional<std::string> text = support::read_file(file);
+    const std::optional<std::string> text = support::read_file(golden_path(path));
     if (!text) throw std::runtime_error("見本を開けません: " + std::string(path));
     return Json::parse(*text);
 }

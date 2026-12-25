@@ -1,6 +1,8 @@
 // Domain: service-runtime
 #include "transfer/bundle_file.h"
 
+#include "support/file_text.h"
+
 #include <portus/crypto.hpp>
 #include <portus/json.hpp>
 #include <portus/text.hpp>
@@ -51,17 +53,8 @@ support::Expected<std::string> read_regular_file(const std::filesystem::path& pa
 
 support::Expected<std::string> create_bundle_file(const std::filesystem::path& path,
                                                   std::string_view text) {
-    std::ofstream file(path, std::ios::binary | std::ios::noreplace);
-    if (!file) return support::failure("output already exists or cannot be created");
-    using std::filesystem::perms;
-    std::error_code error; // 中身を書く前に、持ち主だけのファイルにする
-    std::filesystem::permissions(path, perms::owner_read | perms::owner_write, error);
-    if (!error) file.write(text.data(), std::ssize(text));
-    file.close();
-    if (error || !file) {
-        std::filesystem::remove(path, error);
-        return support::failure("output cannot be written");
-    }
+    if (!support::create_file(path, text))
+        return support::failure("output already exists or cannot be written");
     return sha256_hex(text);
 }
 

@@ -24,12 +24,13 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 | `src/access/` | だれの、どの要求を通すか。公開の入口、同じ端末の判定、Cloudflare Access の JWT |
 | `src/grok/` | Grok に頼む 8 つの調べもの。Concordia へ頼み、終わりを待って答えを受け取る ([仕様](../spec/feature/grok-jobs.md))。まだどこからも起こさない |
 | `src/login/` | Cernere のログイン。交換、途中の試み、ログインしている人、操作ごとの許可 |
+| `src/morning/` | 朝の報告の集計と、年代別の一覧の比較。サービスとは別のコマンド ([仕様](../spec/feature/morning-report.md)) |
 | `src/replica/` | 写し。collector の書き出しと、viewer が取りに行って入れるところ |
 | `src/runtime/` | 起動の設定 |
 | `src/screens/` | 画面の HTML ([仕様](../spec/feature/screens.md))。ブラウザ側は `web/app.js` と `web/login.js` |
 | `src/transfer/` | データの書き出しと取り込み、Memoria からの移行 ([仕様](../spec/feature/data-migration.md)) |
 | `src/app/` | HTTP の経路、応答の使い回し、画面のファイル、`main()` |
 | `tests/`、`testing/` | 単体テストと、その枠 |
-| `tools/` | Unicode の記号の表と、Node 版を動かして作る見本 (`tests/*/golden/`) の作り直し |
+| `tools/` | Unicode の記号の表と、Node 版を動かして作る見本 (`tests/*/golden/`) の作り直し。`tests/morning/golden/` だけは、このリポに無いスクリプトで作った |
 | `browser/` | 本物の Chrome で画面を操作する (`node browser/run.mjs --native <tendentia-server> --chrome <Chrome>`) |
 | `parity/` | Node 版と並べて動かし、DB と応答を比べる (`run.mjs` は応答と DB、`transfer.mjs` はデータの書き出しと取り込み。`--native <tendentia-server>` を付けて動かす。先にリポの直下で `npm ci`) |

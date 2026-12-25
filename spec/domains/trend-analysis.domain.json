@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:analysis|audience|grok|research|x_sample)/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:analysis|audience|grok|morning|research|x_sample)/[^/]+\\.(?:cpp|h)$"
     }
   ],
   "specRefs": [
@@ -38,6 +38,12 @@
     "spec/feature/trend-audience.md#声を出した人と目にした人",
     "spec/feature/trend-audience.md#幅と信頼度",
     "spec/feature/trend-audience.md#制約",
+    "spec/feature/morning-report.md#目的",
+    "spec/feature/morning-report.md#動かし方",
+    "spec/feature/morning-report.md#同じ話題かどうか",
+    "spec/feature/morning-report.md#予定と見込み",
+    "spec/feature/morning-report.md#年代別の比較",
+    "spec/feature/morning-report.md#制約",
     "spec/feature/x-sample.md#目的",
     "spec/feature/x-sample.md#入切と上限額",
     "spec/feature/x-sample.md#取るもの",
