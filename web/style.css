@@ -41,6 +41,8 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* マップは、読む前に測った幅で組む。あとから縦のスクロールバーが出ても、幅が変わらないようにする */
+html { scrollbar-gutter: stable; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   background: var(--bg);
