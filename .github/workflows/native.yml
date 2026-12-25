@@ -58,6 +58,9 @@ jobs:
         if: matrix.parity
         run: |
           npm ci --prefix ..
+          node tools/generate_trend_golden.mjs
+          node tools/generate_shape_golden.mjs
+          git diff --exit-code -- tests
           node parity/run.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
 
   windows:

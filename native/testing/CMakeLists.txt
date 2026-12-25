@@ -1,4 +1,6 @@
-# 単体テストの枠 (testing.h と main)
-add_library(tendentia_testing STATIC main.cpp)
+# 単体テストの枠 (testing.h と main) と、Node 版の見本を読む道具 (golden.h)
+add_library(tendentia_testing STATIC golden.cpp main.cpp)
 tendentia_configure(tendentia_testing)
 target_include_directories(tendentia_testing PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(tendentia_testing PUBLIC portus::portus PRIVATE tendentia_support)
+target_compile_definitions(tendentia_testing PRIVATE TENDENTIA_TESTS_DIR="${PROJECT_SOURCE_DIR}/tests")

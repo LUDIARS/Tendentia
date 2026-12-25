@@ -1,0 +1,6831 @@
+{
+ "now": "2026-10-14T09:00:00.000Z",
+ "config": {
+  "defaultsVersion": 4,
+  "enabled": true,
+  "intervalHours": 3,
+  "itemsPerSource": 12,
+  "retentionDays": 30,
+  "sources": [
+   {
+    "id": "general-a",
+    "name": "見本 general-a",
+    "genre": "general",
+    "kind": "wikipedia_top",
+    "url": "https://ja.wikipedia.org",
+    "enabled": true
+   },
+   {
+    "id": "general-b",
+    "name": "見本 general-b",
+    "genre": "general",
+    "kind": "rss",
+    "url": "https://one.example/feed?geo=JP",
+    "enabled": true
+   },
+   {
+    "id": "news-a",
+    "name": "見本 news-a",
+    "genre": "news",
+    "kind": "rss",
+    "url": "https://one.example/news.rss",
+    "enabled": true
+   },
+   {
+    "id": "tech-a",
+    "name": "見本 tech-a",
+    "genre": "tech",
+    "kind": "hn_top",
+    "url": "https://two.example",
+    "enabled": true
+   },
+   {
+    "id": "game-a",
+    "name": "見本 game-a",
+    "genre": "game",
+    "kind": "rss",
+    "url": "https://日本語.example/game",
+    "enabled": true
+   },
+   {
+    "id": "off",
+    "name": "見本 off",
+    "genre": "music",
+    "kind": "rss",
+    "url": "https://off.example/",
+    "enabled": false
+   },
+   {
+    "id": "never",
+    "name": "見本 never",
+    "genre": "novel",
+    "kind": "narou_ranking",
+    "url": "https://api.syosetu.com/novelapi/api/?order=dailypoint",
+    "enabled": true
+   }
+  ]
+ },
+ "sitePrefs": {
+  "genreWeights": {
+   "tech": 2,
+   "music": 0,
+   "game": 0.5
+  },
+  "keywords": [
+   "サンプル",
+   "ai",
+   "サンプル",
+   "…"
+  ]
+ },
+ "userPrefs": {
+  "genreWeights": {
+   "game": 3
+  },
+  "keywords": [
+   "見本"
+  ]
+ },
+ "snapshots": [
+  {
+   "sourceId": "general-a",
+   "genre": "general",
+   "fetchedAt": "2026-10-13T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/0/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/0/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "🎮 Z",
+     "subtitle": null,
+     "url": "https://item.example/0/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/0/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/0/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "㍿見本 サンプル",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "見本まつり が",
+     "subtitle": null,
+     "url": null,
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "㍿見本 株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/0/7",
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "🎮 Ⅳ巻",
+     "subtitle": null,
+     "url": null,
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "サンプル Sample Game 2",
+     "subtitle": null,
+     "url": "https://item.example/0/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "が 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/0/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "見本まつり 　空白　だらけ　",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/0/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "general-b",
+   "genre": "general",
+   "fetchedAt": "2026-10-13T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "サンプル が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/1/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/1/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/1/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "Z 架空の新作",
+     "subtitle": null,
+     "url": null,
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ｻﾝﾌﾟﾙ 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/1/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": null,
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/1/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "　空白　だらけ　 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/1/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "が ÅNGSTRÖM",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/1/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "news-a",
+   "genre": "news",
+   "fetchedAt": "2026-10-13T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/2/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/2/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "が !!!",
+     "subtitle": null,
+     "url": "https://item.example/2/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/2/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "ß と SS 見本まつり",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/2/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/2/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/2/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "ＡＩ エージェント !!!",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "メロい（仮） が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/2/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "Sample Game 2",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/2/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "　空白　だらけ　 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "game-a",
+   "genre": "game",
+   "fetchedAt": "2026-10-13T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": null,
+     "url": "https://item.example/3/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/3/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "Z サンプル",
+     "subtitle": null,
+     "url": "https://item.example/3/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/3/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/3/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/3/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "Ⅳ巻 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/3/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "🎮 テスト配信 🎮",
+     "subtitle": null,
+     "url": "https://item.example/3/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "メロい（仮） 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/3/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/3/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/3/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/3/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "off",
+   "genre": "music",
+   "fetchedAt": "2026-10-13T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "ß と SS サンプル",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "架空の新作 İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "🎮 が",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "Z İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/4/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "架空の新作 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/4/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント 🎮 テスト配信",
+     "subtitle": null,
+     "url": "https://item.example/4/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "株価 1,234.5円↑",
+     "subtitle": null,
+     "url": null,
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "㍿見本 架空の新作",
+     "subtitle": null,
+     "url": null,
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "ß と SS 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/4/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "サンプル ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/4/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "ß と SS",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/4/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "İstanbul ﬁlm が",
+     "subtitle": null,
+     "url": "https://item.example/4/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "general-a",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/5/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "🎮 Z",
+     "subtitle": null,
+     "url": "https://item.example/5/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/5/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "見本まつり が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/5/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "㍿見本 サンプル",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/5/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "🎮 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/5/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "㍿見本 株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "サンプル Sample Game 2",
+     "subtitle": null,
+     "url": "https://item.example/5/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "が 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/5/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "🎮 テスト配信 メロい（仮）",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "general-b",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "サンプル が",
+     "subtitle": null,
+     "url": "https://item.example/6/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/6/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "ｻﾝﾌﾟﾙ 見本まつり",
+     "subtitle": null,
+     "url": "https://item.example/6/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/6/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "Z 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/6/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": null,
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/6/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/6/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "　空白　だらけ　 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/6/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/6/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "が ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/6/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "news-a",
+   "genre": "news",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "ÅNGSTRÖM",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/7/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/7/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "が !!!",
+     "subtitle": null,
+     "url": "https://item.example/7/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/7/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/7/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ß と SS 見本まつり",
+     "subtitle": null,
+     "url": "https://item.example/7/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/7/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/7/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/7/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "ＡＩ エージェント !!!",
+     "subtitle": null,
+     "url": "https://item.example/7/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "Sample Game 2",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/7/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "　空白　だらけ　 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/7/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "tech-a",
+   "genre": "tech",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "İstanbul ﬁlm ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/8/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "Ⅳ巻 Z",
+     "subtitle": null,
+     "url": "https://item.example/8/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "ai-エージェント 🎮",
+     "subtitle": null,
+     "url": "https://item.example/8/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/8/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "Z 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/8/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "サンプル ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "架空の新作 ｻﾝﾌﾟﾙ",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "ÅNGSTRÖM ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/8/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "ÅNGSTRÖM ß と SS",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "名前・その② 名前・その②",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "!!! ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/8/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "が ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/8/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "game-a",
+   "genre": "game",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/9/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/9/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/9/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/9/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/9/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "Ⅳ巻 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/9/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/9/7",
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "メロい（仮） 名前・その②",
+     "subtitle": null,
+     "url": null,
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/9/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/9/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "🎮 テスト配信 🎮",
+     "subtitle": null,
+     "url": "https://item.example/9/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "off",
+   "genre": "music",
+   "fetchedAt": "2026-10-14T03:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "架空の新作 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/10/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "ß と SS サンプル",
+     "subtitle": null,
+     "url": "https://item.example/10/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "Z İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/10/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "ＡＩ エージェント 🎮 テスト配信",
+     "subtitle": null,
+     "url": "https://item.example/10/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "架空の新作 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/10/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "㍿見本 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/10/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "🎮 が",
+     "subtitle": null,
+     "url": "https://item.example/10/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "ß と SS 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/10/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/10/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/10/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "サンプル ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/10/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "Z ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/10/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "general-a",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/11/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": null,
+     "url": "https://item.example/11/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/11/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "🎮 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/11/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ÅNGSTRÖM 🎮",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "見本まつり が",
+     "subtitle": null,
+     "url": "https://item.example/11/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "🎮 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/11/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "🎮 テスト配信 メロい（仮）",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "㍿見本 株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "サンプル Sample Game 2",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "が 株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/11/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "general-b",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": false,
+   "error": "HTTP 429",
+   "items": [
+    {
+     "rank": 1,
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "サンプル が",
+     "subtitle": null,
+     "url": "https://item.example/12/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/12/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "Z 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/12/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/12/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/12/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "ｻﾝﾌﾟﾙ 見本まつり",
+     "subtitle": null,
+     "url": "https://item.example/12/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/12/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "架空の新作",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "　空白　だらけ　 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/12/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/12/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "が ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/12/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "news-a",
+   "genre": "news",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/13/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/13/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "が !!!",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/13/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/13/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ß と SS 見本まつり",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/13/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "ＡＩ エージェント !!!",
+     "subtitle": null,
+     "url": "https://item.example/13/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/13/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "Sample Game 2",
+     "subtitle": null,
+     "url": "https://item.example/13/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/13/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "　空白　だらけ　 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/13/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "tech-a",
+   "genre": "tech",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "が 　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/14/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/14/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "架空の新作 ｻﾝﾌﾟﾙ",
+     "subtitle": null,
+     "url": "https://item.example/14/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "ÅNGSTRÖM ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/14/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "ai-エージェント 🎮",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/14/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "Z 🎮 テスト配信",
+     "subtitle": null,
+     "url": "https://item.example/14/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "サンプル ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/14/7",
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "が ai-エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/14/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "ÅNGSTRÖM ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/14/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "!!! ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/14/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "名前・その② 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/14/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "game-a",
+   "genre": "game",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/15/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "Ⅳ巻 Z",
+     "subtitle": null,
+     "url": "https://item.example/15/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "　空白　だらけ　",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/15/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/15/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/15/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "Ⅳ巻 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/15/7",
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/15/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "メロい（仮） 名前・その②",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "🎮 テスト配信 🎮",
+     "subtitle": null,
+     "url": "https://item.example/15/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "off",
+   "genre": "music",
+   "fetchedAt": "2026-10-14T06:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "Z İstanbul ﬁlm",
+     "subtitle": null,
+     "url": null,
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "架空の新作 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/16/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "㍿見本 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/16/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "ß と SS サンプル",
+     "subtitle": null,
+     "url": "https://item.example/16/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "架空の新作 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/16/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント 🎮 テスト配信",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/16/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "サンプル ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/16/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "🎮 が",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "ß と SS 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/16/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "İstanbul ﬁlm ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/16/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/16/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "general-a",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": null,
+     "url": "https://item.example/17/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/17/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "見本まつり が",
+     "subtitle": null,
+     "url": null,
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "ÅNGSTRÖM 🎮",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "Sample Game 2 が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "🎮 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "🎮 テスト配信 メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/17/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "㍿見本 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/17/9",
+     "metric": null
+    },
+    {
+     "rank": 11,
+     "title": "サンプル Sample Game 2",
+     "subtitle": null,
+     "url": "https://item.example/17/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "が 株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "general-b",
+   "genre": "general",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "サンプル が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/1",
+     "metric": null
+    },
+    {
+     "rank": 3,
+     "title": "Z 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/4",
+     "metric": "400+ 検索"
+    },
+    {
+     "rank": 6,
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/18/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "名前・その② メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/18/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "ｻﾝﾌﾟﾙ 見本まつり",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "　空白　だらけ　 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/18/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "が ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/18/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "news-a",
+   "genre": "news",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": false,
+   "error": "HTTP 429",
+   "items": [
+    {
+     "rank": 1,
+     "title": "ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/19/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/19/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "が !!!",
+     "subtitle": null,
+     "url": "https://item.example/19/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "ß と SS 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/19/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "名前・その② 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/19/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/19/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "　空白　だらけ　 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": "https://item.example/19/8",
+     "metric": "800+ 検索"
+    },
+    {
+     "rank": 10,
+     "title": "Sample Game 2",
+     "subtitle": null,
+     "url": "https://item.example/19/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": null,
+     "url": "https://item.example/19/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/19/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  },
+  {
+   "sourceId": "tech-a",
+   "genre": "tech",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "見本まつり ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/0",
+     "metric": null
+    },
+    {
+     "rank": 2,
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "架空の新作 ｻﾝﾌﾟﾙ",
+     "subtitle": null,
+     "url": "https://item.example/20/2",
+     "metric": "200+ 検索"
+    },
+    {
+     "rank": 4,
+     "title": "ÅNGSTRÖM ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/20/3",
+     "metric": null
+    },
+    {
+     "rank": 5,
+     "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/20/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ai-エージェント 🎮",
+     "subtitle": null,
+     "url": "https://item.example/20/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "が ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/20/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "サンプル ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "Z 🎮 テスト配信",
+     "subtitle": null,
+     "url": "https://item.example/20/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "!!! ㍿見本",
+     "subtitle": null,
+     "url": null,
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "ÅNGSTRÖM ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/20/10",
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "名前・その② 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/20/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "game-a",
+   "genre": "game",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/21/0",
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/21/2",
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "Ⅳ巻 Z",
+     "subtitle": null,
+     "url": "https://item.example/21/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/21/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/5",
+     "metric": null
+    },
+    {
+     "rank": 7,
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/6",
+     "metric": null
+    },
+    {
+     "rank": 8,
+     "title": "ÅNGSTRÖM",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/7",
+     "metric": null
+    },
+    {
+     "rank": 9,
+     "title": "🎮 テスト配信 🎮",
+     "subtitle": null,
+     "url": "https://item.example/21/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "Ⅳ巻 İstanbul ﬁlm",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "株価 1,234.5円↑ İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/21/10",
+     "metric": "1000+ 検索"
+    },
+    {
+     "rank": 12,
+     "title": "メロい（仮） 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/21/11",
+     "metric": null
+    }
+   ]
+  },
+  {
+   "sourceId": "off",
+   "genre": "music",
+   "fetchedAt": "2026-10-14T09:00:00.000Z",
+   "ok": true,
+   "error": null,
+   "items": [
+    {
+     "rank": 1,
+     "title": "㍿見本 架空の新作",
+     "subtitle": "見本の作者",
+     "url": null,
+     "metric": "0+ 検索"
+    },
+    {
+     "rank": 2,
+     "title": "Z İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/22/1",
+     "metric": "100+ 検索"
+    },
+    {
+     "rank": 3,
+     "title": "架空の新作 İstanbul ﬁlm",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 4,
+     "title": "架空の新作 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/22/3",
+     "metric": "300+ 検索"
+    },
+    {
+     "rank": 5,
+     "title": "İstanbul ﬁlm ÅNGSTRÖM",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/22/4",
+     "metric": null
+    },
+    {
+     "rank": 6,
+     "title": "ＡＩ エージェント 🎮 テスト配信",
+     "subtitle": null,
+     "url": "https://item.example/22/5",
+     "metric": "500+ 検索"
+    },
+    {
+     "rank": 7,
+     "title": "サンプル ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/22/6",
+     "metric": "600+ 検索"
+    },
+    {
+     "rank": 8,
+     "title": "株価 1,234.5円↑",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/22/7",
+     "metric": "700+ 検索"
+    },
+    {
+     "rank": 9,
+     "title": "ß と SS",
+     "subtitle": null,
+     "url": "https://item.example/22/8",
+     "metric": null
+    },
+    {
+     "rank": 10,
+     "title": "🎮 が",
+     "subtitle": null,
+     "url": "https://item.example/22/9",
+     "metric": "900+ 検索"
+    },
+    {
+     "rank": 11,
+     "title": "ß と SS 株価 1,234.5円↑",
+     "subtitle": null,
+     "url": null,
+     "metric": null
+    },
+    {
+     "rank": 12,
+     "title": "İstanbul ﬁlm ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/22/11",
+     "metric": "1100+ 検索"
+    }
+   ]
+  }
+ ],
+ "clicks": [
+  {
+   "user": null,
+   "key": "テスト配信",
+   "genre": "game",
+   "sourceId": "general-a",
+   "title": "🎮 テスト配信",
+   "at": "2026-09-27T18:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "サンプル",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "ｻﾝﾌﾟﾙ",
+   "at": "2026-07-24T02:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "サンプル",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "サンプル",
+   "at": "2026-09-27T22:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "記号",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "!!!",
+   "at": "2026-09-27T04:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "株式会社見本",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "at": "2026-07-20T17:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "iv巻",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "Ⅳ巻",
+   "at": "2026-09-07T09:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "ångström",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "ÅNGSTRÖM",
+   "at": "2026-08-19T18:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "が",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "が",
+   "at": "2026-08-09T12:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "iv巻",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "Ⅳ巻",
+   "at": "2026-09-13T00:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "株価12345円",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "株価 1,234.5円↑",
+   "at": "2026-07-20T00:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "見本まつり",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "見本まつり",
+   "at": "2026-09-05T12:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "見本まつり",
+   "genre": "game",
+   "sourceId": "general-a",
+   "title": "見本まつり",
+   "at": "2026-07-18T15:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "テスト配信",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "🎮 テスト配信",
+   "at": "2026-10-13T15:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "記号",
+   "genre": "music",
+   "sourceId": "general-a",
+   "at": "2026-07-14T14:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "空白だらけ",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "　空白　だらけ　",
+   "at": "2026-08-05T05:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "aiエージェント",
+   "genre": "game",
+   "sourceId": "general-a",
+   "at": "2026-09-15T11:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "ångström",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "ÅNGSTRÖM",
+   "at": "2026-09-10T17:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "記号",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "🎮",
+   "at": "2026-07-10T22:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "ångström",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "ÅNGSTRÖM",
+   "at": "2026-10-12T01:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "株価12345円",
+   "genre": "news",
+   "sourceId": "general-a",
+   "at": "2026-08-08T11:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "架空の新作",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "架空の新作",
+   "at": "2026-09-04T07:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "名前その2",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "at": "2026-09-25T00:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "記号",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "at": "2026-09-04T03:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "名前その2",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "名前・その②",
+   "at": "2026-09-13T13:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "ångström",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "ÅNGSTRÖM",
+   "at": "2026-10-01T21:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "記号",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "!!!",
+   "at": "2026-08-03T11:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "ßとss",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "at": "2026-07-22T05:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "記号",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "at": "2026-08-30T17:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "空白だらけ",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "　空白　だらけ　",
+   "at": "2026-08-16T05:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "名前その2",
+   "genre": "music",
+   "sourceId": "general-a",
+   "at": "2026-08-04T17:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "株式会社見本",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "㍿見本",
+   "at": "2026-08-30T23:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "見本まつり",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "見本まつり",
+   "at": "2026-09-22T23:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "架空の新作",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "架空の新作",
+   "at": "2026-08-24T18:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "記号",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "!!!",
+   "at": "2026-08-21T10:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "メロい仮",
+   "genre": "game",
+   "sourceId": "general-a",
+   "title": "メロい（仮）",
+   "at": "2026-10-06T13:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "ßとss",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "ß と SS",
+   "at": "2026-09-02T14:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "テスト配信",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "🎮 テスト配信",
+   "at": "2026-08-19T06:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "サンプル",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "ｻﾝﾌﾟﾙ",
+   "at": "2026-09-10T06:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "メロい仮",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "メロい（仮）",
+   "at": "2026-08-12T02:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "テスト配信",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "🎮 テスト配信",
+   "at": "2026-07-08T09:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "サンプル",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "ｻﾝﾌﾟﾙ",
+   "at": "2026-09-21T07:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "見本まつり",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "見本まつり",
+   "at": "2026-08-28T22:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "株式会社見本",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "㍿見本",
+   "at": "2026-09-28T14:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "メロい仮",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "メロい（仮）",
+   "at": "2026-07-07T11:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "aiエージェント",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "ＡＩ エージェント",
+   "at": "2026-07-28T16:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "株価12345円",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "株価 1,234.5円↑",
+   "at": "2026-07-29T04:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "が",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "が",
+   "at": "2026-09-27T23:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "サンプル",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "ｻﾝﾌﾟﾙ",
+   "at": "2026-08-31T08:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "iv巻",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "Ⅳ巻",
+   "at": "2026-09-26T19:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "メロい仮",
+   "genre": "news",
+   "sourceId": "general-a",
+   "title": "メロい（仮）",
+   "at": "2026-09-05T07:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "サンプル",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "ｻﾝﾌﾟﾙ",
+   "at": "2026-08-12T05:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "記号",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "🎮",
+   "at": "2026-07-12T19:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "見本まつり",
+   "genre": "general",
+   "sourceId": "general-a",
+   "title": "見本まつり",
+   "at": "2026-08-14T00:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "ßとss",
+   "genre": "game",
+   "sourceId": "general-a",
+   "at": "2026-09-11T04:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "サンプル",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "サンプル",
+   "at": "2026-09-24T18:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "ßとss",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "ß と SS",
+   "at": "2026-07-09T23:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "が",
+   "genre": "tech",
+   "sourceId": "general-a",
+   "title": "が",
+   "at": "2026-07-30T10:00:00.000Z"
+  },
+  {
+   "user": null,
+   "key": "ångström",
+   "genre": "music",
+   "sourceId": "general-a",
+   "title": "ÅNGSTRÖM",
+   "at": "2026-07-08T17:00:00.000Z"
+  },
+  {
+   "user": "user-0",
+   "key": "ßとss",
+   "genre": "ai",
+   "sourceId": "general-a",
+   "title": "ß と SS",
+   "at": "2026-07-14T03:00:00.000Z"
+  },
+  {
+   "user": "user-1",
+   "key": "テスト配信",
+   "genre": "game",
+   "sourceId": "general-a",
+   "title": "🎮 テスト配信",
+   "at": "2026-10-04T22:00:00.000Z"
+  }
+ ],
+ "keys": [
+  [
+   "架空の新作",
+   "架空の新作"
+  ],
+  [
+   "ＡＩ エージェント",
+   "aiエージェント"
+  ],
+  [
+   "ai-エージェント",
+   "aiエージェント"
+  ],
+  [
+   "見本まつり",
+   "見本まつり"
+  ],
+  [
+   "Sample Game 2",
+   "samplegame2"
+  ],
+  [
+   "ｻﾝﾌﾟﾙ",
+   "サンプル"
+  ],
+  [
+   "サンプル",
+   "サンプル"
+  ],
+  [
+   "メロい（仮）",
+   "メロい仮"
+  ],
+  [
+   "🎮 テスト配信",
+   "テスト配信"
+  ],
+  [
+   "🎮",
+   ""
+  ],
+  [
+   "Ⅳ巻",
+   "iv巻"
+  ],
+  [
+   "㍿見本",
+   "株式会社見本"
+  ],
+  [
+   "Z",
+   "z"
+  ],
+  [
+   "株価 1,234.5円↑",
+   "株価12345円"
+  ],
+  [
+   "İstanbul ﬁlm",
+   "i̇stanbulfilm"
+  ],
+  [
+   "ÅNGSTRÖM",
+   "ångström"
+  ],
+  [
+   "が",
+   "が"
+  ],
+  [
+   "が",
+   "が"
+  ],
+  [
+   "　空白　だらけ　",
+   "空白だらけ"
+  ],
+  [
+   "!!!",
+   ""
+  ],
+  [
+   "名前・その②",
+   "名前その2"
+  ],
+  [
+   "ß と SS",
+   "ßとss"
+  ],
+  [
+   "𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家",
+   "𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家𠮷野家"
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  [
+   "ﷺ",
+   "صلىاللهعليهوسلم"
+  ],
+  [
+   "①②③",
+   "123"
+  ],
+  [
+   "½",
+   "12"
+  ],
+  [
+   "𝒜𝓑",
+   "ab"
+  ],
+  [
+   "한글",
+   "한글"
+  ],
+  [
+   "é́",
+   "é́"
+  ],
+  [
+   "​zero­width",
+   "​zero­width"
+  ],
+  [
+   "＃タグ_1",
+   "タグ1"
+  ],
+  [
+   "〜~∼",
+   ""
+  ],
+  [
+   "ー−‐",
+   "ー"
+  ],
+  [
+   "👨‍👩‍👧",
+   "‍‍"
+  ],
+  [
+   "🇯🇵",
+   ""
+  ],
+  [
+   "٣٤",
+   "٣٤"
+  ],
+  [
+   "Ǆ",
+   "dž"
+  ],
+  [
+   "ẞ",
+   "ß"
+  ]
+ ],
+ "expected": {
+  "settings": [
+   {
+    "key": "trend_crawler.config",
+    "value": "{\"defaultsVersion\":4,\"enabled\":true,\"intervalHours\":3,\"itemsPerSource\":12,\"retentionDays\":30,\"sources\":[{\"id\":\"general-a\",\"name\":\"見本 general-a\",\"genre\":\"general\",\"kind\":\"wikipedia_top\",\"url\":\"https://ja.wikipedia.org\",\"enabled\":true},{\"id\":\"general-b\",\"name\":\"見本 general-b\",\"genre\":\"general\",\"kind\":\"rss\",\"url\":\"https://one.example/feed?geo=JP\",\"enabled\":true},{\"id\":\"news-a\",\"name\":\"見本 news-a\",\"genre\":\"news\",\"kind\":\"rss\",\"url\":\"https://one.example/news.rss\",\"enabled\":true},{\"id\":\"tech-a\",\"name\":\"見本 tech-a\",\"genre\":\"tech\",\"kind\":\"hn_top\",\"url\":\"https://two.example\",\"enabled\":true},{\"id\":\"game-a\",\"name\":\"見本 game-a\",\"genre\":\"game\",\"kind\":\"rss\",\"url\":\"https://日本語.example/game\",\"enabled\":true},{\"id\":\"off\",\"name\":\"見本 off\",\"genre\":\"music\",\"kind\":\"rss\",\"url\":\"https://off.example/\",\"enabled\":false},{\"id\":\"never\",\"name\":\"見本 never\",\"genre\":\"novel\",\"kind\":\"narou_ranking\",\"url\":\"https://api.syosetu.com/novelapi/api/?order=dailypoint\",\"enabled\":true}]}"
+   },
+   {
+    "key": "trend_crawler.interest",
+    "value": "{\"genreWeights\":{\"tech\":2,\"music\":0,\"game\":0.5},\"keywords\":[\"サンプル\",\"ai\",\"…\"]}"
+   }
+  ],
+  "overview": {
+   "lastCrawledAt": "2026-10-14T09:00:00.000Z",
+   "crossHits": [
+    {
+     "key": "ångström",
+     "title": "ÅNGSTRÖM 🎮",
+     "sources": [
+      {
+       "sourceId": "general-a",
+       "name": "見本 general-a",
+       "genre": "general",
+       "rank": 6
+      },
+      {
+       "sourceId": "news-a",
+       "name": "見本 news-a",
+       "genre": "news",
+       "rank": 1
+      },
+      {
+       "sourceId": "game-a",
+       "name": "見本 game-a",
+       "genre": "game",
+       "rank": 8
+      }
+     ]
+    },
+    {
+     "key": "aiエージェント",
+     "title": "ＡＩ エージェント",
+     "sources": [
+      {
+       "sourceId": "general-a",
+       "name": "見本 general-a",
+       "genre": "general",
+       "rank": 3
+      },
+      {
+       "sourceId": "news-a",
+       "name": "見本 news-a",
+       "genre": "news",
+       "rank": 8
+      },
+      {
+       "sourceId": "tech-a",
+       "name": "見本 tech-a",
+       "genre": "tech",
+       "rank": 6
+      }
+     ]
+    },
+    {
+     "key": "iv巻z",
+     "title": "Ⅳ巻 Z",
+     "sources": [
+      {
+       "sourceId": "tech-a",
+       "name": "見本 tech-a",
+       "genre": "tech",
+       "rank": 2
+      },
+      {
+       "sourceId": "game-a",
+       "name": "見本 game-a",
+       "genre": "game",
+       "rank": 4
+      }
+     ]
+    },
+    {
+     "key": "テスト配信iv巻",
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "sources": [
+      {
+       "sourceId": "general-a",
+       "name": "見本 general-a",
+       "genre": "general",
+       "rank": 4
+      },
+      {
+       "sourceId": "news-a",
+       "name": "見本 news-a",
+       "genre": "news",
+       "rank": 9
+      }
+     ]
+    }
+   ],
+   "genres": [
+    {
+     "genre": "general",
+     "label": "総合 (検索・閲覧)",
+     "highlights": [
+      {
+       "title": "ＡＩ エージェント",
+       "url": "https://item.example/17/2",
+       "sourceName": "見本 general-a",
+       "rank": 3,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "🎮 テスト配信 Ⅳ巻",
+       "url": "https://item.example/17/3",
+       "sourceName": "見本 general-a",
+       "rank": 4,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "ÅNGSTRÖM 🎮",
+       "url": "https://item.example/17/5",
+       "sourceName": "見本 general-a",
+       "rank": 6,
+       "reasons": [
+        "cross"
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "sourceId": "general-a",
+       "name": "見本 general-a",
+       "kind": "wikipedia_top",
+       "url": "https://ja.wikipedia.org",
+       "fetchedAt": "2026-10-14T09:00:00.000Z",
+       "error": null,
+       "items": [
+        {
+         "rank": 1,
+         "title": "İstanbul ﬁlm Z",
+         "subtitle": null,
+         "url": "https://item.example/17/0",
+         "metric": "0+ 検索",
+         "key": "i̇stanbulfilmz",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 2,
+         "title": "メロい（仮）",
+         "subtitle": null,
+         "url": "https://item.example/17/1",
+         "metric": null,
+         "key": "メロい仮",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 3,
+         "title": "ＡＩ エージェント",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/2",
+         "metric": null,
+         "key": "aiエージェント",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 4,
+         "title": "🎮 テスト配信 Ⅳ巻",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/3",
+         "metric": null,
+         "key": "テスト配信iv巻",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 5,
+         "title": "見本まつり が",
+         "subtitle": null,
+         "url": null,
+         "metric": "400+ 検索",
+         "key": "見本まつりが",
+         "movement": {
+          "status": "up",
+          "delta": 2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 6,
+         "title": "ÅNGSTRÖM 🎮",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/5",
+         "metric": null,
+         "key": "ångström",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T06:00:00.000Z"
+        },
+        {
+         "rank": 7,
+         "title": "Sample Game 2 が",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/6",
+         "metric": null,
+         "key": "samplegame2が",
+         "movement": {
+          "status": "new",
+          "delta": null
+         },
+         "firstSeenAt": "2026-10-14T09:00:00.000Z"
+        },
+        {
+         "rank": 8,
+         "title": "🎮 Ⅳ巻",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/7",
+         "metric": "700+ 検索",
+         "key": "iv巻",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 9,
+         "title": "🎮 テスト配信 メロい（仮）",
+         "subtitle": null,
+         "url": "https://item.example/17/8",
+         "metric": null,
+         "key": "テスト配信メロい仮",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 10,
+         "title": "㍿見本 株価 1,234.5円↑",
+         "subtitle": null,
+         "url": "https://item.example/17/9",
+         "metric": null,
+         "key": "株式会社見本株価12345円",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 11,
+         "title": "サンプル Sample Game 2",
+         "subtitle": null,
+         "url": "https://item.example/17/10",
+         "metric": "1000+ 検索",
+         "key": "サンプルsamplegame2",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 12,
+         "title": "が 株価 1,234.5円↑",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/17/11",
+         "metric": "1100+ 検索",
+         "key": "が株価12345円",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        }
+       ]
+      },
+      {
+       "sourceId": "general-b",
+       "name": "見本 general-b",
+       "kind": "rss",
+       "url": "https://one.example/feed?geo=JP",
+       "fetchedAt": "2026-10-14T09:00:00.000Z",
+       "error": null,
+       "items": [
+        {
+         "rank": 1,
+         "title": "　空白　だらけ　 ai-エージェント",
+         "subtitle": null,
+         "url": "https://item.example/18/0",
+         "metric": null,
+         "key": "空白だらけaiエージェント",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 2,
+         "title": "サンプル が",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/18/1",
+         "metric": null,
+         "key": "サンプルが",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 3,
+         "title": "Z 架空の新作",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/18/2",
+         "metric": null,
+         "key": "z架空の新作",
+         "movement": {
+          "status": "up",
+          "delta": 3
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 4,
+         "title": "架空の新作",
+         "subtitle": null,
+         "url": "https://item.example/18/3",
+         "metric": null,
+         "key": "架空の新作",
+         "movement": {
+          "status": "up",
+          "delta": 4
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 5,
+         "title": "🎮 テスト配信 ㍿見本",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/18/4",
+         "metric": "400+ 検索",
+         "key": "テスト配信株式会社見本",
+         "movement": {
+          "status": "down",
+          "delta": -2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 6,
+         "title": "㍿見本 ＡＩ エージェント",
+         "subtitle": null,
+         "url": "https://item.example/18/5",
+         "metric": "500+ 検索",
+         "key": "株式会社見本aiエージェント",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 7,
+         "title": "🎮 テスト配信 が",
+         "subtitle": null,
+         "url": "https://item.example/18/6",
+         "metric": null,
+         "key": "テスト配信が",
+         "movement": {
+          "status": "down",
+          "delta": -2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 8,
+         "title": "　空白　だらけ　 架空の新作",
+         "subtitle": null,
+         "url": "https://item.example/18/7",
+         "metric": "700+ 検索",
+         "key": "空白だらけ架空の新作",
+         "movement": {
+          "status": "up",
+          "delta": 3
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 9,
+         "title": "名前・その② メロい（仮）",
+         "subtitle": null,
+         "url": "https://item.example/18/8",
+         "metric": "800+ 検索",
+         "key": "名前その2メロい仮",
+         "movement": {
+          "status": "new",
+          "delta": null
+         },
+         "firstSeenAt": "2026-10-14T09:00:00.000Z"
+        },
+        {
+         "rank": 10,
+         "title": "ｻﾝﾌﾟﾙ 見本まつり",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/18/9",
+         "metric": "900+ 検索",
+         "key": "サンプル見本まつり",
+         "movement": {
+          "status": "down",
+          "delta": -6
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 11,
+         "title": "　空白　だらけ　 名前・その②",
+         "subtitle": null,
+         "url": "https://item.example/18/10",
+         "metric": null,
+         "key": "空白だらけ名前その2",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 12,
+         "title": "が ÅNGSTRÖM",
+         "subtitle": null,
+         "url": "https://item.example/18/11",
+         "metric": null,
+         "key": "がångström",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "genre": "news",
+     "label": "ニュース・社会",
+     "highlights": [
+      {
+       "title": "ÅNGSTRÖM",
+       "url": "https://item.example/13/0",
+       "sourceName": "見本 news-a",
+       "rank": 1,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "ＡＩ エージェント !!!",
+       "url": "https://item.example/13/7",
+       "sourceName": "見本 news-a",
+       "rank": 8,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "🎮 テスト配信 Ⅳ巻",
+       "url": "https://item.example/13/8",
+       "sourceName": "見本 news-a",
+       "rank": 9,
+       "reasons": [
+        "cross"
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "sourceId": "news-a",
+       "name": "見本 news-a",
+       "kind": "rss",
+       "url": "https://one.example/news.rss",
+       "fetchedAt": "2026-10-14T06:00:00.000Z",
+       "error": "HTTP 429",
+       "items": [
+        {
+         "rank": 1,
+         "title": "ÅNGSTRÖM",
+         "subtitle": null,
+         "url": "https://item.example/13/0",
+         "metric": null,
+         "key": "ångström",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 2,
+         "title": "架空の新作 ÅNGSTRÖM",
+         "subtitle": null,
+         "url": "https://item.example/13/1",
+         "metric": "100+ 検索",
+         "key": "架空の新作ångström",
+         "movement": {
+          "status": "up",
+          "delta": 2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 3,
+         "title": "が !!!",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/13/2",
+         "metric": "200+ 検索",
+         "key": "が",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 4,
+         "title": "İstanbul ﬁlm 名前・その②",
+         "subtitle": null,
+         "url": "https://item.example/13/3",
+         "metric": null,
+         "key": "i̇stanbulfilm名前その2",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 5,
+         "title": "メロい（仮） が",
+         "subtitle": null,
+         "url": "https://item.example/13/4",
+         "metric": "400+ 検索",
+         "key": "メロい仮が",
+         "movement": {
+          "status": "down",
+          "delta": -3
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 6,
+         "title": "ß と SS 見本まつり",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/13/5",
+         "metric": "500+ 検索",
+         "key": "ßとss見本まつり",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 7,
+         "title": "İstanbul ﬁlm",
+         "subtitle": null,
+         "url": "https://item.example/13/6",
+         "metric": "600+ 検索",
+         "key": "i̇stanbulfilm",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 8,
+         "title": "ＡＩ エージェント !!!",
+         "subtitle": null,
+         "url": "https://item.example/13/7",
+         "metric": "700+ 検索",
+         "key": "aiエージェント",
+         "movement": {
+          "status": "up",
+          "delta": 2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 9,
+         "title": "🎮 テスト配信 Ⅳ巻",
+         "subtitle": null,
+         "url": "https://item.example/13/8",
+         "metric": "800+ 検索",
+         "key": "テスト配信iv巻",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 10,
+         "title": "Sample Game 2",
+         "subtitle": null,
+         "url": "https://item.example/13/9",
+         "metric": "900+ 検索",
+         "key": "samplegame2",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 11,
+         "title": "メロい（仮） が",
+         "subtitle": null,
+         "url": "https://item.example/13/10",
+         "metric": null,
+         "key": "メロい仮が",
+         "movement": {
+          "status": "down",
+          "delta": -9
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 12,
+         "title": "　空白　だらけ　 株価 1,234.5円↑",
+         "subtitle": null,
+         "url": "https://item.example/13/11",
+         "metric": "1100+ 検索",
+         "key": "空白だらけ株価12345円",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "genre": "tech",
+     "label": "IT",
+     "highlights": [
+      {
+       "title": "Ⅳ巻 Z",
+       "url": "https://item.example/20/1",
+       "sourceName": "見本 tech-a",
+       "rank": 2,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "ai-エージェント 🎮",
+       "url": "https://item.example/20/5",
+       "sourceName": "見本 tech-a",
+       "rank": 6,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "見本まつり ＡＩ エージェント",
+       "url": "https://item.example/20/0",
+       "sourceName": "見本 tech-a",
+       "rank": 1,
+       "reasons": [
+        "new"
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "sourceId": "tech-a",
+       "name": "見本 tech-a",
+       "kind": "hn_top",
+       "url": "https://two.example",
+       "fetchedAt": "2026-10-14T09:00:00.000Z",
+       "error": null,
+       "items": [
+        {
+         "rank": 1,
+         "title": "見本まつり ＡＩ エージェント",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/20/0",
+         "metric": null,
+         "key": "見本まつりaiエージェント",
+         "movement": {
+          "status": "new",
+          "delta": null
+         },
+         "firstSeenAt": "2026-10-14T09:00:00.000Z"
+        },
+        {
+         "rank": 2,
+         "title": "Ⅳ巻 Z",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/20/1",
+         "metric": "100+ 検索",
+         "key": "iv巻z",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 3,
+         "title": "架空の新作 ｻﾝﾌﾟﾙ",
+         "subtitle": null,
+         "url": "https://item.example/20/2",
+         "metric": "200+ 検索",
+         "key": "架空の新作サンプル",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 4,
+         "title": "ÅNGSTRÖM ㍿見本",
+         "subtitle": null,
+         "url": "https://item.example/20/3",
+         "metric": null,
+         "key": "ångström株式会社見本",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 5,
+         "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+         "subtitle": null,
+         "url": "https://item.example/20/4",
+         "metric": null,
+         "key": "サンプルi̇stanbulfilm",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 6,
+         "title": "ai-エージェント 🎮",
+         "subtitle": null,
+         "url": "https://item.example/20/5",
+         "metric": "500+ 検索",
+         "key": "aiエージェント",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 7,
+         "title": "が ai-エージェント",
+         "subtitle": null,
+         "url": "https://item.example/20/6",
+         "metric": null,
+         "key": "がaiエージェント",
+         "movement": {
+          "status": "up",
+          "delta": 2
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 8,
+         "title": "サンプル ＡＩ エージェント",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/20/7",
+         "metric": "700+ 検索",
+         "key": "サンプルaiエージェント",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 9,
+         "title": "Z 🎮 テスト配信",
+         "subtitle": null,
+         "url": "https://item.example/20/8",
+         "metric": null,
+         "key": "zテスト配信",
+         "movement": {
+          "status": "down",
+          "delta": -2
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 10,
+         "title": "!!! ㍿見本",
+         "subtitle": null,
+         "url": null,
+         "metric": "900+ 検索",
+         "key": "株式会社見本",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 11,
+         "title": "ÅNGSTRÖM ß と SS",
+         "subtitle": null,
+         "url": "https://item.example/20/10",
+         "metric": null,
+         "key": "ångströmßとss",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        },
+        {
+         "rank": 12,
+         "title": "名前・その② 名前・その②",
+         "subtitle": null,
+         "url": "https://item.example/20/11",
+         "metric": null,
+         "key": "名前その2名前その2",
+         "movement": {
+          "status": "same",
+          "delta": 0
+         },
+         "firstSeenAt": "2026-10-14T03:00:00.000Z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "genre": "game",
+     "label": "ゲーム",
+     "highlights": [
+      {
+       "title": "Ⅳ巻 Z",
+       "url": "https://item.example/21/3",
+       "sourceName": "見本 game-a",
+       "rank": 4,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "ÅNGSTRÖM",
+       "url": "https://item.example/21/7",
+       "sourceName": "見本 game-a",
+       "rank": 8,
+       "reasons": [
+        "cross"
+       ]
+      },
+      {
+       "title": "株価 1,234.5円↑ İstanbul ﬁlm",
+       "url": "https://item.example/21/10",
+       "sourceName": "見本 game-a",
+       "rank": 11,
+       "reasons": [
+        "new"
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "sourceId": "game-a",
+       "name": "見本 game-a",
+       "kind": "rss",
+       "url": "https://日本語.example/game",
+       "fetchedAt": "2026-10-14T09:00:00.000Z",
+       "error": null,
+       "items": [
+        {
+         "rank": 1,
+         "title": "株価 1,234.5円↑ 架空の新作",
+         "subtitle": null,
+         "url": "https://item.example/21/0",
+         "metric": "0+ 検索",
+         "key": "株価12345円架空の新作",
+         "movement": {
+          "status": "up",
+          "delta": 1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 2,
+         "title": "Sample Game 2 見本まつり",
+         "subtitle": null,
+         "url": null,
+         "metric": "100+ 検索",
+         "key": "samplegame2見本まつり",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 3,
+         "title": "!!!",
+         "subtitle": null,
+         "url": "https://item.example/21/2",
+         "metric": null,
+         "key": "",
+         "movement": {
+          "status": "up",
+          "delta": 2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 4,
+         "title": "Ⅳ巻 Z",
+         "subtitle": null,
+         "url": "https://item.example/21/3",
+         "metric": "300+ 検索",
+         "key": "iv巻z",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 5,
+         "title": "　空白　だらけ　",
+         "subtitle": null,
+         "url": "https://item.example/21/4",
+         "metric": null,
+         "key": "空白だらけ",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 6,
+         "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/21/5",
+         "metric": null,
+         "key": "サンプルテスト配信",
+         "movement": {
+          "status": "up",
+          "delta": 3
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 7,
+         "title": "ＡＩ エージェント ㍿見本",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/21/6",
+         "metric": null,
+         "key": "aiエージェント株式会社見本",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 8,
+         "title": "ÅNGSTRÖM",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/21/7",
+         "metric": null,
+         "key": "ångström",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 9,
+         "title": "🎮 テスト配信 🎮",
+         "subtitle": null,
+         "url": "https://item.example/21/8",
+         "metric": null,
+         "key": "テスト配信",
+         "movement": {
+          "status": "up",
+          "delta": 3
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 10,
+         "title": "Ⅳ巻 İstanbul ﬁlm",
+         "subtitle": "見本の作者",
+         "url": "https://item.example/21/9",
+         "metric": "900+ 検索",
+         "key": "iv巻i̇stanbulfilm",
+         "movement": {
+          "status": "down",
+          "delta": -2
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        },
+        {
+         "rank": 11,
+         "title": "株価 1,234.5円↑ İstanbul ﬁlm",
+         "subtitle": null,
+         "url": "https://item.example/21/10",
+         "metric": "1000+ 検索",
+         "key": "株価12345円i̇stanbulfilm",
+         "movement": {
+          "status": "new",
+          "delta": null
+         },
+         "firstSeenAt": "2026-10-14T09:00:00.000Z"
+        },
+        {
+         "rank": 12,
+         "title": "メロい（仮） 名前・その②",
+         "subtitle": null,
+         "url": "https://item.example/21/11",
+         "metric": null,
+         "key": "メロい仮名前その2",
+         "movement": {
+          "status": "down",
+          "delta": -1
+         },
+         "firstSeenAt": "2026-10-13T03:00:00.000Z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "genre": "novel",
+     "label": "小説",
+     "highlights": [],
+     "sources": [
+      {
+       "sourceId": "never",
+       "name": "見本 never",
+       "kind": "narou_ranking",
+       "url": "https://api.syosetu.com/novelapi/api/?order=dailypoint",
+       "fetchedAt": null,
+       "error": null,
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  "siteMap": {
+   "lastCrawledAt": "2026-10-14T09:00:00.000Z",
+   "prefs": {
+    "genreWeights": {
+     "tech": 2,
+     "music": 0,
+     "game": 0.5
+    },
+    "keywords": [
+     "サンプル",
+     "ai",
+     "…"
+    ]
+   },
+   "genres": [
+    {
+     "genre": "general",
+     "label": "総合 (検索・閲覧)",
+     "weight": 1,
+     "count": 16
+    },
+    {
+     "genre": "news",
+     "label": "ニュース・社会",
+     "weight": 1,
+     "count": 6
+    },
+    {
+     "genre": "tech",
+     "label": "IT",
+     "weight": 2,
+     "count": 7
+    },
+    {
+     "genre": "game",
+     "label": "ゲーム",
+     "weight": 0.5,
+     "count": 6
+    },
+    {
+     "genre": "novel",
+     "label": "小説",
+     "weight": 1,
+     "count": 0
+    }
+   ],
+   "tiles": [
+    {
+     "key": "見本まつりaiエージェント",
+     "title": "見本まつり ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/0",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 1,
+     "movement": {
+      "status": "new",
+      "delta": null
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "気になる言葉「ai」",
+      "新登場"
+     ],
+     "interest": 1
+    },
+    {
+     "key": "架空の新作サンプル",
+     "title": "架空の新作 ｻﾝﾌﾟﾙ",
+     "subtitle": null,
+     "url": "https://item.example/20/2",
+     "metric": "200+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "気になる言葉「サンプル」"
+     ],
+     "interest": 0.8681996232754223
+    },
+    {
+     "key": "aiエージェント",
+     "title": "ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/2",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "気になる言葉「ai」",
+      "よく開くジャンル",
+      "開いたことがある話題",
+      "複数のサイトで話題"
+     ],
+     "interest": 0.8601792382147571
+    },
+    {
+     "key": "サンプルi̇stanbulfilm",
+     "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/20/4",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 5,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "気になる言葉「サンプル」"
+     ],
+     "interest": 0.8481073993474955
+    },
+    {
+     "key": "サンプルaiエージェント",
+     "title": "サンプル ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/7",
+     "metric": "700+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 8,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "気になる言葉「サンプル」「ai」"
+     ],
+     "interest": 0.801110351586922
+    },
+    {
+     "key": "iv巻z",
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/1",
+     "metric": "100+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 2,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "複数のサイトで話題"
+     ],
+     "interest": 0.7789738131401196
+    },
+    {
+     "key": "がaiエージェント",
+     "title": "が ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/20/6",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 7,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "ジャンルの興味 ×2",
+      "気になる言葉「ai」"
+     ],
+     "interest": 0.7725446244746836
+    },
+    {
+     "key": "空白だらけaiエージェント",
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/0",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 1,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "気になる言葉「ai」",
+      "よく開くジャンル"
+     ],
+     "interest": 0.7002359094443227
+    },
+    {
+     "key": "サンプルが",
+     "title": "サンプル が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/1",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 2,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "気になる言葉「サンプル」",
+      "よく開くジャンル"
+     ],
+     "interest": 0.6712068913409632
+    },
+    {
+     "key": "ångström株式会社見本",
+     "title": "ÅNGSTRÖM ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/20/3",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 4,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "ジャンルの興味 ×2"
+     ],
+     "interest": 0.6038728038402027
+    },
+    {
+     "key": "株式会社見本aiエージェント",
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/5",
+     "metric": "500+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 6,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "気になる言葉「ai」",
+      "よく開くジャンル"
+     ],
+     "interest": 0.5837987758238959
+    },
+    {
+     "key": "ångström",
+     "title": "ÅNGSTRÖM 🎮",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/5",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 6,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル",
+      "開いたことがある話題",
+      "複数のサイトで話題"
+     ],
+     "interest": 0.5497153329172296
+    },
+    {
+     "key": "テスト配信iv巻",
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/3",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "よく開くジャンル",
+      "複数のサイトで話題"
+     ],
+     "interest": 0.5367189398378572
+    },
+    {
+     "key": "i̇stanbulfilmz",
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": null,
+     "url": "https://item.example/17/0",
+     "metric": "0+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 1,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.5073267205148462
+    },
+    {
+     "key": "架空の新作ångström",
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/13/1",
+     "metric": "100+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 2,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.46003779886775314
+    },
+    {
+     "key": "z架空の新作",
+     "title": "Z 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/2",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 3,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.45283449864264774
+    },
+    {
+     "key": "メロい仮",
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/17/1",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 2,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.4409635148124101
+    },
+    {
+     "key": "架空の新作",
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/3",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 4
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.42245396975405747
+    },
+    {
+     "key": "i̇stanbulfilm名前その2",
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/13/3",
+     "metric": null,
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.4014643514191328
+    },
+    {
+     "key": "見本まつりが",
+     "title": "見本まつり が",
+     "subtitle": null,
+     "url": null,
+     "metric": "400+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 5,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.38951756276900795
+    },
+    {
+     "key": "が",
+     "title": "が !!!",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/2",
+     "metric": "200+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.38862016836201024
+    },
+    {
+     "key": "samplegame2が",
+     "title": "Sample Game 2 が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/6",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 7,
+     "movement": {
+      "status": "new",
+      "delta": null
+     },
+     "reasons": [
+      "よく開くジャンル",
+      "新登場"
+     ],
+     "interest": 0.36833875704217556
+    },
+    {
+     "key": "テスト配信株式会社見本",
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/4",
+     "metric": "400+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -2
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.3381921561911919
+    },
+    {
+     "key": "メロい仮が",
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/13/4",
+     "metric": "400+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -3
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.31720253785626723
+    },
+    {
+     "key": "iv巻",
+     "title": "🎮 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/7",
+     "metric": "700+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 8,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル",
+      "開いたことがある話題"
+     ],
+     "interest": 0.30124948535367524
+    },
+    {
+     "key": "ßとss見本まつり",
+     "title": "ß と SS 見本まつり",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/5",
+     "metric": "500+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 6,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.27593150820150786
+    },
+    {
+     "key": "空白だらけ架空の新作",
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/7",
+     "metric": "700+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 8,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.2698957572382
+    },
+    {
+     "key": "テスト配信が",
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/18/6",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 7,
+     "movement": {
+      "status": "down",
+      "delta": -2
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.25078404067412463
+    },
+    {
+     "key": "サンプルテスト配信",
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/5",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 6,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5",
+      "気になる言葉「サンプル」"
+     ],
+     "interest": 0.245606619632704
+    },
+    {
+     "key": "i̇stanbulfilm",
+     "title": "İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/13/6",
+     "metric": "600+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 7,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.22979442233919992
+    },
+    {
+     "key": "株価12345円架空の新作",
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/21/0",
+     "metric": "0+ 検索",
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 1,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5"
+     ],
+     "interest": 0.16913456432365423
+    },
+    {
+     "key": "aiエージェント株式会社見本",
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/6",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 7,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5",
+      "気になる言葉「ai」"
+     ],
+     "interest": 0.1428352610114859
+    },
+    {
+     "key": "",
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/21/2",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 3,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5"
+     ],
+     "interest": 0.11464234245145587
+    },
+    {
+     "key": "samplegame2見本まつり",
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": "100+ 検索",
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 2,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5"
+     ],
+     "interest": 0.10277135862121814
+    },
+    {
+     "key": "空白だらけ",
+     "title": "　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/21/4",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×0.5"
+     ],
+     "interest": 0
+    }
+   ]
+  },
+  "userMap": {
+   "lastCrawledAt": "2026-10-14T09:00:00.000Z",
+   "prefs": {
+    "genreWeights": {
+     "game": 3
+    },
+    "keywords": [
+     "見本"
+    ]
+   },
+   "genres": [
+    {
+     "genre": "general",
+     "label": "総合 (検索・閲覧)",
+     "weight": 1,
+     "count": 16
+    },
+    {
+     "genre": "news",
+     "label": "ニュース・社会",
+     "weight": 1,
+     "count": 6
+    },
+    {
+     "genre": "tech",
+     "label": "IT",
+     "weight": 1,
+     "count": 7
+    },
+    {
+     "genre": "game",
+     "label": "ゲーム",
+     "weight": 3,
+     "count": 6
+    },
+    {
+     "genre": "novel",
+     "label": "小説",
+     "weight": 1,
+     "count": 0
+    }
+   ],
+   "tiles": [
+    {
+     "key": "samplegame2見本まつり",
+     "title": "Sample Game 2 見本まつり",
+     "subtitle": null,
+     "url": null,
+     "metric": "100+ 検索",
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 2,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×3",
+      "気になる言葉「見本」"
+     ],
+     "interest": 1
+    },
+    {
+     "key": "株価12345円架空の新作",
+     "title": "株価 1,234.5円↑ 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/21/0",
+     "metric": "0+ 検索",
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 1,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "ジャンルの興味 ×3"
+     ],
+     "interest": 0.8282600603934921
+    },
+    {
+     "key": "aiエージェント株式会社見本",
+     "title": "ＡＩ エージェント ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/6",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 7,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×3",
+      "気になる言葉「見本」"
+     ],
+     "interest": 0.8006994303321692
+    },
+    {
+     "key": "",
+     "title": "!!!",
+     "subtitle": null,
+     "url": "https://item.example/21/2",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 3,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "ジャンルの興味 ×3"
+     ],
+     "interest": 0.771154366359981
+    },
+    {
+     "key": "サンプルテスト配信",
+     "title": "ｻﾝﾌﾟﾙ 🎮 テスト配信",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/21/5",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 6,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [
+      "ジャンルの興味 ×3"
+     ],
+     "interest": 0.6671137954956416
+    },
+    {
+     "key": "空白だらけ",
+     "title": "　空白　だらけ　",
+     "subtitle": null,
+     "url": "https://item.example/21/4",
+     "metric": null,
+     "genre": "game",
+     "sourceId": "game-a",
+     "sourceName": "見本 game-a",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "ジャンルの興味 ×3"
+     ],
+     "interest": 0.6510137241473729
+    },
+    {
+     "key": "見本まつりaiエージェント",
+     "title": "見本まつり ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/0",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 1,
+     "movement": {
+      "status": "new",
+      "delta": null
+     },
+     "reasons": [
+      "気になる言葉「見本」",
+      "新登場"
+     ],
+     "interest": 0.6006651711046406
+    },
+    {
+     "key": "ßとss見本まつり",
+     "title": "ß と SS 見本まつり",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/5",
+     "metric": "500+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 6,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "気になる言葉「見本」",
+      "よく開くジャンル"
+     ],
+     "interest": 0.46728929570005234
+    },
+    {
+     "key": "が",
+     "title": "が !!!",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/13/2",
+     "metric": "200+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル",
+      "開いたことがある話題"
+     ],
+     "interest": 0.4517969212790109
+    },
+    {
+     "key": "見本まつりが",
+     "title": "見本まつり が",
+     "subtitle": null,
+     "url": null,
+     "metric": "400+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 5,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "気になる言葉「見本」"
+     ],
+     "interest": 0.44148773108101014
+    },
+    {
+     "key": "ångström株式会社見本",
+     "title": "ÅNGSTRÖM ㍿見本",
+     "subtitle": null,
+     "url": "https://item.example/20/3",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 4,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "気になる言葉「見本」"
+     ],
+     "interest": 0.42682548676970994
+    },
+    {
+     "key": "架空の新作ångström",
+     "title": "架空の新作 ÅNGSTRÖM",
+     "subtitle": null,
+     "url": "https://item.example/13/1",
+     "metric": "100+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 2,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.4189394538633592
+    },
+    {
+     "key": "株式会社見本aiエージェント",
+     "title": "㍿見本 ＡＩ エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/5",
+     "metric": "500+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 6,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "気になる言葉「見本」"
+     ],
+     "interest": 0.40380080561618537
+    },
+    {
+     "key": "テスト配信株式会社見本",
+     "title": "🎮 テスト配信 ㍿見本",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/4",
+     "metric": "400+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -2
+     },
+     "reasons": [
+      "気になる言葉「見本」"
+     ],
+     "interest": 0.38770073426791657
+    },
+    {
+     "key": "iv巻z",
+     "title": "Ⅳ巻 Z",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/1",
+     "metric": "100+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 2,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "複数のサイトで話題"
+     ],
+     "interest": 0.36903846610780167
+    },
+    {
+     "key": "メロい仮",
+     "title": "メロい（仮）",
+     "subtitle": null,
+     "url": "https://item.example/17/1",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 2,
+     "movement": {
+      "status": "down",
+      "delta": -1
+     },
+     "reasons": [
+      "開いたことがある話題"
+     ],
+     "interest": 0.36181541993943894
+    },
+    {
+     "key": "i̇stanbulfilm名前その2",
+     "title": "İstanbul ﬁlm 名前・その②",
+     "subtitle": null,
+     "url": "https://item.example/13/3",
+     "metric": null,
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.3575567967873886
+    },
+    {
+     "key": "テスト配信iv巻",
+     "title": "🎮 テスト配信 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/3",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [
+      "複数のサイトで話題"
+     ],
+     "interest": 0.3544629989238457
+    },
+    {
+     "key": "aiエージェント",
+     "title": "ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/2",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "複数のサイトで話題"
+     ],
+     "interest": 0.34445032694482886
+    },
+    {
+     "key": "i̇stanbulfilmz",
+     "title": "İstanbul ﬁlm Z",
+     "subtitle": null,
+     "url": "https://item.example/17/0",
+     "metric": "0+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 1,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [],
+     "interest": 0.3236611151694585
+    },
+    {
+     "key": "空白だらけaiエージェント",
+     "title": "　空白　だらけ　 ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/18/0",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 1,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [],
+     "interest": 0.2845363626676651
+    },
+    {
+     "key": "メロい仮が",
+     "title": "メロい（仮） が",
+     "subtitle": null,
+     "url": "https://item.example/13/4",
+     "metric": "400+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 5,
+     "movement": {
+      "status": "down",
+      "delta": -3
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.26925374767856286
+    },
+    {
+     "key": "z架空の新作",
+     "title": "Z 架空の新作",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/2",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 3,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [],
+     "interest": 0.2665554211359473
+    },
+    {
+     "key": "ångström",
+     "title": "ÅNGSTRÖM 🎮",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/5",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 6,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "複数のサイトで話題"
+     ],
+     "interest": 0.2603823845175307
+    },
+    {
+     "key": "サンプルが",
+     "title": "サンプル が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/18/1",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 2,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [],
+     "interest": 0.2541150994313891
+    },
+    {
+     "key": "架空の新作",
+     "title": "架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/3",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 4,
+     "movement": {
+      "status": "up",
+      "delta": 4
+     },
+     "reasons": [],
+     "interest": 0.23471782803216493
+    },
+    {
+     "key": "架空の新作サンプル",
+     "title": "架空の新作 ｻﾝﾌﾟﾙ",
+     "subtitle": null,
+     "url": "https://item.example/20/2",
+     "metric": "200+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 3,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [],
+     "interest": 0.2212576320157374
+    },
+    {
+     "key": "サンプルi̇stanbulfilm",
+     "title": "ｻﾝﾌﾟﾙ İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/20/4",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 5,
+     "movement": {
+      "status": "up",
+      "delta": 1
+     },
+     "reasons": [],
+     "interest": 0.2002017757364328
+    },
+    {
+     "key": "samplegame2が",
+     "title": "Sample Game 2 が",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/6",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 7,
+     "movement": {
+      "status": "new",
+      "delta": null
+     },
+     "reasons": [
+      "新登場"
+     ],
+     "interest": 0.1780072246926496
+    },
+    {
+     "key": "i̇stanbulfilm",
+     "title": "İstanbul ﬁlm",
+     "subtitle": null,
+     "url": "https://item.example/13/6",
+     "metric": "600+ 検索",
+     "genre": "news",
+     "sourceId": "news-a",
+     "sourceName": "見本 news-a",
+     "rank": 7,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "よく開くジャンル"
+     ],
+     "interest": 0.1776534985187818
+    },
+    {
+     "key": "がaiエージェント",
+     "title": "が ai-エージェント",
+     "subtitle": null,
+     "url": "https://item.example/20/6",
+     "metric": null,
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 7,
+     "movement": {
+      "status": "up",
+      "delta": 2
+     },
+     "reasons": [],
+     "interest": 0.12101497523616928
+    },
+    {
+     "key": "iv巻",
+     "title": "🎮 Ⅳ巻",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/17/7",
+     "metric": "700+ 検索",
+     "genre": "general",
+     "sourceId": "general-a",
+     "sourceName": "見本 general-a",
+     "rank": 8,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [
+      "開いたことがある話題"
+     ],
+     "interest": 0.1077003205080499
+    },
+    {
+     "key": "空白だらけ架空の新作",
+     "title": "　空白　だらけ　 架空の新作",
+     "subtitle": null,
+     "url": "https://item.example/18/7",
+     "metric": "700+ 検索",
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 8,
+     "movement": {
+      "status": "up",
+      "delta": 3
+     },
+     "reasons": [],
+     "interest": 0.07484285309239813
+    },
+    {
+     "key": "テスト配信が",
+     "title": "🎮 テスト配信 が",
+     "subtitle": null,
+     "url": "https://item.example/18/6",
+     "metric": null,
+     "genre": "general",
+     "sourceId": "general-b",
+     "sourceName": "見本 general-b",
+     "rank": 7,
+     "movement": {
+      "status": "down",
+      "delta": -2
+     },
+     "reasons": [],
+     "interest": 0.05481452976355814
+    },
+    {
+     "key": "サンプルaiエージェント",
+     "title": "サンプル ＡＩ エージェント",
+     "subtitle": "見本の作者",
+     "url": "https://item.example/20/7",
+     "metric": "700+ 検索",
+     "genre": "tech",
+     "sourceId": "tech-a",
+     "sourceName": "見本 tech-a",
+     "rank": 8,
+     "movement": {
+      "status": "same",
+      "delta": 0
+     },
+     "reasons": [],
+     "interest": 0
+    }
+   ]
+  },
+  "tendencies": [
+   {
+    "total": 19,
+    "genres": [
+     {
+      "genre": "tech",
+      "label": "IT",
+      "count": 6,
+      "share": 0.3157894736842105
+     },
+     {
+      "genre": "general",
+      "label": "総合 (検索・閲覧)",
+      "count": 4,
+      "share": 0.21052631578947367
+     },
+     {
+      "genre": "music",
+      "label": "音楽",
+      "count": 4,
+      "share": 0.21052631578947367
+     },
+     {
+      "genre": "ai",
+      "label": "AI",
+      "count": 3,
+      "share": 0.15789473684210525
+     },
+     {
+      "genre": "news",
+      "label": "ニュース・社会",
+      "count": 1,
+      "share": 0.05263157894736842
+     },
+     {
+      "genre": "game",
+      "label": "ゲーム",
+      "count": 1,
+      "share": 0.05263157894736842
+     }
+    ],
+    "weekly": [
+     {
+      "weekStart": "2026-08-24",
+      "total": 1,
+      "counts": {
+       "general": 1
+      }
+     },
+     {
+      "weekStart": "2026-08-31",
+      "total": 3,
+      "counts": {
+       "tech": 2,
+       "music": 1
+      }
+     },
+     {
+      "weekStart": "2026-09-07",
+      "total": 2,
+      "counts": {
+       "music": 1,
+       "general": 1
+      }
+     },
+     {
+      "weekStart": "2026-09-14",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-21",
+      "total": 3,
+      "counts": {
+       "tech": 1,
+       "news": 1,
+       "ai": 1
+      }
+     },
+     {
+      "weekStart": "2026-09-28",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-10-05",
+      "total": 1,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-10-12",
+      "total": 0,
+      "counts": {}
+     }
+    ],
+    "topics": [
+     {
+      "title": "サンプル",
+      "genre": "music",
+      "count": 3
+     },
+     {
+      "title": "が",
+      "genre": "tech",
+      "count": 2
+     },
+     {
+      "title": "　空白　だらけ　",
+      "genre": "ai",
+      "count": 2
+     },
+     {
+      "title": "メロい（仮）",
+      "genre": "music",
+      "count": 2
+     },
+     {
+      "title": "見本まつり",
+      "genre": "general",
+      "count": 2
+     },
+     {
+      "title": "架空の新作",
+      "genre": "general",
+      "count": 2
+     },
+     {
+      "title": "ＡＩ エージェント",
+      "genre": "general",
+      "count": 1
+     },
+     {
+      "title": "ÅNGSTRÖM",
+      "genre": "music",
+      "count": 1
+     },
+     {
+      "title": "Ⅳ巻",
+      "genre": "general",
+      "count": 1
+     }
+    ],
+    "prefs": {
+     "genreWeights": {
+      "tech": 2,
+      "music": 0,
+      "game": 0.5
+     },
+     "keywords": [
+      "サンプル",
+      "ai",
+      "…"
+     ]
+    }
+   },
+   {
+    "total": 16,
+    "genres": [
+     {
+      "genre": "news",
+      "label": "ニュース・社会",
+      "count": 6,
+      "share": 0.375
+     },
+     {
+      "genre": "game",
+      "label": "ゲーム",
+      "count": 3,
+      "share": 0.1875
+     },
+     {
+      "genre": "ai",
+      "label": "AI",
+      "count": 3,
+      "share": 0.1875
+     },
+     {
+      "genre": "music",
+      "label": "音楽",
+      "count": 2,
+      "share": 0.125
+     },
+     {
+      "genre": "general",
+      "label": "総合 (検索・閲覧)",
+      "count": 1,
+      "share": 0.0625
+     },
+     {
+      "genre": "tech",
+      "label": "IT",
+      "count": 1,
+      "share": 0.0625
+     }
+    ],
+    "weekly": [
+     {
+      "weekStart": "2026-08-24",
+      "total": 1,
+      "counts": {
+       "news": 1
+      }
+     },
+     {
+      "weekStart": "2026-08-31",
+      "total": 3,
+      "counts": {
+       "news": 3
+      }
+     },
+     {
+      "weekStart": "2026-09-07",
+      "total": 4,
+      "counts": {
+       "news": 1,
+       "ai": 1,
+       "game": 1
+      }
+     },
+     {
+      "weekStart": "2026-09-14",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-21",
+      "total": 1,
+      "counts": {
+       "ai": 1
+      }
+     },
+     {
+      "weekStart": "2026-09-28",
+      "total": 1,
+      "counts": {
+       "game": 1
+      }
+     },
+     {
+      "weekStart": "2026-10-05",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-10-12",
+      "total": 0,
+      "counts": {}
+     }
+    ],
+    "topics": [
+     {
+      "title": "見本まつり",
+      "genre": "game",
+      "count": 3
+     },
+     {
+      "title": "ｻﾝﾌﾟﾙ",
+      "genre": "music",
+      "count": 3
+     },
+     {
+      "title": "!!!",
+      "genre": "ai",
+      "count": 1
+     },
+     {
+      "title": "が",
+      "genre": "general",
+      "count": 1
+     },
+     {
+      "title": "ß と SS",
+      "genre": "news",
+      "count": 1
+     },
+     {
+      "title": "メロい（仮）",
+      "genre": "news",
+      "count": 1
+     },
+     {
+      "title": "Ⅳ巻",
+      "genre": "news",
+      "count": 1
+     },
+     {
+      "title": "名前・その②",
+      "genre": "tech",
+      "count": 1
+     },
+     {
+      "title": "🎮 テスト配信",
+      "genre": "game",
+      "count": 1
+     }
+    ],
+    "prefs": {
+     "genreWeights": {
+      "game": 3
+     },
+     "keywords": [
+      "見本"
+     ]
+    }
+   },
+   {
+    "total": 0,
+    "genres": [],
+    "weekly": [
+     {
+      "weekStart": "2026-08-24",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-08-31",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-07",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-14",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-21",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-09-28",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-10-05",
+      "total": 0,
+      "counts": {}
+     },
+     {
+      "weekStart": "2026-10-12",
+      "total": 0,
+      "counts": {}
+     }
+    ],
+    "topics": [],
+    "prefs": {
+     "genreWeights": {
+      "tech": 2,
+      "music": 0,
+      "game": 0.5
+     },
+     "keywords": [
+      "サンプル",
+      "ai",
+      "…"
+     ]
+    }
+   }
+  ],
+  "defaults": {
+   "defaultsVersion": 4,
+   "enabled": true,
+   "intervalHours": 3,
+   "itemsPerSource": 20,
+   "retentionDays": 30,
+   "sources": [
+    {
+     "id": "google-trends-jp",
+     "name": "Google トレンド (日本・急上昇)",
+     "genre": "general",
+     "kind": "rss",
+     "url": "https://trends.google.co.jp/trending/rss?geo=JP",
+     "enabled": true
+    },
+    {
+     "id": "wikipedia-ja",
+     "name": "Wikipedia 日本語版 (前日の閲覧数)",
+     "genre": "general",
+     "kind": "wikipedia_top",
+     "url": "https://ja.wikipedia.org",
+     "enabled": true
+    },
+    {
+     "id": "hatena-all",
+     "name": "はてブ 総合",
+     "genre": "general",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry.rss",
+     "enabled": true
+    },
+    {
+     "id": "hatena-social",
+     "name": "はてブ 世の中",
+     "genre": "news",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/social.rss",
+     "enabled": true
+    },
+    {
+     "id": "hatena-economics",
+     "name": "はてブ 政治と経済",
+     "genre": "news",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/economics.rss",
+     "enabled": true
+    },
+    {
+     "id": "hatena-it",
+     "name": "はてブ テクノロジー",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+     "enabled": true
+    },
+    {
+     "id": "zenn",
+     "name": "Zenn トレンド",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://zenn.dev/feed",
+     "enabled": true
+    },
+    {
+     "id": "hacker-news",
+     "name": "Hacker News",
+     "genre": "tech",
+     "kind": "hn_top",
+     "url": "https://news.ycombinator.com",
+     "enabled": true
+    },
+    {
+     "id": "product-hunt",
+     "name": "Product Hunt",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://www.producthunt.com/feed",
+     "enabled": true
+    },
+    {
+     "id": "hatena-game",
+     "name": "はてブ アニメとゲーム",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/game.rss",
+     "enabled": true
+    },
+    {
+     "id": "reddit-gaming",
+     "name": "Reddit r/gaming (今日の上位)",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://www.reddit.com/r/gaming/top/.rss?t=day",
+     "enabled": true
+    },
+    {
+     "id": "anilist-anime",
+     "name": "AniList アニメ (トレンド順)",
+     "genre": "anime",
+     "kind": "anilist_anime",
+     "url": "https://anilist.co/search/anime/trending",
+     "enabled": true
+    },
+    {
+     "id": "anilist-manga",
+     "name": "AniList マンガ (トレンド順)",
+     "genre": "manga",
+     "kind": "anilist_manga",
+     "url": "https://anilist.co/search/manga/trending",
+     "enabled": true
+    },
+    {
+     "id": "apple-music-jp",
+     "name": "Apple Music トップソング (日本)",
+     "genre": "music",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/music/most-played/50/songs.json",
+     "enabled": true
+    },
+    {
+     "id": "app-store-free-jp",
+     "name": "App Store 無料アプリ (日本)",
+     "genre": "app",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/apps/top-free/50/apps.json",
+     "enabled": true
+    },
+    {
+     "id": "app-store-paid-jp",
+     "name": "App Store 有料アプリ (日本)",
+     "genre": "app",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/apps/top-paid/50/apps.json",
+     "enabled": true
+    },
+    {
+     "id": "apple-books-paid-jp",
+     "name": "Apple Books 有料 (日本)",
+     "genre": "book",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/books/top-paid/50/books.json",
+     "enabled": true
+    },
+    {
+     "id": "hatena-entertainment",
+     "name": "はてブ エンタメ",
+     "genre": "entertainment",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/entertainment.rss",
+     "enabled": true
+    },
+    {
+     "id": "hatena-fun",
+     "name": "はてブ おもしろ",
+     "genre": "entertainment",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/fun.rss",
+     "enabled": true
+    },
+    {
+     "id": "apple-podcasts-jp",
+     "name": "Apple Podcasts トップ番組 (日本)",
+     "genre": "entertainment",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/podcasts/top/50/podcasts.json",
+     "enabled": true
+    },
+    {
+     "id": "hatena-life",
+     "name": "はてブ 暮らし",
+     "genre": "life",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/life.rss",
+     "enabled": true
+    },
+    {
+     "id": "hatena-knowledge",
+     "name": "はてブ 学び",
+     "genre": "life",
+     "kind": "rss",
+     "url": "https://b.hatena.ne.jp/hotentry/knowledge.rss",
+     "enabled": true
+    },
+    {
+     "id": "google-trends-us",
+     "name": "Google トレンド (米国・急上昇)",
+     "genre": "global",
+     "kind": "rss",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "enabled": true
+    },
+    {
+     "id": "reddit-popular",
+     "name": "Reddit r/popular",
+     "genre": "global",
+     "kind": "rss",
+     "url": "https://www.reddit.com/r/popular/.rss",
+     "enabled": true
+    },
+    {
+     "id": "wikipedia-en",
+     "name": "Wikipedia 英語版 (前日の閲覧数)",
+     "genre": "global",
+     "kind": "wikipedia_top",
+     "url": "https://en.wikipedia.org",
+     "enabled": true
+    },
+    {
+     "id": "youth-gn-genz",
+     "name": "Google ニュース「Z世代 トレンド」",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=Z%E4%B8%96%E4%BB%A3%20%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "youth-gn-tiktok",
+     "name": "Google ニュース「TikTok 流行」",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=TikTok%20%E6%B5%81%E8%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "youth-gn-highschool",
+     "name": "Google ニュース「女子高生 流行」",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E5%A5%B3%E5%AD%90%E9%AB%98%E7%94%9F%20%E6%B5%81%E8%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "youth-gn-slang",
+     "name": "Google ニュース「若者言葉」",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E8%8B%A5%E8%80%85%E8%A8%80%E8%91%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "youth-gn-genz-en",
+     "name": "Google News \"Gen Z trend\" (英語圏)",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=Gen%20Z%20trend%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+     "enabled": true
+    },
+    {
+     "id": "reddit-genz",
+     "name": "Reddit r/GenZ (今日の上位)",
+     "genre": "youth",
+     "kind": "rss",
+     "url": "https://www.reddit.com/r/GenZ/top/.rss?t=day",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-business",
+     "name": "Yahoo!ニュース 経済",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/business.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-stock-surge",
+     "name": "Google ニュース「株価 急騰」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%A0%AA%E4%BE%A1%20%E6%80%A5%E9%A8%B0%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-nikkei",
+     "name": "Google ニュース「日経平均」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%97%A5%E7%B5%8C%E5%B9%B3%E5%9D%87%20%E6%A0%AA%E4%BE%A1%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-us-stock",
+     "name": "Google ニュース「米国株」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E7%B1%B3%E5%9B%BD%E6%A0%AA%20%E7%9B%B8%E5%A0%B4%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-it",
+     "name": "Yahoo!ニュース IT",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/it.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-news",
+     "name": "ITmedia NEWS",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-aiplus",
+     "name": "ITmedia AI+",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-genai",
+     "name": "Google ニュース「生成AI」",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E7%94%9F%E6%88%90AI%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-ai-en",
+     "name": "Google News \"AI model\" (英語圏)",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=AI%20model%20launch%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+     "enabled": true
+    },
+    {
+     "id": "gizmodo-jp",
+     "name": "GIZMODO JAPAN",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://www.gizmodo.jp/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-mobile",
+     "name": "ITmedia Mobile",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/mobile.xml",
+     "enabled": true
+    },
+    {
+     "id": "the-verge",
+     "name": "The Verge",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://www.theverge.com/rss/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-gadget",
+     "name": "Google ニュース「ガジェット 新製品」",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%20%E6%96%B0%E8%A3%BD%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "4gamer",
+     "name": "4Gamer.net",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://www.4gamer.net/rss/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "automaton",
+     "name": "AUTOMATON",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://automaton-media.com/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gamespark",
+     "name": "Game*Spark",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://www.gamespark.jp/rss/index.rdf",
+     "enabled": true
+    },
+    {
+     "id": "animeanime",
+     "name": "アニメ!アニメ!",
+     "genre": "anime",
+     "kind": "rss",
+     "url": "https://animeanime.jp/rss/index.rdf",
+     "enabled": true
+    },
+    {
+     "id": "comic-natalie",
+     "name": "コミックナタリー",
+     "genre": "manga",
+     "kind": "rss",
+     "url": "https://natalie.mu/comic/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "narou-daily",
+     "name": "小説家になろう 日間ランキング",
+     "genre": "novel",
+     "kind": "narou_ranking",
+     "url": "https://api.syosetu.com/novelapi/api/?order=dailypoint",
+     "enabled": true
+    },
+    {
+     "id": "narou-weekly",
+     "name": "小説家になろう 週間ランキング",
+     "genre": "novel",
+     "kind": "narou_ranking",
+     "url": "https://api.syosetu.com/novelapi/api/?order=weeklypoint",
+     "enabled": true
+    },
+    {
+     "id": "gn-lightnovel",
+     "name": "Google ニュース「ライトノベル」",
+     "genre": "novel",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%20%E8%A9%B1%E9%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "music-natalie",
+     "name": "音楽ナタリー",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://natalie.mu/music/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-entertainment",
+     "name": "Yahoo!ニュース エンタメ",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/entertainment.xml",
+     "enabled": true
+    },
+    {
+     "id": "owarai-natalie",
+     "name": "お笑いナタリー",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://natalie.mu/owarai/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "gn-geino",
+     "name": "Google ニュース「芸能」",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E8%8A%B8%E8%83%BD%20%E8%A9%B1%E9%A1%8C%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "eiga-natalie",
+     "name": "映画ナタリー",
+     "genre": "entertainment",
+     "kind": "rss",
+     "url": "https://natalie.mu/eiga/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "wwdjapan",
+     "name": "WWDJAPAN",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://www.wwdjapan.com/feed",
+     "enabled": true
+    },
+    {
+     "id": "elle-jp",
+     "name": "ELLE Japan",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://www.elle.com/jp/rss/all.xml/",
+     "enabled": true
+    },
+    {
+     "id": "gn-fashion",
+     "name": "Google ニュース「ファッション トレンド」",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%20%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "ssnp-beverage",
+     "name": "食品産業新聞 飲料",
+     "genre": "drink",
+     "kind": "rss",
+     "url": "https://www.ssnp.co.jp/beverage/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-drink",
+     "name": "Google ニュース「新商品 飲料」",
+     "genre": "drink",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%95%86%E5%93%81%20%E9%A3%B2%E6%96%99%20%E7%99%BA%E5%A3%B2%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-retort",
+     "name": "Google ニュース「レトルト 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%AC%E3%83%88%E3%83%AB%E3%83%88%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-frozen",
+     "name": "Google ニュース「冷凍食品 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E5%86%B7%E5%87%8D%E9%A3%9F%E5%93%81%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-instant",
+     "name": "Google ニュース「カップ麺 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%AB%E3%83%83%E3%83%97%E9%BA%BA%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "ssnp",
+     "name": "食品産業新聞",
+     "genre": "food",
+     "kind": "rss",
+     "url": "https://www.ssnp.co.jp/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-food",
+     "name": "Google ニュース「新商品 食品」",
+     "genre": "food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%95%86%E5%93%81%20%E9%A3%9F%E5%93%81%20%E7%99%BA%E5%A3%B2%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "diamond-rm",
+     "name": "ダイヤモンド・チェーンストアオンライン",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://diamond-rm.net/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-restaurant",
+     "name": "Google ニュース「飲食店 オープン」",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E9%A3%B2%E9%A3%9F%E5%BA%97%20%E6%96%B0%E5%BA%97%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-gourmet",
+     "name": "Google ニュース「グルメ トレンド」",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%B0%E3%83%AB%E3%83%A1%20%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "netlab",
+     "name": "ねとらぼ",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/netlab.xml",
+     "enabled": true
+    },
+    {
+     "id": "knowyourmeme",
+     "name": "Know Your Meme",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://knowyourmeme.com/memes.rss",
+     "enabled": true
+    },
+    {
+     "id": "gn-meme",
+     "name": "Google ニュース「ネットミーム」",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%8D%E3%83%83%E3%83%88%E3%83%9F%E3%83%BC%E3%83%A0%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-top-picks",
+     "name": "Yahoo!ニュース 主要",
+     "genre": "news",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-app",
+     "name": "Google ニュース「アプリ 話題」",
+     "genre": "app",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%A2%E3%83%97%E3%83%AA%20%E8%A9%B1%E9%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "apple-music-albums-jp",
+     "name": "Apple Music トップアルバム (日本)",
+     "genre": "music",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/music/most-played/50/albums.json",
+     "enabled": true
+    },
+    {
+     "id": "apple-music-videos-jp",
+     "name": "Apple Music トップミュージックビデオ (日本)",
+     "genre": "music",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/music/most-played/50/music-videos.json",
+     "enabled": true
+    },
+    {
+     "id": "barks",
+     "name": "BARKS",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://barks.jp/feed/",
+     "enabled": true
+    },
+    {
+     "id": "realsound-music",
+     "name": "Real Sound 音楽",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://realsound.jp/music/feed",
+     "enabled": true
+    }
+   ]
+  },
+  "upgraded": {
+   "defaultsVersion": 4,
+   "enabled": true,
+   "intervalHours": 3,
+   "itemsPerSource": 12,
+   "retentionDays": 30,
+   "sources": [
+    {
+     "id": "general-a",
+     "name": "見本 general-a",
+     "genre": "general",
+     "kind": "wikipedia_top",
+     "url": "https://ja.wikipedia.org",
+     "enabled": true
+    },
+    {
+     "id": "general-b",
+     "name": "見本 general-b",
+     "genre": "general",
+     "kind": "rss",
+     "url": "https://one.example/feed?geo=JP",
+     "enabled": true
+    },
+    {
+     "id": "news-a",
+     "name": "見本 news-a",
+     "genre": "news",
+     "kind": "rss",
+     "url": "https://one.example/news.rss",
+     "enabled": true
+    },
+    {
+     "id": "tech-a",
+     "name": "見本 tech-a",
+     "genre": "tech",
+     "kind": "hn_top",
+     "url": "https://two.example",
+     "enabled": true
+    },
+    {
+     "id": "game-a",
+     "name": "見本 game-a",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://日本語.example/game",
+     "enabled": true
+    },
+    {
+     "id": "off",
+     "name": "見本 off",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://off.example/",
+     "enabled": false
+    },
+    {
+     "id": "never",
+     "name": "見本 never",
+     "genre": "novel",
+     "kind": "narou_ranking",
+     "url": "https://api.syosetu.com/novelapi/api/?order=dailypoint",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-business",
+     "name": "Yahoo!ニュース 経済",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/business.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-stock-surge",
+     "name": "Google ニュース「株価 急騰」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%A0%AA%E4%BE%A1%20%E6%80%A5%E9%A8%B0%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-nikkei",
+     "name": "Google ニュース「日経平均」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%97%A5%E7%B5%8C%E5%B9%B3%E5%9D%87%20%E6%A0%AA%E4%BE%A1%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-us-stock",
+     "name": "Google ニュース「米国株」",
+     "genre": "stock",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E7%B1%B3%E5%9B%BD%E6%A0%AA%20%E7%9B%B8%E5%A0%B4%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-it",
+     "name": "Yahoo!ニュース IT",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/it.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-news",
+     "name": "ITmedia NEWS",
+     "genre": "tech",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-aiplus",
+     "name": "ITmedia AI+",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-genai",
+     "name": "Google ニュース「生成AI」",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E7%94%9F%E6%88%90AI%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-ai-en",
+     "name": "Google News \"AI model\" (英語圏)",
+     "genre": "ai",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=AI%20model%20launch%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+     "enabled": true
+    },
+    {
+     "id": "gizmodo-jp",
+     "name": "GIZMODO JAPAN",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://www.gizmodo.jp/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "itmedia-mobile",
+     "name": "ITmedia Mobile",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/mobile.xml",
+     "enabled": true
+    },
+    {
+     "id": "the-verge",
+     "name": "The Verge",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://www.theverge.com/rss/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-gadget",
+     "name": "Google ニュース「ガジェット 新製品」",
+     "genre": "gadget",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%20%E6%96%B0%E8%A3%BD%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "4gamer",
+     "name": "4Gamer.net",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://www.4gamer.net/rss/index.xml",
+     "enabled": true
+    },
+    {
+     "id": "automaton",
+     "name": "AUTOMATON",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://automaton-media.com/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gamespark",
+     "name": "Game*Spark",
+     "genre": "game",
+     "kind": "rss",
+     "url": "https://www.gamespark.jp/rss/index.rdf",
+     "enabled": true
+    },
+    {
+     "id": "animeanime",
+     "name": "アニメ!アニメ!",
+     "genre": "anime",
+     "kind": "rss",
+     "url": "https://animeanime.jp/rss/index.rdf",
+     "enabled": true
+    },
+    {
+     "id": "comic-natalie",
+     "name": "コミックナタリー",
+     "genre": "manga",
+     "kind": "rss",
+     "url": "https://natalie.mu/comic/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "narou-daily",
+     "name": "小説家になろう 日間ランキング",
+     "genre": "novel",
+     "kind": "narou_ranking",
+     "url": "https://api.syosetu.com/novelapi/api/?order=dailypoint",
+     "enabled": true
+    },
+    {
+     "id": "narou-weekly",
+     "name": "小説家になろう 週間ランキング",
+     "genre": "novel",
+     "kind": "narou_ranking",
+     "url": "https://api.syosetu.com/novelapi/api/?order=weeklypoint",
+     "enabled": true
+    },
+    {
+     "id": "gn-lightnovel",
+     "name": "Google ニュース「ライトノベル」",
+     "genre": "novel",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%20%E8%A9%B1%E9%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "music-natalie",
+     "name": "音楽ナタリー",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://natalie.mu/music/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-entertainment",
+     "name": "Yahoo!ニュース エンタメ",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/entertainment.xml",
+     "enabled": true
+    },
+    {
+     "id": "owarai-natalie",
+     "name": "お笑いナタリー",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://natalie.mu/owarai/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "gn-geino",
+     "name": "Google ニュース「芸能」",
+     "genre": "celebrity",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E8%8A%B8%E8%83%BD%20%E8%A9%B1%E9%A1%8C%20when%3A1d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "eiga-natalie",
+     "name": "映画ナタリー",
+     "genre": "entertainment",
+     "kind": "rss",
+     "url": "https://natalie.mu/eiga/feed/news",
+     "enabled": true
+    },
+    {
+     "id": "wwdjapan",
+     "name": "WWDJAPAN",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://www.wwdjapan.com/feed",
+     "enabled": true
+    },
+    {
+     "id": "elle-jp",
+     "name": "ELLE Japan",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://www.elle.com/jp/rss/all.xml/",
+     "enabled": true
+    },
+    {
+     "id": "gn-fashion",
+     "name": "Google ニュース「ファッション トレンド」",
+     "genre": "fashion",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%20%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "ssnp-beverage",
+     "name": "食品産業新聞 飲料",
+     "genre": "drink",
+     "kind": "rss",
+     "url": "https://www.ssnp.co.jp/beverage/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-drink",
+     "name": "Google ニュース「新商品 飲料」",
+     "genre": "drink",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%95%86%E5%93%81%20%E9%A3%B2%E6%96%99%20%E7%99%BA%E5%A3%B2%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-retort",
+     "name": "Google ニュース「レトルト 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%AC%E3%83%88%E3%83%AB%E3%83%88%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-frozen",
+     "name": "Google ニュース「冷凍食品 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E5%86%B7%E5%87%8D%E9%A3%9F%E5%93%81%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-instant",
+     "name": "Google ニュース「カップ麺 新商品」",
+     "genre": "packaged_food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%AB%E3%83%83%E3%83%97%E9%BA%BA%20%E6%96%B0%E5%95%86%E5%93%81%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "ssnp",
+     "name": "食品産業新聞",
+     "genre": "food",
+     "kind": "rss",
+     "url": "https://www.ssnp.co.jp/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-food",
+     "name": "Google ニュース「新商品 食品」",
+     "genre": "food",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%95%86%E5%93%81%20%E9%A3%9F%E5%93%81%20%E7%99%BA%E5%A3%B2%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "diamond-rm",
+     "name": "ダイヤモンド・チェーンストアオンライン",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://diamond-rm.net/feed/",
+     "enabled": true
+    },
+    {
+     "id": "gn-restaurant",
+     "name": "Google ニュース「飲食店 オープン」",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E9%A3%B2%E9%A3%9F%E5%BA%97%20%E6%96%B0%E5%BA%97%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "gn-gourmet",
+     "name": "Google ニュース「グルメ トレンド」",
+     "genre": "restaurant",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%B0%E3%83%AB%E3%83%A1%20%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "netlab",
+     "name": "ねとらぼ",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://rss.itmedia.co.jp/rss/2.0/netlab.xml",
+     "enabled": true
+    },
+    {
+     "id": "knowyourmeme",
+     "name": "Know Your Meme",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://knowyourmeme.com/memes.rss",
+     "enabled": true
+    },
+    {
+     "id": "gn-meme",
+     "name": "Google ニュース「ネットミーム」",
+     "genre": "meme",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%83%8D%E3%83%83%E3%83%88%E3%83%9F%E3%83%BC%E3%83%A0%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "yahoo-top-picks",
+     "name": "Yahoo!ニュース 主要",
+     "genre": "news",
+     "kind": "rss",
+     "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+     "enabled": true
+    },
+    {
+     "id": "gn-app",
+     "name": "Google ニュース「アプリ 話題」",
+     "genre": "app",
+     "kind": "rss",
+     "url": "https://news.google.com/rss/search?q=%E3%82%A2%E3%83%97%E3%83%AA%20%E8%A9%B1%E9%A1%8C%20when%3A7d&hl=ja&gl=JP&ceid=JP:ja",
+     "enabled": true
+    },
+    {
+     "id": "apple-music-albums-jp",
+     "name": "Apple Music トップアルバム (日本)",
+     "genre": "music",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/music/most-played/50/albums.json",
+     "enabled": true
+    },
+    {
+     "id": "apple-music-videos-jp",
+     "name": "Apple Music トップミュージックビデオ (日本)",
+     "genre": "music",
+     "kind": "apple_top",
+     "url": "https://rss.marketingtools.apple.com/api/v2/jp/music/most-played/50/music-videos.json",
+     "enabled": true
+    },
+    {
+     "id": "barks",
+     "name": "BARKS",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://barks.jp/feed/",
+     "enabled": true
+    },
+    {
+     "id": "realsound-music",
+     "name": "Real Sound 音楽",
+     "genre": "music",
+     "kind": "rss",
+     "url": "https://realsound.jp/music/feed",
+     "enabled": true
+    }
+   ]
+  }
+ }
+}
