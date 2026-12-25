@@ -3,6 +3,7 @@
 
 #include "trend/default_sources.h"
 #include "trend/interest_shape.h"
+#include "trend/json_text.h"
 
 #include <portus/json.hpp>
 #include <portus/web/text/shape_check.hpp>
@@ -16,14 +17,6 @@ using lapilli::sqlite::Database;
 using lapilli::sqlite::Statement;
 using portus::Json;
 using portus::web::js::ShapeChecker;
-
-std::optional<Json> parse_json(std::string_view text) {
-    try {
-        return Json::parse(text);
-    } catch (const portus::JsonError&) {
-        return std::nullopt;
-    }
-}
 
 } // namespace
 
@@ -46,7 +39,7 @@ void write_setting(Database& database, std::string_view key, std::string_view va
 support::Expected<trend::CrawlerConfig> load_crawler_config(Database& database) {
     const std::optional<std::string> text = read_setting(database, kConfigKey);
     if (!text) return trend::default_crawler_config();
-    const std::optional<Json> written = parse_json(*text);
+    const std::optional<Json> written = trend::parse_json(*text);
     if (!written) return support::failure("trend_crawler.config is not valid JSON");
     ShapeChecker check;
     std::optional<trend::CrawlerConfig> config = trend::read_crawler_config(*written, check);
@@ -61,7 +54,7 @@ trend::CrawlerConfig save_crawler_config(Database& database, trend::CrawlerConfi
 }
 
 std::optional<trend::InterestPrefs> parse_interest_prefs(std::string_view text) {
-    const std::optional<Json> written = parse_json(text);
+    const std::optional<Json> written = trend::parse_json(text);
     if (!written) return std::nullopt;
     ShapeChecker check;
     return trend::read_interest_prefs(*written, check);

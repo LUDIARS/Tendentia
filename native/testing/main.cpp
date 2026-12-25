@@ -8,6 +8,19 @@
 #include <string>
 #include <system_error>
 
+#if defined(__has_feature)
+#if __has_feature(thread_sanitizer)
+// SQLite の WAL は、共有メモリの見出しを鍵なしで読み書きする。
+// 2 つの写しと検査値で書きかけを見分け、中途半端に読んだら読み直す作りになっている。
+// SQLite 自身も、この 2 つの関数を TSan の対象から外している (sqlite3.c の SQLITE_NO_TSAN)。
+// 関数の中の memcpy は、その印では外れない。
+extern "C" const char* __tsan_default_suppressions();  // NOLINT(bugprone-reserved-identifier)
+extern "C" const char* __tsan_default_suppressions() { // NOLINT(bugprone-reserved-identifier)
+    return "race:walIndexTryHdr\nrace:walIndexWriteHdr\n";
+}
+#endif
+#endif
+
 namespace tendentia::testing {
 namespace {
 

@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/trend(?:_store)?/(?:golden/)?[^/]+\\.(?:cpp|h|json)$"
+      "pathPattern": "^native/(?:src|tests)/(?:trend(?:_store|_source)?|crawl)/(?:golden/)?[^/]+\\.(?:cpp|h|json)$"
     },
     {
       "pathPattern": "(^|/)src/trend/[^/]+\\.ts$"

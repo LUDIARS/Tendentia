@@ -54,6 +54,14 @@
       "layer": "domain-logic"
     },
     {
+      "glob": "native/src/trend_source/*",
+      "layer": "domain-logic"
+    },
+    {
+      "glob": "native/src/crawl/*",
+      "layer": "application"
+    },
+    {
       "glob": "native/src/trend_store/*",
       "layer": "infrastructure"
     },
