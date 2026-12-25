@@ -22,6 +22,7 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 | `src/trend_source/` | 取得元 7 種類の応答を一覧にする。通信は差し替えられる |
 | `src/crawl/` | 巡回 1 回分、サイトごとの間隔、巡回を受け持つスレッド |
 | `src/access/` | だれの、どの要求を通すか。公開の入口、同じ端末の判定、Cloudflare Access の JWT |
+| `src/grok/` | Grok に頼む 8 つの調べもの。Concordia へ頼み、終わりを待って答えを受け取る ([仕様](../spec/feature/grok-jobs.md))。まだどこからも起こさない |
 | `src/login/` | Cernere のログイン。交換、途中の試み、ログインしている人、操作ごとの許可 |
 | `src/replica/` | 写し。collector の書き出しと、viewer が取りに行って入れるところ |
 | `src/runtime/` | 起動の設定 |

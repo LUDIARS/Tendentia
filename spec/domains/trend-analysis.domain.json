@@ -1,0 +1,19 @@
+{
+  "name": "trend-analysis",
+  "description": "話題ごとの予測、理由と背景、刺さっている層と母数の解析。数字は公式のデータと決まった式だけで出し、理由と背景の文章に限って LLM を使う。Grok への調べものの依頼と受け取りを所有する。個人の投稿とアカウントは保存しない。",
+  "role": "semantic",
+  "presetRules": [],
+  "templateRules": [],
+  "membership": [
+    {
+      "pathPattern": "^native/(?:src|tests)/grok/[^/]+\\.(?:cpp|h)$"
+    }
+  ],
+  "specRefs": [
+    "spec/feature/grok-jobs.md#目的",
+    "spec/feature/grok-jobs.md#頼み方",
+    "spec/feature/grok-jobs.md#終わり方",
+    "spec/feature/grok-jobs.md#設定",
+    "spec/feature/grok-jobs.md#制約"
+  ]
+}

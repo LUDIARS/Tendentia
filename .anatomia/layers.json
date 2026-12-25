@@ -62,6 +62,10 @@
       "layer": "domain-logic"
     },
     {
+      "glob": "native/src/grok/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "native/src/login/*",
       "layer": "infrastructure"
     },
