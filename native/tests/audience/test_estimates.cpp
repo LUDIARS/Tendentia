@@ -107,6 +107,14 @@ TENDENTIA_TEST("年代の構成: 書いた人が 30 人に足りなければ出�
     TENDENTIA_CHECK(age_mix(enough, enough).has_value());
 }
 
+TENDENTIA_TEST("年代の構成: 見込みが 1 人に満たない年代では、0 件でも偏りを言わず幅を広く出す") {
+    const auto mix = age_mix({0, 40, 0, 0, 0, 0, 0}, {0, 100, 0, 100, 0, 0, 0});
+    TENDENTIA_CHECK(mix && is_close(mix->lift.at(1).value, 2, 0.1));
+    TENDENTIA_CHECK(mix->lift.at(3).high < 0.2);              // 20 人を見込んで 0 人だった
+    TENDENTIA_CHECK(is_close(mix->lift.at(6).value, 1, 0.2)); // ふだんから、だれも書かない
+    TENDENTIA_CHECK(mix->lift.at(6).low < 0.1 && mix->lift.at(6).high > 2);
+}
+
 TENDENTIA_TEST("年代の構成: 話題の差が分からないときは、X を使う人の構成になる") {
     const ByAge<Range> usual = usual_mix();
     constexpr ByAge<double> kExpected{0.096, 0.212, 0.199, 0.20, 0.169, 0.084, 0.040};

@@ -16,7 +16,10 @@
 namespace tendentia::audience {
 namespace {
 
-constexpr double kSmoothing = 0.5; // 0 件の年代があっても、割れるようにする
+constexpr double kSmoothing = 0.5; // ふだんの標本に 0 件の年代があっても、割れるようにする
+// 偏りは「ふだんと同じ 1 倍」から始め、この人数分の見込みがそろうまで大きく動かさない
+//   年代を書く人の少ない年代で、0 件や 1 件から大きな偏りを言わないため
+constexpr double kPriorPeople = 1;
 
 ByAge<double> smoothed(const AgeCounts& counts) {
     ByAge<double> all{};
@@ -32,9 +35,18 @@ ByAge<double> scaled_to_one(ByAge<double> parts) {
     return parts;
 }
 
-ByAge<double> lift_of(std::span<const double> topic_shares, std::span<const double> usual_shares) {
+// 話題の標本の人数を、ふだんの割合から見込んだ人数で割る
+//   draws があれば、話題の標本に当たる人数の偶然の分だけ揺らす
+ByAge<double> lift_of(const AgeCounts& topic, std::span<const double> usual_shares, Draws* draws) {
+    const auto declared =
+        static_cast<double>(std::accumulate(topic.begin(), topic.end(), std::int64_t{0}));
     ByAge<double> lift{};
-    std::ranges::transform(topic_shares, usual_shares, lift.begin(), std::divides<>());
+    std::ranges::transform(topic, usual_shares, lift.begin(),
+                           [&](std::int64_t count, double share) {
+                               const double people = static_cast<double>(count) + kPriorPeople;
+                               return (draws == nullptr ? people : draws->gamma(people)) /
+                                      (declared * share + kPriorPeople);
+                           });
     return lift;
 }
 
@@ -73,15 +85,14 @@ support::Expected<AgeMix> age_mix(const AgeCounts& topic, const AgeCounts& usual
         return support::failure(std::format(
             "ふだんの標本で年代を書いた人が {} 人で、{} 人に足りない", usually, kMinDeclared));
     }
-    const ByAge<double> topic_counts = smoothed(topic);
     const ByAge<double> usual_counts = smoothed(usual);
-    const ByAge<double> lift = lift_of(scaled_to_one(topic_counts), scaled_to_one(usual_counts));
+    const ByAge<double> lift = lift_of(topic, scaled_to_one(usual_counts), nullptr);
     Draws draws;
     DrawnByAge drawn_shares;
     DrawnByAge drawn_lifts;
     for (std::size_t i = 0; i < kDrawCount; ++i) {
-        const std::vector<double> topic_shares = draws.shares(topic_counts);
-        const ByAge<double> one_lift = lift_of(topic_shares, draws.shares(usual_counts));
+        const std::vector<double> usual_shares = draws.shares(usual_counts);
+        const ByAge<double> one_lift = lift_of(topic, usual_shares, &draws);
         drawn_shares.add(share_of(x_users(draws), one_lift));
         drawn_lifts.add(one_lift);
     }
