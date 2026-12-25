@@ -2,6 +2,8 @@
 // tendentia-server: Tendentia の C++ 版。リポの直下を作業ディレクトリにして、Excubitor が起動する
 //   tendentia-server                       サービスを動かす (設定は環境変数)
 //   tendentia-server migrate --data <dir>  DB の表だけをそろえて終わる
+//   tendentia-server data-export …         データの書き出し、取り込み、Memoria からの移行。引数は
+//                                          transfer/commands.h
 #include "access/cf_access.h"
 #include "access/entrance.h"
 #include "access/gate.h"
@@ -18,6 +20,7 @@
 #include "store/database.h"
 #include "support/environment.h"
 #include "support/path_text.h"
+#include "transfer/commands.h"
 #include "trend_source/fetch_source.h"
 
 #include <portus/event_loop.hpp>
@@ -49,6 +52,20 @@ int migrate(std::string_view data_dir) {
         store::open_database(support::path_from_utf8(data_dir));
     std::puts("[tendentia] schema is up to date");
     return database.is_open() ? 0 : 1;
+}
+
+int transfer_data(std::string_view command, std::span<const std::string_view> arguments) {
+    const support::Expected<std::string> done = transfer::run_transfer_command(
+        command, arguments,
+        runtime::read_data_dir(support::read_environment, std::filesystem::current_path()));
+    if (!done) {
+        const std::string message =
+            "tendentia " + std::string(command) + " failed: " + done.error().message + "\n";
+        (void)std::fputs(message.c_str(), stderr);
+        return 1;
+    }
+    (void)std::fputs(done->c_str(), stdout);
+    return 0;
 }
 
 support::Expected<access::Gate> make_gate(access::PublicEntrance entrance, bool is_read_only,
@@ -178,7 +195,12 @@ int run(std::span<const std::string_view> arguments, const portus::Logger& log) 
     if (arguments.empty()) return serve(log);
     if (arguments.size() == 3 && arguments[0] == "migrate" && arguments[1] == "--data")
         return migrate(arguments[2]);
-    (void)std::fputs("usage: tendentia-server [migrate --data <dir>]\n", stderr);
+    if (transfer::is_transfer_command(arguments[0]))
+        return transfer_data(arguments[0], arguments.subspan(1));
+    (void)std::fputs(
+        "usage: tendentia-server [migrate --data <dir> | data-export | data-import | "
+        "memoria-export]\n",
+        stderr);
     return kUsageError;
 }
 

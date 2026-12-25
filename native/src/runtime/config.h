@@ -28,6 +28,10 @@ struct RuntimeConfig {
     std::filesystem::path web_dir; // 画面のファイル
 };
 
+// データの置き場所。未設定なら root_dir/data
+[[nodiscard]] std::filesystem::path read_data_dir(const support::EnvironmentLookup& environment,
+                                                  const std::filesystem::path& root_dir);
+
 // root_dir は、相対の TENDENTIA_DATA_DIR の起点 (Excubitor が渡す作業ディレクトリ = リポの直下)
 [[nodiscard]] support::Expected<RuntimeConfig> read_runtime_config(
     const support::EnvironmentLookup& environment, const std::filesystem::path& root_dir);

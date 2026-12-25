@@ -33,6 +33,13 @@ support::Expected<std::string> read_upstream(const std::string& text) {
 
 std::string_view role_name(Role role) { return role == Role::Viewer ? "viewer" : "collector"; }
 
+std::filesystem::path read_data_dir(const support::EnvironmentLookup& environment,
+                                    const std::filesystem::path& root_dir) {
+    std::string data_dir = trimmed(environment("TENDENTIA_DATA_DIR"));
+    if (data_dir.empty()) data_dir = "data";
+    return (root_dir / support::path_from_utf8(data_dir)).lexically_normal();
+}
+
 support::Expected<RuntimeConfig> read_runtime_config(const support::EnvironmentLookup& environment,
                                                      const std::filesystem::path& root_dir) {
     RuntimeConfig config;
@@ -46,10 +53,7 @@ support::Expected<RuntimeConfig> read_runtime_config(const support::EnvironmentL
     if (std::string host = trimmed(environment("TENDENTIA_HOST")); !host.empty())
         config.host = std::move(host);
 
-    std::string data_dir = trimmed(environment("TENDENTIA_DATA_DIR"));
-    if (data_dir.empty()) data_dir = "data";
-    config.data_dir = (root_dir / support::path_from_utf8(data_dir)).lexically_normal();
-
+    config.data_dir = read_data_dir(environment, root_dir);
     config.web_dir = root_dir / "dist" / "web";
 
     const std::string role = trimmed(environment("TENDENTIA_ROLE"));

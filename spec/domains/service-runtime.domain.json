@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:access|login|runtime|store|app)/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:access|login|runtime|store|transfer|app)/[^/]+\\.(?:cpp|h)$"
     },
     {
       "pathPattern": "(^|/)src/main\\.ts$"

@@ -2,6 +2,7 @@
 #pragma once
 // viewer 側: collector の書き出しを確かめてから、自分の DB へ入れる
 #include "support/expected.h"
+#include "trend_store/stored_rows.h"
 
 #include <lapilli/sqlite.hpp>
 
@@ -14,33 +15,14 @@
 
 namespace tendentia::replica {
 
-struct SyncSnapshot {
-    std::int64_t id = 0;
-    std::string source_id;
-    std::string genre; // 知らないジャンルも、写すだけなので通す
-    std::string fetched_at;
-    bool is_ok = false;
-    std::optional<std::string> error;
-};
-
-struct SyncItem {
-    std::int64_t snapshot_id = 0;
-    std::int64_t rank = 0;
-    std::string title;
-    std::optional<std::string> subtitle;
-    std::optional<std::string> url;
-    std::optional<std::string> metric;
-    std::string key;
-};
-
 struct SyncSetting {
     std::string key;
     std::optional<std::string> value; // nullopt なら消す (collector が既定に戻した)
 };
 
 struct SyncPage {
-    std::vector<SyncSnapshot> snapshots;
-    std::vector<SyncItem> items;
+    std::vector<trend_store::SnapshotRow> snapshots;
+    std::vector<trend_store::ItemRow> items;
     std::vector<SyncSetting> settings;
     std::int64_t cursor = 0;
     bool has_more = false;
