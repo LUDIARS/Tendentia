@@ -34,6 +34,7 @@ struct JobRequest {
 };
 
 // 二重に起こさないための印。attempt は 1 から。Concordia の上限 (200 文字) に収まる
+//   仕事、対象、日付、入力が同じなら同じ印になる。入力に今の時刻を入れると、起動し直したあとに続きを受け取れない
 [[nodiscard]] std::string request_key(const JobRequest& request, int attempt);
 // 入力に入れてよい文字列にする。改行などの制御文字は空白にし、2,000 文字 (UTF-16) で切る
 [[nodiscard]] std::string input_text(std::string_view text);

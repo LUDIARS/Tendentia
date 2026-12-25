@@ -39,6 +39,15 @@ std::string subject_text(const std::string& subject) {
     return is_plain ? subject : portus::hex(portus::sha256(subject));
 }
 
+// 同じ印で入力だけを変えると、Concordia
+// は前に頼んだ結果を返す。取り違えないように、入力も印に入れる
+std::string inputs_text(const JobRequest& request) {
+    constexpr std::size_t kLength = 12;
+    portus::Json written = portus::Json::object({});
+    for (const auto& [name, value] : request.inputs) written.set(name, value);
+    return portus::hex(portus::sha256(written.dump())).substr(0, kLength);
+}
+
 } // namespace
 
 std::string_view job_id(Job job) { return names_of(job).id; }
@@ -48,7 +57,9 @@ std::string_view call_name(Job job) { return names_of(job).call_name; }
 std::string request_key(const JobRequest& request, int attempt) {
     std::string key = "tendentia:" + std::string(job_id(request.job)) + ":";
     if (!request.subject.empty()) key += subject_text(request.subject) + ":";
-    return key + request.date + ":" + std::to_string(attempt);
+    key += request.date + ":";
+    if (!request.inputs.empty()) key += inputs_text(request) + ":";
+    return key + std::to_string(attempt);
 }
 
 std::string input_text(std::string_view text) {

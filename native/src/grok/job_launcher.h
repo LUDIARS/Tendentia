@@ -39,7 +39,7 @@ public:
     GrokJobLauncher& operator=(const GrokJobLauncher&) = delete;
     virtual ~GrokJobLauncher() = default;
 
-    // 同じ request_key なら 2 つ目は起こさず、今の状態を返す。届かなければ失敗
+    // 同じ request_key なら 2 つ目は起こさず、最初の委託の今の状態を返す。届かなければ失敗
     [[nodiscard]] virtual support::Expected<RunStatus> launch(const LaunchRequest& request) = 0;
     // 動き始めた時刻。順番待ちなら nullopt。届かなければ失敗
     [[nodiscard]] virtual support::Expected<std::optional<support::UtcTime>> started_at(
