@@ -2,12 +2,13 @@
 #include "app/pages.h"
 
 #include "app/reply.h"
+#include "support/file_text.h"
 
 #include <algorithm>
 #include <array>
-#include <fstream>
-#include <iterator>
+#include <optional>
 #include <string>
+#include <utility>
 
 namespace tendentia::app {
 namespace {
@@ -31,10 +32,10 @@ portus::Reply page_reply(const std::filesystem::path& web_dir, std::string_view 
     if (path.starts_with("/api/")) return error_reply(kNotFound, "not found");
     const auto* const named = std::ranges::find(kPages, path, &PageView::path);
     const PageView& page = named == kPages.end() ? kPages.front() : *named;
-    std::ifstream file(web_dir / page.file, std::ios::binary);
-    if (!file) return text_reply(kUnavailable, "画面がビルドされていません (npm run build)");
+    std::optional<std::string> body = support::read_file(web_dir / page.file);
+    if (!body) return text_reply(kUnavailable, "画面がビルドされていません (npm run build)");
     return {200,
-            std::string(std::istreambuf_iterator<char>(file), {}),
+            *std::move(body),
             {{"content-type", std::string(page.type)}, {"cache-control", "no-cache"}}};
 }
 
