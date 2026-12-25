@@ -43,6 +43,9 @@ struct RecordedTopic {
     [[nodiscard]] Segment segment_on(TrendDay day) const;
 };
 
+// 出ている媒体の多い順、広がっている順、順位の順
+[[nodiscard]] bool is_wider(const RecordedTopic& a, const RecordedTopic& b);
+
 struct RecordedForecast {
     std::string topic_key;
     std::string subject;
