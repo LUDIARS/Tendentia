@@ -2,6 +2,7 @@
 #include "analysis/cause.h"
 
 #include <algorithm>
+#include <iterator>
 #include <map>
 #include <set>
 #include <utility>
@@ -136,8 +137,9 @@ std::string_view trigger_id(Trigger trigger) { return facts_of(trigger).id; }
 std::string_view trigger_label(Trigger trigger) { return facts_of(trigger).label; }
 
 std::optional<Trigger> trigger_from_id(std::string_view id) {
-    const auto* const found = std::ranges::find(kTriggers, id, &TriggerWordsView::id);
-    return found == kTriggers.end() ? std::nullopt : std::optional(found->trigger);
+    for (const TriggerWordsView& words : kTriggers)
+        if (words.id == id) return words.trigger;
+    return std::nullopt;
 }
 
 std::optional<Cause> find_cause(std::span<const Mention> mentions, support::UtcTime window_start) {
