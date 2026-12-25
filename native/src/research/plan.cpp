@@ -168,6 +168,22 @@ std::optional<PlannedJob> next_context_job(const PlanView& input) {
     return std::nullopt;
 }
 
+// 標本を取った話題だけ。母数の手がかりは、標本と合わせて使う
+std::optional<PlannedJob> next_population_job(const PlanView& input) {
+    if (!has_todays_outlook(input) || !can_run_more(input, Job::Population)) return std::nullopt;
+    for (const TopicOutlook& topic : input.outlook->topics) {
+        const analysis::Topic& facts = topic.topic.topic;
+        if (!std::ranges::contains(input.sampled, facts.key) ||
+            was_run_on(input.runs, grok::job_id(Job::Population), facts.key, japan_date(input.now)))
+            continue;
+        PlannedJob planned = topic_job(input, Job::Population, facts.key, facts.title, {});
+        planned.request.inputs = {{"topic", grok::input_text(facts.title)},
+                                  {"genre", std::string(trend::genre_label(facts.genre))}};
+        return planned;
+    }
+    return std::nullopt;
+}
+
 std::optional<PlannedJob> next_miss_job(const PlanView& input) {
     if (!has_todays_outlook(input) || !can_run_more(input, Job::MissReview)) return std::nullopt;
     for (const Miss& miss : input.misses) {
@@ -214,7 +230,7 @@ std::optional<PlannedJob> next_job(const PlanView& input) {
             return scheduled_job(input, job, period.date);
     }
     if (std::optional<PlannedJob> planned = next_context_job(input)) return planned;
-    // 層と母数 (T-7) は、標本を取る話題が決まるようになってから頼む
+    if (std::optional<PlannedJob> planned = next_population_job(input)) return planned;
     return next_miss_job(input);
 }
 

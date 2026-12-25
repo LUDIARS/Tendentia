@@ -27,6 +27,8 @@
 #include "support/path_text.h"
 #include "transfer/commands.h"
 #include "trend_source/fetch_source.h"
+#include "x_sample/x_client.h"
+#include "x_sample/x_worker.h"
 
 #include <portus/event_loop.hpp>
 #include <portus/log.hpp>
@@ -151,6 +153,20 @@ research::WorkerOptions research_options(const std::filesystem::path& data_dir,
     return options;
 }
 
+// X から取るもの。画面で上限額と一緒に入れるまでは、つながない
+x_sample::XWorkerOptions x_options(const std::filesystem::path& data_dir,
+                                   analysis::AnalysisWorker& analyst, std::string key,
+                                   const portus::Logger& log) {
+    x_sample::XWorkerOptions options;
+    options.data_dir = data_dir;
+    options.latest_outlook = [&analyst] { return analyst.latest(); };
+    options.make_source = [key = std::move(key)](const x_sample::CancelFlag& cancel) {
+        return std::make_unique<x_sample::XClient>(x_sample::XAccess{.key = key}, cancel);
+    };
+    options.report = [log](const std::string& message) { log.warn(message); };
+    return options;
+}
+
 int serve(const portus::Logger& log) {
     const auto config =
         runtime::read_runtime_config(support::read_environment, std::filesystem::current_path());
@@ -191,7 +207,9 @@ int serve(const portus::Logger& log) {
     std::optional<replica::ReplicaPuller> puller;
     std::optional<analysis::AnalysisWorker> analyst;
     std::optional<research::ResearchBoard> research_board;
+    std::optional<x_sample::XBoard> x_board;
     std::optional<research::ResearchWorker> researcher; // analyst を使うので、後に置く
+    std::optional<x_sample::XWorker> x_taker;           // これも analyst を使う
     if (is_viewer) {
         puller.emplace(puller_options(*config, log));
     } else {
@@ -204,6 +222,12 @@ int serve(const portus::Logger& log) {
                                concordia ? std::string() : concordia.error().message);
         researcher.emplace(research_options(
             config->data_dir, *analyst, concordia ? std::optional(*concordia) : std::nullopt, log));
+    }
+    if (analyst) {
+        support::Expected<std::string> key = x_sample::read_x_key(support::read_environment);
+        x_board.emplace(config->data_dir, key ? std::string() : key.error().message);
+        if (key)
+            x_taker.emplace(x_options(config->data_dir, *analyst, std::move(key).value(), log));
     }
     const app::PersonalRunner run_personal =
         login ? app::personal_runner(*login) : app::PersonalRunner();
@@ -220,7 +244,8 @@ int serve(const portus::Logger& log) {
                                          .run_personal = run_personal,
                                          .is_busy = [&] { return crawler && crawler->is_busy(); },
                                          .latest_outlook = {},
-                                         .research = research_board ? &*research_board : nullptr};
+                                         .research = research_board ? &*research_board : nullptr,
+                                         .x = x_board ? &*x_board : nullptr};
     if (analyst) screen_options.latest_outlook = [&] { return analyst->latest(); };
     app::ScreenApi screens(std::move(screen_options));
     std::vector<portus::RouteDef> api_routes = trend.routes();

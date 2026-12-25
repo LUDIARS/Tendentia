@@ -10,6 +10,7 @@
 #include "research/research_worker.h"
 #include "store/connection_pool.h"
 #include "support/utc_time.h"
+#include "x_sample/x_worker.h"
 
 #include <portus/http.hpp>
 
@@ -29,6 +30,7 @@ struct ScreenApiOptions {
     // 解析の見通し。解析を動かしていない所 (viewer) では渡さない
     std::function<std::shared_ptr<const analysis::Outlook>()> latest_outlook = nullptr;
     const research::ResearchBoard* research = nullptr; // 解析と同じく、viewer では渡さない
+    const x_sample::XBoard* x = nullptr;               // 同じ
     std::function<support::UtcTime()> clock = support::current_time;
 };
 
@@ -54,6 +56,7 @@ private:
     portus::Reply get_list(Call& call);
     portus::Reply get_outlook(Call& call);
     portus::Reply put_research(Call& call);
+    portus::Reply put_x(Call& call);
     portus::Reply get_settings(Call& call);
     portus::Reply get_new_source(Call& call);
     portus::Reply put_settings(Call& call);

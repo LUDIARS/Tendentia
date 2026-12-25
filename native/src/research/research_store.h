@@ -53,6 +53,10 @@ void record_notes(lapilli::sqlite::Database& analysis, analysis::TrendDay day,
 [[nodiscard]] std::map<std::string, std::vector<ContextNote>> notes_on(
     lapilli::sqlite::Database& analysis, analysis::TrendDay day);
 
+// T-7 で見つけ、ページで値を確かめた公開の資料。話題のキーごとの、画面に出す文
+[[nodiscard]] std::map<std::string, std::vector<std::string>> population_sources(
+    lapilli::sqlite::Database& analysis, analysis::TrendDay from);
+
 struct Miss {
     std::string topic_key;
     std::string title;

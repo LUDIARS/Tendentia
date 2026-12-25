@@ -11,6 +11,7 @@
 
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <format>
 #include <string>
 #include <string_view>
@@ -128,10 +129,13 @@ Html cause_part(const TopicOutlook& topic, const OutlookView& view) {
                 evidence);
 }
 
-// 1 万人より細かい数は、推定の幅より小さいので出さない
+// 推定の幅より細かい数は出さない。1 万人からは万人、それより少なければ 10 人ごと
 std::string people_text(double people) {
-    constexpr double kUnit = 10'000;
-    return portus::web::js::grouped_number(std::round(people / kUnit)) + "万人";
+    constexpr double kLarge = 10'000;
+    constexpr double kSmall = 10;
+    return people >= kLarge
+               ? portus::web::js::grouped_number(std::round(people / kLarge)) + "万人"
+               : portus::web::js::grouped_number(std::round(people / kSmall) * kSmall) + "人";
 }
 
 std::string reach_text(const audience::Reach& reach) {
@@ -181,7 +185,7 @@ Html hobby_ages(trend::Genre genre) {
 }
 
 // 話題ごとの差ではなく、分野ごとの土台。X の標本が無くても出せる
-Html audience_part() {
+Html audience_part(const OutlookView& view) {
     Html sources;
     for (const audience::PublicationView& publication : audience::publications())
         sources += html(R"(<li>{} {}</li>)", publication.name, publication.edition);
@@ -192,9 +196,74 @@ Html audience_part() {
     return html(
         R"(<details class="tc-settings"><summary>年代と、刺さりうる人の数</summary>)"
         R"(<p class="tc-caution">公的な統計だけから出した、分野ごとの推定です。話題ごとの年代の差と、)"
-        R"(声を出した人の数は、X の標本が無いので出せません。13〜79 歳だけを数えています。</p>)"
-        R"(<div class="tt-grid">{}</div><ul class="to-scores muted">{}</ul></details>)",
-        parts, sources);
+        R"(声を出した人の数は、X の標本を取った話題にだけ出ます。13〜79 歳だけを数えています。</p>)"
+        R"({}<div class="tt-grid">{}</div><ul class="to-scores muted">{}</ul></details>)",
+        view.x == nullptr ? Html() : html(R"(<div id="xForm">{}</div>)", x_form(*view.x)), parts,
+        sources);
+}
+
+std::string lift_text(const audience::Range& lift) {
+    return std::format("{:.1f} 倍 ({:.1f}〜{:.1f})", lift.value, lift.low, lift.high);
+}
+
+std::string counts_text(const x_sample::TopicEstimate& estimate) {
+    if (!estimate.counts) return "";
+    const auto number = [](std::int64_t count) {
+        return portus::web::js::grouped_number(static_cast<double>(count));
+    };
+    std::string text =
+        std::format("X の投稿: 24 時間で {} 件 (その前は {} 件)。声を出した人: ",
+                    number(estimate.counts->last_day), number(estimate.counts->day_before));
+    if (!estimate.speaking) return text + "出せない (" + estimate.speaking_shortage + ")";
+    return text + std::format("{}〜{}", people_text(estimate.speaking->low),
+                              people_text(estimate.speaking->high));
+}
+
+Html topic_ages(const audience::AgeMix& mix) {
+    Html rows;
+    for (const audience::AgeBand band : audience::all_age_bands()) {
+        const auto place = static_cast<std::size_t>(band);
+        const audience::Range& share = mix.share.at(place);
+        rows += age_row(
+            band, share.value,
+            std::format("{} ({}〜{})、ふだんの {}", percent(share.value), percent(share.low),
+                        percent(share.high), lift_text(mix.lift.at(place))));
+    }
+    return rows;
+}
+
+// 話題ごとの年代、グループ、声を出した人。X の標本を取った話題だけ
+Html x_part(const TopicOutlook& topic, const OutlookView& view) {
+    if (view.x == nullptr) return {};
+    const auto found = view.x->topics.find(topic.topic.topic.key);
+    if (found == view.x->topics.end()) return {};
+    const x_sample::TopicEstimate& estimate = found->second;
+    Html parts = html(R"(<p class="to-amount muted">{}</p>)", counts_text(estimate));
+    if (estimate.sampled_people == 0) return parts;
+    Html groups;
+    for (const x_sample::GroupLift& one : estimate.groups)
+        groups += html(R"(<li>{}: ふだんの {}</li>)", x_sample::group_label(one.group),
+                       lift_text(one.lift));
+    const Html ages = estimate.ages ? topic_ages(*estimate.ages)
+                                    : html(R"(<p class="muted">年代の差はまだ出せない: {}</p>)",
+                                           estimate.age_shortage);
+    parts += html(
+        R"(<details class="to-cause"><summary>刺さっている年代とグループ (X の標本 {} 人)</summary>)"
+        R"({}<ul>{}</ul></details>)",
+        estimate.sampled_people, ages, groups);
+    return parts;
+}
+
+// Grok が見つけ、ページで値を確かめた資料。推定の式には入れない
+Html population_part(const TopicOutlook& topic, const OutlookView& view) {
+    if (view.research == nullptr) return {};
+    const auto found = view.research->population.find(topic.topic.topic.key);
+    if (found == view.research->population.end()) return {};
+    Html rows;
+    for (const std::string& source : found->second) rows += html(R"(<li>{}</li>)", source);
+    return html(R"(<details class="to-cause"><summary>母数の手がかり ({} 件)</summary>)"
+                R"(<ul>{}</ul></details>)",
+                found->second.size(), rows);
 }
 
 Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidden) {
@@ -204,6 +273,8 @@ Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidde
     Html amounts;
     for (const AmountOutlook& amount : topic.amounts) amounts += amount_line(amount, view);
     amounts += reach_line(facts);
+    amounts += x_part(topic, view);
+    amounts += population_part(topic, view);
     return html(
         R"(<li class="to-topic{}"><div class="to-head"><span class="tt-dot" data-style="{}"></span>)"
         R"(<strong class="to-title">{}</strong><span class="muted">{}・{} サイト・{}・{}</span></div>)"
@@ -303,6 +374,43 @@ Html research_form(const research::ResearchState& state) {
         rows, notices, recent);
 }
 
+Html x_form(const x_sample::XState& state) {
+    const x_sample::XSettings& settings = state.settings;
+    const auto dollars = [](x_sample::MicroDollars amount) {
+        return std::format("{:.2f}",
+                           static_cast<double>(amount) / static_cast<double>(x_sample::kOneDollar));
+    };
+    Html amounts;
+    const auto add_amount = [&](std::string_view name, std::string_view label, int value) {
+        amounts += html(R"(<li><label>{} <input type="number" min="0" data-x-amount="{}" )"
+                        R"(value="{}"></label></li>)",
+                        label, name, value);
+    };
+    add_amount("topicsPerDay", "標本を取る話題 (1 日)", settings.topics_per_day);
+    add_amount("postsPerTopic", "1 話題の標本 (件)", settings.posts_per_topic);
+    add_amount("usualPerWeek", "ふだんの標本 (週の件数)", settings.usual_per_week);
+    add_amount("countedTopics", "件数を見る話題 (1 日)", settings.counted_topics);
+    Html notices;
+    const auto add_notice = [&](bool is_shown, std::string_view text) {
+        if (is_shown) notices += html(R"(<p class="tc-error">{}</p>)", text);
+    };
+    add_notice(!state.problem.empty(), state.problem);
+    add_notice(state.is_over_cap, "月の上限額まで残りが少ないので、取るのを止めています");
+    add_notice(!state.stopped_by.empty(),
+               "続けて失敗したので、今日はもう取りません: " + state.stopped_by);
+    return html(
+        R"(<ul class="to-switches"><li><label><input type="checkbox" id="xEnabled" {}> )"
+        R"(X から件数と標本を取る (有料)</label><label>月の上限額 <input type="number" min="1" )"
+        R"(max="1000" id="xCap" value="{}"> ドル</label></li>{}</ul>)"
+        R"(<button type="button" data-save-x>保存</button> <span id="xStatus" class="muted"></span>)"
+        R"(<p class="muted">今月使った額は {} ドル、この量で 30 日取ると約 {} ドル。ふだんの標本は {} 人。)"
+        R"(投稿の本文とアカウント名は保存しません。</p>{})",
+        checked(settings.is_enabled),
+        settings.monthly_cap_dollars ? std::to_string(*settings.monthly_cap_dollars) : "", amounts,
+        dollars(state.spent), dollars(x_sample::monthly_cost(settings)), state.usual_people,
+        notices);
+}
+
 Html outlook_screen(const OutlookView& view) {
     const Html research =
         view.research == nullptr
@@ -312,6 +420,7 @@ Html outlook_screen(const OutlookView& view) {
                    research_form(*view.research));
     if (view.outlook == nullptr) {
         Html notice = empty_notice("見通しはまだありません。朝 7 時より後の巡回が終わると作ります");
+        notice += audience_part(view);
         notice += research;
         return notice;
     }
@@ -326,7 +435,7 @@ Html outlook_screen(const OutlookView& view) {
         R"(<div class="tt-grid">{}{}</div>{}{}</div>)",
         analysis::day_text(outlook.day), shortage, topic_list(view),
         score_list("前もって出した予測の答え合わせ", outlook.scores),
-        score_list("過去の記録で試した答え合わせ", outlook.replay_scores), audience_part(),
+        score_list("過去の記録で試した答え合わせ", outlook.replay_scores), audience_part(view),
         research);
 }
 
