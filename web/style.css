@@ -204,6 +204,11 @@ body[data-personal="false"] .td-personal { display: none !important; }
 .to-stay { display: grid; grid-template-columns: 4em 1fr 3em 7em; gap: 8px; align-items: center; }
 .to-amount { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
 .to-scores { font-size: 12px; }
+.to-switches { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
+.to-switches li { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.to-switches input[type="number"] { width: 60px; }
+.to-notes { margin-top: 6px; font-size: 13px; }
+.to-notes ul { margin: 4px 0 0; padding-left: 20px; }
 .to-cause { margin-top: 6px; font-size: 12px; }
 .to-cause summary { cursor: pointer; }
 .to-cause ol { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 4px; overflow-wrap: anywhere; }

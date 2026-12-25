@@ -83,6 +83,14 @@ async function checkOutlook(page) {
   await click(page, '[data-mode="outlook"]');
   await until(page, '見通し', () => document.querySelector('#outlook .to-view') || document.getElementById('outlook').textContent.includes('見通しはまだありません'));
   assert(await page.run(() => document.getElementById('list').classList.contains('hidden')));
+  assert.equal(await count(page, '[data-research-job]:checked'), 0); // Grok と Claude は、はじめは全部「切」
+  await write(page, '[data-research-cap="T-6"]', '0');
+  await click(page, '[data-save-research]');
+  await until(page, '直すところの知らせ', ...says('#researchStatus', '1 日の上限は 1〜50'));
+  await write(page, '[data-research-cap="T-6"]', '4');
+  await click(page, '[data-save-research]');
+  await until(page, '保存の知らせ', ...says('#researchStatus', '保存しました'));
+  assert.equal(await page.run(() => document.querySelector('[data-research-cap="T-6"]').value), '4');
   await click(page, '[data-mode="list"]');
 }
 

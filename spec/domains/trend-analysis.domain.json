@@ -6,7 +6,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:analysis|grok)/[^/]+\\.(?:cpp|h)$"
+      "pathPattern": "^native/(?:src|tests)/(?:analysis|grok|research)/[^/]+\\.(?:cpp|h)$"
     }
   ],
   "specRefs": [
@@ -24,6 +24,12 @@
     "spec/feature/trend-forecast.md#制約",
     "spec/feature/trend-cause.md#目的",
     "spec/feature/trend-cause.md#集め方",
-    "spec/feature/trend-cause.md#制約"
+    "spec/feature/trend-cause.md#制約",
+    "spec/feature/trend-context.md#目的",
+    "spec/feature/trend-context.md#入切",
+    "spec/feature/trend-context.md#順番",
+    "spec/feature/trend-context.md#答えの検査",
+    "spec/feature/trend-context.md#文の検査",
+    "spec/feature/trend-context.md#制約"
   ]
 }

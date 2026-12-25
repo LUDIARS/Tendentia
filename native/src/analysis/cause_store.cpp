@@ -161,7 +161,7 @@ std::map<std::string, TopicCause> causes_on(Database& analysis, TrendDay day) {
         });
     analysis
         .prepare(
-            "SELECT topic_key, site_name, at, text FROM analysis_evidence WHERE day = ? "
+            "SELECT topic_key, site_name, at, text, origin FROM analysis_evidence WHERE day = ? "
             "ORDER BY topic_key, number")
         .bind_all(day_text(day))
         .for_each([&](const Statement& row) {
@@ -172,7 +172,8 @@ std::map<std::string, TopicCause> causes_on(Database& analysis, TrendDay day) {
                  .site = row.column_text(1),
                  .site_name = row.column_text(1),
                  .genre = trend::Genre::General,
-                 .at = support::time_from_iso(row.column_text(2)).value_or(support::UtcTime{})});
+                 .at = support::time_from_iso(row.column_text(2)).value_or(support::UtcTime{}),
+                 .is_from_grok = row.column_text(4) == "grok"});
         });
     return causes;
 }

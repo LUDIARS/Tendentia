@@ -64,6 +64,8 @@ struct RecordedForecast {
 // day より前で、いちばん近い記録
 [[nodiscard]] std::optional<TrendDay> day_before(lapilli::sqlite::Database& analysis, TrendDay day);
 
+[[nodiscard]] support::UtcTime observed_at(lapilli::sqlite::Database& analysis, TrendDay day);
+
 void record_day(lapilli::sqlite::Database& analysis, TrendDay day, support::UtcTime observed_at,
                 std::span<const RecordedTopic> topics);
 [[nodiscard]] std::vector<RecordedTopic> topics_on(lapilli::sqlite::Database& analysis,

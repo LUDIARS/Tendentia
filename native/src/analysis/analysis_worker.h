@@ -32,6 +32,8 @@ public:
 
     // まだ 1 日も記録が無ければ空
     [[nodiscard]] std::shared_ptr<const Outlook> latest() const;
+    // 証拠が増えたときに呼ぶ。少しあとに、見通しを読み直す
+    void refresh();
 
 private:
     void run(lapilli::sqlite::Database& trends, lapilli::sqlite::Database& analysis,
@@ -42,6 +44,7 @@ private:
     mutable std::mutex mutex_;
     std::condition_variable_any wake_;
     std::shared_ptr<const Outlook> latest_;
+    bool needs_refresh_ = false;
     std::jthread thread_; // 最後に置く。ほかのメンバを使うので、先に止まる
 };
 

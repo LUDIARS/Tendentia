@@ -39,6 +39,7 @@ std::optional<Outlook> read_outlook(lapilli::sqlite::Database& analysis) {
     const std::optional<TrendDay> day = last_day(analysis);
     if (!day) return std::nullopt;
     Outlook outlook{.day = *day,
+                    .observed_at = observed_at(analysis, *day),
                     .topics = {},
                     .stay_shortage = {},
                     .scores = scores_on(analysis, *day, false),

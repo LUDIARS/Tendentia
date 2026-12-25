@@ -70,7 +70,8 @@ public:
                                   .login = nullptr,
                                   .run_personal = std::move(run_personal),
                                   .is_busy = [this] { return crawler_ && crawler_->is_busy(); },
-                                  .latest_outlook = [] { return nullptr; }});
+                                  .latest_outlook = [] { return nullptr; },
+                                  .research = &research_});
         std::vector<portus::RouteDef> routes = trend_->routes();
         std::ranges::move(screens_->routes(), std::back_inserter(routes));
         routes.push_back(app::sync_export_route(pool_, gate_));
@@ -135,6 +136,7 @@ private:
 
     testing::TempFolder folder_;
     store::ConnectionPool pool_;
+    research::ResearchBoard research_{folder_.path() / "data", "試験"};
     access::Gate gate_;
     std::optional<crawl::CrawlWorker> crawler_;
     app::ViewCache views_;
@@ -271,6 +273,13 @@ TENDENTIA_TEST("見通し: 変更できる端末だけに見せ、公開の URL 
     const portus::FetchResponse local = service.send("GET", "/screen/outlook");
     TENDENTIA_CHECK(local.status == 200 && local.body.contains("見通しはまだありません"));
     TENDENTIA_CHECK(service.send_to("td.example.com", "GET", "/screen/outlook").status == 403);
+    TENDENTIA_CHECK(local.body.contains("Grok の仕事は止まっています: 試験"));
+
+    const std::string settings = research::to_json(research::default_settings()).dump();
+    const char* const path = "/screen/outlook/research";
+    TENDENTIA_CHECK(service.send_to("td.example.com", "PUT", path, settings).status == 403);
+    TENDENTIA_CHECK(service.send("PUT", path, "{}").status == 400);
+    TENDENTIA_CHECK(service.send("PUT", path, settings).body.contains("data-research-job"));
 }
 
 TENDENTIA_TEST("巡回を頼むと、終わってから結果と新しい一覧を返す。動いている間は 409") {

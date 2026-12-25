@@ -29,6 +29,7 @@ struct TopicOutlook {
 
 struct Outlook {
     TrendDay day{};
+    support::UtcTime observed_at{};
     std::vector<TopicOutlook> topics; // 広がりの大きい順
     std::string stay_shortage;        // 残る確率が 1 つも出せないときの理由
     Scores scores;                    // 前もって出した予測の答え合わせ
