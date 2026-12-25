@@ -31,7 +31,7 @@ std::string failure_of(const std::filesystem::path& reports, const std::filesyst
     const std::string from = support::utf8_from_path(reports);
     const std::string to = support::utf8_from_path(out);
     const std::array<std::string_view, 4> arguments{"--reports", from, "--out", to};
-    const auto done = run_morning_command("morning-summary", arguments, {});
+    const auto done = run_morning_command("morning-summary", arguments, {}, {});
     return done ? std::string() : done.error().message;
 }
 

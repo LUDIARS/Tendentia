@@ -4,6 +4,7 @@
 //   tendentia-server migrate --data <dir>  DB の表だけをそろえて終わる
 //   tendentia-server data-export …         データの書き出し、取り込み、Memoria からの移行。引数は
 //                                          transfer/commands.h
+//   tendentia-server morning-report …      朝の報告と、その集計。引数は morning/commands.h
 #include "access/cf_access.h"
 #include "access/entrance.h"
 #include "access/gate.h"
@@ -73,11 +74,8 @@ int show_result(std::string_view command, const support::Expected<std::string>& 
     return 0;
 }
 
-int transfer_data(std::string_view command, std::span<const std::string_view> arguments) {
-    return show_result(command, transfer::run_transfer_command(
-                                    command, arguments,
-                                    runtime::read_data_dir(support::read_environment,
-                                                           std::filesystem::current_path())));
+std::filesystem::path data_folder() {
+    return runtime::read_data_dir(support::read_environment, std::filesystem::current_path());
 }
 
 support::Expected<access::Gate> make_gate(access::PublicEntrance entrance, bool is_read_only,
@@ -283,15 +281,17 @@ int run(std::span<const std::string_view> arguments, const portus::Logger& log) 
     if (arguments.empty()) return serve(log);
     if (arguments.size() == 3 && arguments[0] == "migrate" && arguments[1] == "--data")
         return migrate(arguments[2]);
-    if (transfer::is_transfer_command(arguments[0]))
-        return transfer_data(arguments[0], arguments.subspan(1));
-    if (morning::is_morning_command(arguments[0]))
-        return show_result(arguments[0],
-                           morning::run_morning_command(arguments[0], arguments.subspan(1),
-                                                        support::current_time()));
+    const std::string_view command = arguments[0];
+    const std::span<const std::string_view> options = arguments.subspan(1);
+    if (transfer::is_transfer_command(command))
+        return show_result(command,
+                           transfer::run_transfer_command(command, options, data_folder()));
+    if (morning::is_morning_command(command))
+        return show_result(command, morning::run_morning_command(command, options, data_folder(),
+                                                                 support::current_time()));
     (void)std::fputs(
         "usage: tendentia-server [migrate --data <dir> | data-export | data-import | "
-        "memoria-export | morning-summary | audience-compare]\n",
+        "memoria-export | morning-report | morning-summary | audience-compare]\n",
         stderr);
     return kUsageError;
 }
