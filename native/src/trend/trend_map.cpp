@@ -27,6 +27,7 @@ Draft draft_tiles(const Overview& overview, const InterestPrefs& prefs, const Cl
                 if (!seen.insert(row.key).second) continue;
                 InterestScore scored =
                     score_interest({.key = row.key,
+                                    .title = row.item.title,
                                     .genre = genre.genre,
                                     .rank = row.item.rank,
                                     .items_in_source = shown,
