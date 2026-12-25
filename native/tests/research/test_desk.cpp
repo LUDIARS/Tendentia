@@ -214,7 +214,8 @@ TENDENTIA_TEST("予定: 定期の仕事は決めた時刻から 1 回だけ頼�
     ResearchSettings settings = default_settings();
     std::vector<RunRecord> runs;
     const auto next = [&](const char* time) {
-        return next_job({.settings = settings, .runs = runs, .misses = {}, .sampled = {}, .now = at(time)});
+        return next_job(
+            {.settings = settings, .runs = runs, .misses = {}, .sampled = {}, .now = at(time)});
     };
     settings.jobs.at(static_cast<std::size_t>(Job::Daily)).is_enabled = true;
     TENDENTIA_CHECK(!next("2026-12-24T22:04:00.000Z")); // 7:04
