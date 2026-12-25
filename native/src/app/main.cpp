@@ -17,6 +17,7 @@
 #include "grok/concordia_launcher.h"
 #include "login/login_config.h"
 #include "login/login_service.h"
+#include "morning/commands.h"
 #include "replica/puller.h"
 #include "research/claude_writer.h"
 #include "research/research_worker.h"
@@ -61,10 +62,7 @@ int migrate(std::string_view data_dir) {
     return database.is_open() ? 0 : 1;
 }
 
-int transfer_data(std::string_view command, std::span<const std::string_view> arguments) {
-    const support::Expected<std::string> done = transfer::run_transfer_command(
-        command, arguments,
-        runtime::read_data_dir(support::read_environment, std::filesystem::current_path()));
+int show_result(std::string_view command, const support::Expected<std::string>& done) {
     if (!done) {
         const std::string message =
             "tendentia " + std::string(command) + " failed: " + done.error().message + "\n";
@@ -73,6 +71,13 @@ int transfer_data(std::string_view command, std::span<const std::string_view> ar
     }
     (void)std::fputs(done->c_str(), stdout);
     return 0;
+}
+
+int transfer_data(std::string_view command, std::span<const std::string_view> arguments) {
+    return show_result(command, transfer::run_transfer_command(
+                                    command, arguments,
+                                    runtime::read_data_dir(support::read_environment,
+                                                           std::filesystem::current_path())));
 }
 
 support::Expected<access::Gate> make_gate(access::PublicEntrance entrance, bool is_read_only,
@@ -280,9 +285,13 @@ int run(std::span<const std::string_view> arguments, const portus::Logger& log) 
         return migrate(arguments[2]);
     if (transfer::is_transfer_command(arguments[0]))
         return transfer_data(arguments[0], arguments.subspan(1));
+    if (morning::is_morning_command(arguments[0]))
+        return show_result(arguments[0],
+                           morning::run_morning_command(arguments[0], arguments.subspan(1),
+                                                        support::current_time()));
     (void)std::fputs(
         "usage: tendentia-server [migrate --data <dir> | data-export | data-import | "
-        "memoria-export]\n",
+        "memoria-export | morning-summary | audience-compare]\n",
         stderr);
     return kUsageError;
 }

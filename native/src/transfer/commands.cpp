@@ -2,6 +2,7 @@
 #include "transfer/commands.h"
 
 #include "store/database.h"
+#include "support/command_options.h"
 #include "support/path_text.h"
 #include "support/utc_time.h"
 #include "transfer/bundle_file.h"
@@ -11,7 +12,6 @@
 
 #include <portus/json.hpp>
 
-#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <exception>
@@ -23,28 +23,25 @@ namespace tendentia::transfer {
 namespace {
 
 using lapilli::sqlite::Database;
+using support::CommandOptionView;
 using support::Expected;
 
-constexpr std::array<std::string_view, 1> kExportOptions{"--output"};
-constexpr std::array<std::string_view, 2> kImportOptions{"--input", "--sha256"};
-constexpr std::array<std::string_view, 2> kMemoriaOptions{"--memoria-db", "--output"};
 constexpr std::string_view kHashOption = "--sha256";
+constexpr std::array<CommandOptionView, 1> kExportOptions{{{.name = "--output"}}};
+constexpr std::array<CommandOptionView, 2> kImportOptions{
+    {{.name = "--input"}, {.name = kHashOption}}};
+constexpr std::array<CommandOptionView, 2> kMemoriaOptions{
+    {{.name = "--memoria-db"}, {.name = "--output"}}};
 
-// `--name value` の組を、names のそれぞれに 1 回ずつだけ受け付け、names の順に返す
-Expected<std::vector<std::string>> read_options(std::span<const std::string_view> arguments,
-                                                std::span<const std::string_view> names) {
-    std::string usage = "expected arguments:";
-    for (const std::string_view& name : names) usage += " " + std::string(name);
-    std::vector<std::string> values(names.size());
-    if (arguments.size() != names.size() * 2) return support::failure(usage);
-    for (std::size_t index = 0; index < arguments.size(); index += 2) {
-        const auto found = std::ranges::find(names, arguments[index]);
-        if (found == names.end()) return support::failure(usage);
-        std::string& value = values[static_cast<std::size_t>(found - names.begin())];
-        if (!value.empty() || arguments[index + 1].empty()) return support::failure(usage);
-        value = arguments[index + 1];
-        if (*found != kHashOption && !support::path_from_utf8(value).is_absolute())
-            return support::failure(std::string(*found) + " must be an absolute path");
+// どれも要る。SHA-256 のほかはファイルの場所なので、絶対パスだけを受け付ける
+Expected<std::vector<std::string>> read_paths(std::span<const std::string_view> arguments,
+                                              std::span<const CommandOptionView> options) {
+    Expected<std::vector<std::string>> values = support::read_options(arguments, options);
+    if (!values) return values;
+    for (std::size_t index = 0; index < options.size(); ++index) {
+        const std::string_view name = options[index].name;
+        if (name != kHashOption && !support::path_from_utf8((*values)[index]).is_absolute())
+            return support::failure(std::string(name) + " must be an absolute path");
     }
     return values;
 }
@@ -65,7 +62,7 @@ Expected<BundleText> read_database(const std::filesystem::path& path) {
 
 Expected<std::string> export_data(std::span<const std::string_view> arguments,
                                   const std::filesystem::path& data_dir) {
-    const auto options = read_options(arguments, kExportOptions);
+    const auto options = read_paths(arguments, kExportOptions);
     if (!options) return support::Unexpected(options.error());
     const std::filesystem::path database = data_dir / store::kDatabaseFile;
     const Expected<BundleText> bundle = std::filesystem::exists(database)
@@ -79,7 +76,7 @@ Expected<std::string> export_data(std::span<const std::string_view> arguments,
 }
 
 Expected<std::string> export_from_memoria(std::span<const std::string_view> arguments) {
-    const auto options = read_options(arguments, kMemoriaOptions);
+    const auto options = read_paths(arguments, kMemoriaOptions);
     if (!options) return support::Unexpected(options.error());
     const Expected<BundleText> bundle = read_database(support::path_from_utf8(options->front()));
     if (!bundle) return support::Unexpected(bundle.error());
@@ -109,7 +106,7 @@ Expected<BundleCounts> import_into(const std::filesystem::path& data_dir,
 
 Expected<std::string> import_data(std::span<const std::string_view> arguments,
                                   const std::filesystem::path& data_dir) {
-    const auto options = read_options(arguments, kImportOptions);
+    const auto options = read_paths(arguments, kImportOptions);
     if (!options) return support::Unexpected(options.error());
     const auto bundle =
         read_verified_bundle(support::path_from_utf8(options->front()), options->back());

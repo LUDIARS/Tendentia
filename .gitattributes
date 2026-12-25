@@ -1,3 +1,5 @@
 # Keep the accepted Git blob bytes stable across Windows/Revisor checkouts.
 vendor/cernere-composite/source/* -text
 vendor/cernere-composite/dist/* text eol=lf
+# BOM や CRLF も見本のうちなので、そのまま置く
+native/tests/morning/golden/** -text
