@@ -102,8 +102,8 @@ struct Runner {
     }
 };
 
-const std::string kFirstKey = "tendentia:T-6:42:2026-12-25:1";
-const std::string kSecondKey = "tendentia:T-6:42:2026-12-25:2";
+const std::string kFirstKey = "tendentia:T-6:42:2026-12-25:f9861e1c9581:1";
+const std::string kSecondKey = "tendentia:T-6:42:2026-12-25:f9861e1c9581:2";
 
 // 案に書かれた受付の決まりを、そのまま確かめる
 class FakeConcordia {
@@ -132,6 +132,17 @@ public:
         const std::scoped_lock lock(mutex_);
         reply_ = Reply{.status = status, .body = std::move(body)};
     }
+    // 決めた答えを順に返す。使い切ったら、reply_with の答えに戻る
+    void play(std::deque<Reply> replies) {
+        const std::scoped_lock lock(mutex_);
+        replies_ = std::move(replies);
+        keys_.clear();
+    }
+    // 委託の口に届いた request_key
+    [[nodiscard]] std::vector<std::string> keys() const {
+        const std::scoped_lock lock(mutex_);
+        return keys_;
+    }
     [[nodiscard]] std::string last_target() const {
         const std::scoped_lock lock(mutex_);
         return target_;
@@ -148,10 +159,20 @@ private:
         body_ = request.body;
         if (request.headers.get("x-concordia-tendentia-caller") != kToken)
             return {403, R"({"error":"tendentia_caller_rejected"})"};
+        if (target_ == "/v1/delegation/invoke") {
+            keys_.push_back(Json::parse(body_).at("request_key").as_string());
+            if (!replies_.empty()) {
+                const Reply reply = std::move(replies_.front());
+                replies_.pop_front();
+                return {reply.status, reply.body};
+            }
+        }
         return {reply_.status, reply_.body};
     }
 
     mutable std::mutex mutex_;
+    std::deque<Reply> replies_;
+    std::vector<std::string> keys_;
     Reply reply_{.status = 200, .body = "{}"};
     std::string target_;
     std::string body_;
@@ -169,8 +190,11 @@ std::string text_of(const Expected<RunStatus>& status) {
 
 } // namespace
 
-TENDENTIA_TEST("印: 仕事と日付と何回目かで決まり、長い言葉や記号は要約して上限に収める") {
+TENDENTIA_TEST("印: 仕事と日付と入力と何回目かで決まり、長い言葉や記号は要約して上限に収める") {
     TENDENTIA_CHECK_TEXT(request_key(context_job(), 1), kFirstKey);
+    JobRequest later = context_job(); // 入力が違えば、別の委託になる
+    later.inputs.back().second = "2026-12-25T06:00:00+09:00";
+    TENDENTIA_CHECK(request_key(later, 1) != kFirstKey);
     JobRequest daily{.job = Job::Daily, .subject = {}, .date = "2026-12-25", .inputs = {}};
     TENDENTIA_CHECK_TEXT(request_key(daily, 2), "tendentia:T-1:2026-12-25:2");
     daily.subject = "話題\n" + std::string(500, 'x');
@@ -260,9 +284,9 @@ TENDENTIA_TEST("開始の時刻と、閉じる口も、合言葉を付けて送�
     ConcordiaLauncher launcher(concordia.access(), nullptr);
     concordia.reply_with(200, R"({"started_at":null})");
     TENDENTIA_CHECK(!launcher.started_at(kFirstKey).value());
-    TENDENTIA_CHECK_TEXT(
-        concordia.last_target(),
-        "/v1/knowledge-flow/runs/started?request_key=tendentia%3AT-6%3A42%3A2026-12-25%3A1");
+    TENDENTIA_CHECK_TEXT(concordia.last_target(),
+                         "/v1/knowledge-flow/runs/started?request_key="
+                         "tendentia%3AT-6%3A42%3A2026-12-25%3Af9861e1c9581%3A1");
     concordia.reply_with(200, R"({"started_at":1766620800000})");
     TENDENTIA_CHECK(launcher.started_at(kFirstKey).value() ==
                     support::UtcTime(std::chrono::milliseconds(1'766'620'800'000)));
@@ -303,6 +327,24 @@ TENDENTIA_TEST("失敗は 15 分を待たずに分かり、番号を変えて 1 
         TENDENTIA_CHECK(runner.run(launcher).starts_with("結果"));
         TENDENTIA_CHECK(launcher.keys.size() == 2 && runner.is_empty());
     }
+}
+
+TENDENTIA_TEST("送り直し: 起動の途中は同じ印で待ち、起こせなかった委託は番号を変えて頼み直す") {
+    FakeConcordia concordia;
+    ConcordiaLauncher launcher(concordia.access(), nullptr);
+    concordia.reply_with(200, R"({"started_at":null})");
+    concordia.play(
+        {{409, R"({"error":"request_in_progress"})"},
+         {200, R"({"reused":true,"terminal":false,"run":{"status":"launching","error":null}})"},
+         {200, R"({"reused":true,"terminal":true,"run":{"status":"spawn_failed",)"
+               R"("error":"grok_not_found"}})"},
+         {409, R"({"error":"request_in_progress"})"},
+         {200, R"({"reused":true,"terminal":true,"run":{"status":"spawn_failed",)"
+               R"("error":"grok_not_found"}})"}});
+    Runner runner;
+    TENDENTIA_CHECK_TEXT(runner.run(launcher), "Grok の仕事が失敗しました: grok_not_found");
+    TENDENTIA_CHECK(concordia.keys() == std::vector<std::string>({kFirstKey, kFirstKey, kFirstKey,
+                                                                  kSecondKey, kSecondKey}));
 }
 
 TENDENTIA_TEST("動き始めて 15 分で答えが無ければ、閉じてからやり直す。断られたらやり直さない") {
