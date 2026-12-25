@@ -41,9 +41,12 @@ double genre_weight(const InterestPrefs& prefs, Genre genre) {
     return std::clamp(found->second, 0.0, kMaxGenreWeight);
 }
 
-std::vector<std::string> matched_keywords(std::string_view title_key,
+std::vector<std::string> matched_keywords(std::string_view title,
                                           std::span<const std::string> keywords) {
     std::vector<std::string> matched;
+    if (keywords.empty()) return matched;
+    // 保存したキーは使わない。キーの作り方が変わる前の行でも、今の作り方で比べる (Node 版と同じ)
+    const std::string title_key = trend_key(title);
     for (const std::string& keyword : keywords) {
         const std::string needle = trend_key(keyword);
         if (!needle.empty() && title_key.contains(needle)) matched.push_back(keyword);
@@ -67,7 +70,7 @@ InterestScore score_interest(const InterestInput& input, const InterestPrefs& pr
     const double weight = genre_weight(prefs, input.genre);
     if (weight != 1) result.reasons.push_back("ジャンルの興味 ×" + portus::Json(weight).dump());
 
-    const std::vector<std::string> keywords = matched_keywords(input.key, prefs.keywords);
+    const std::vector<std::string> keywords = matched_keywords(input.title, prefs.keywords);
     constexpr std::size_t kMaxCountedKeywords = 2;
     const double keyword_boost =
         1 + 0.8 * static_cast<double>(std::min(kMaxCountedKeywords, keywords.size()));
