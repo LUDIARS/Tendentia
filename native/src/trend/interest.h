@@ -30,7 +30,8 @@ struct ClickStats {
 };
 
 struct InterestInput {
-    std::string key;
+    std::string key;   // 保存した時の比較キー。開いた回数を引く
+    std::string title; // 気になる言葉を探す
     Genre genre = Genre::General;
     std::int64_t rank = 0;
     std::size_t items_in_source = 0; // そのソースで並んでいる件数
@@ -44,8 +45,8 @@ struct InterestScore {
 };
 
 [[nodiscard]] double genre_weight(const InterestPrefs& prefs, Genre genre);
-// 題名のキーに、言葉のキーが含まれるもの
-[[nodiscard]] std::vector<std::string> matched_keywords(std::string_view title_key,
+// 題名に含まれる言葉。どちらも比較キーに直して比べる
+[[nodiscard]] std::vector<std::string> matched_keywords(std::string_view title,
                                                         std::span<const std::string> keywords);
 [[nodiscard]] double trend_strength(const InterestInput& input);
 [[nodiscard]] InterestScore score_interest(const InterestInput& input, const InterestPrefs& prefs,
