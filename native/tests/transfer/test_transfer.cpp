@@ -1,5 +1,6 @@
 // Domain: service-runtime
 #include "store/database.h"
+#include "support/file_text.h"
 #include "support/path_text.h"
 #include "testing.h"
 #include "transfer/bundle_file.h"
@@ -72,9 +73,7 @@ support::Expected<std::string> run(std::string_view command,
 }
 
 std::string file_hash(const std::filesystem::path& path) {
-    std::ifstream file(path, std::ios::binary);
-    const std::string bytes{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
-    return portus::hex(portus::sha256(bytes));
+    return portus::hex(portus::sha256(support::read_file(path).value()));
 }
 
 } // namespace
