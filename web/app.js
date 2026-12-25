@@ -42,10 +42,15 @@ const loadAll = () => Promise.all([load('account'), load('tendency'), loadMap(),
 function showMode(mode) {
   by('map').classList.toggle('hidden', mode !== 'map');
   by('list').classList.toggle('hidden', mode !== 'list');
+  by('outlook')?.classList.toggle('hidden', mode !== 'outlook');
+  if (mode === 'outlook') void load('outlook');
   for (const button of document.querySelectorAll('[data-mode]')) button.classList.toggle('active', button.dataset.mode === mode);
 }
 function savedMode() {
-  try { return localStorage.getItem(MODE_KEY) === 'list' ? 'list' : 'map'; } catch { return 'map'; }
+  try {
+    const mode = localStorage.getItem(MODE_KEY);
+    return mode === 'list' || (mode === 'outlook' && by('outlook')) ? mode : 'map';
+  } catch { return 'map'; }
 }
 
 async function savePrefs(change) {

@@ -195,6 +195,18 @@ body[data-personal="false"] .td-personal { display: none !important; }
 .tt-week-label { font-size: 10px; }
 .tt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: hsl(var(--tm-h, 210) 65% 55%); }
 
+/* 見通し */
+.to-view { display: grid; gap: 12px; }
+.to-topics, .to-scores { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.to-topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.to-topic { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); min-width: 0; }
+.to-head { font-size: 12px; overflow-wrap: anywhere; }
+.to-title { font-size: 14px; margin-right: 8px; }
+.to-stays { display: grid; gap: 4px; margin-top: 6px; font-size: 12px; }
+.to-stay { display: grid; grid-template-columns: 4em 1fr 3em 7em; gap: 8px; align-items: center; }
+.to-amount { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.to-scores { font-size: 12px; }
+
 /* スマホのマップ: ジャンル別ブロック (市場規模マップの形)。 位置と大きさは trend-treemap-view.ts が px で決める。 */
 .tt-treemap { position: relative; width: 100%; margin-top: 8px; }
 .tt-block { position: absolute; box-sizing: border-box; overflow: hidden; border-radius: 8px;

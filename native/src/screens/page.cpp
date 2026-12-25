@@ -19,6 +19,15 @@ Html page(bool can_edit) {
                                      R"(<summary>{}</summary><div id="settings"></div></details>)",
                                      "巡回するソースの設定")
                               : Html();
+    const Html outlook_tab =
+        can_edit
+            ? html(R"(<button type="button" class="wl-subtab" data-mode="outlook">{}</button>)",
+                   "🔭 見通し")
+            : Html();
+    const Html outlook =
+        can_edit ? html(R"(<div id="outlook" class="hidden"><div class="empty">{}</div></div>)",
+                        "読み込み中…")
+                 : Html();
     return html(
         R"(<!doctype html><html lang="ja"><head><meta charset="utf-8">)"
         R"(<meta name="viewport" content="width=device-width, initial-scale=1"><title>Tendentia</title>)"
@@ -32,11 +41,11 @@ Html page(bool can_edit) {
         R"(<span id="account" class="td-account"></span>{}<span id="status" class="muted"></span></div></header>)"
         R"(<nav class="tc-mode worklog-subtabs">)"
         R"(<button type="button" class="wl-subtab active" data-mode="map">🫧 マップ</button>)"
-        R"(<button type="button" class="wl-subtab" data-mode="list">☰ リスト</button></nav>)"
+        R"(<button type="button" class="wl-subtab" data-mode="list">☰ リスト</button>{}</nav>)"
         R"(<div id="tendency"></div><div id="map"><div class="empty">読み込み中…</div></div>)"
-        R"(<div id="list" class="hidden"><div class="empty">読み込み中…</div></div>{})"
+        R"(<div id="list" class="hidden"><div class="empty">読み込み中…</div></div>{}{})"
         R"(</div></main></body></html>)",
-        refresh, settings);
+        refresh, outlook_tab, outlook, settings);
 }
 
 Html account(const AccountView& view) {
