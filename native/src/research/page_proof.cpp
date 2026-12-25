@@ -99,6 +99,12 @@ std::size_t end_of_hidden(std::string_view html, std::size_t open) {
     return open;
 }
 
+std::optional<EntityView> entity_at(std::string_view html) {
+    for (const EntityView& entity : kEntities)
+        if (html.starts_with(entity.written)) return entity;
+    return std::nullopt;
+}
+
 } // namespace
 
 std::string page_text(std::string_view html) {
@@ -111,11 +117,8 @@ std::string page_text(std::string_view html) {
             at = close + 1;
             continue;
         }
-        const auto* const entity =
-            std::ranges::find_if(kEntities, [&](const EntityView& candidate) {
-                return html.substr(at).starts_with(candidate.written);
-            });
-        if (entity == kEntities.end()) {
+        const std::optional<EntityView> entity = entity_at(html.substr(at));
+        if (!entity) {
             text += html[at++];
         } else {
             text += entity->text;
