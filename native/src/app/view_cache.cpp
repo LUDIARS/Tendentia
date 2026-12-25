@@ -1,7 +1,6 @@
 // Domain: service-runtime
 #include "app/view_cache.h"
 
-#include "trend/trend_map.h"
 #include "trend/view_json.h"
 #include "trend_store/clicks.h"
 #include "trend_store/overview.h"
@@ -88,16 +87,16 @@ std::string ViewCache::map_body(Database& database, const std::optional<std::str
     const std::scoped_lock lock(mutex_);
     const std::string version = map_version(database, user_id, now) + (is_busy ? "|busy" : "|idle");
     return body("map:" + user_id.value_or(""), version, [&] {
-        const trend::InterestPrefs prefs = user_id
-                                               ? trend_store::load_user_prefs(database, *user_id)
-                                               : trend_store::load_interest_prefs(database);
-        const trend::ClickStats clicks =
-            user_id ? trend_store::user_click_stats(database, *user_id, now)
-                    : trend_store::click_stats(database, now);
-        const trend::TrendMap map =
-            trend::build_trend_map(*current_overview(database), prefs, clicks);
-        return Json::object({{"map", trend::to_json(map)}, {"busy", is_busy}}).dump();
+        return Json::object({{"map", trend::to_json(current_map(database, user_id, now))},
+                             {"busy", is_busy}})
+            .dump();
     });
+}
+
+trend::TrendMap ViewCache::map(Database& database, const std::optional<std::string>& user_id,
+                               support::UtcTime now) {
+    const std::scoped_lock lock(mutex_);
+    return current_map(database, user_id, now);
 }
 
 std::shared_ptr<const trend::Overview> ViewCache::overview(Database& database) {
@@ -116,6 +115,17 @@ std::shared_ptr<const trend::Overview> ViewCache::current_overview(Database& dat
         overview_version_ = std::move(version);
     }
     return overview_;
+}
+
+trend::TrendMap ViewCache::current_map(Database& database,
+                                       const std::optional<std::string>& user_id,
+                                       support::UtcTime now) {
+    const trend::InterestPrefs prefs = user_id ? trend_store::load_user_prefs(database, *user_id)
+                                               : trend_store::load_interest_prefs(database);
+    const trend::ClickStats clicks = user_id
+                                         ? trend_store::user_click_stats(database, *user_id, now)
+                                         : trend_store::click_stats(database, now);
+    return trend::build_trend_map(*current_overview(database), prefs, clicks);
 }
 
 std::string ViewCache::body(const std::string& name, const std::string& version,

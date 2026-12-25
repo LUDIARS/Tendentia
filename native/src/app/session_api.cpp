@@ -82,9 +82,10 @@ bool is_verifier(std::string_view text) {
            });
 }
 
-login::ServiceOperation operation_of(const RequestContext& request, std::string_view action) {
-    return {.action = std::string(action),
-            .resource = "self:" + request.path,
+login::ServiceOperation operation_of(const RequestContext& request,
+                                     const PersonalOperationView& operation) {
+    return {.action = std::string(operation.action),
+            .resource = "self:" + std::string(operation.path),
             .risk = access::is_reading(request.method) ? login::OperationRisk::SensitiveRead
                                                        : login::OperationRisk::Important,
             .body = request.body};
@@ -138,20 +139,20 @@ Reply SessionApi::get_session(RequestContext& request) const {
         {{"loginAvailable", service_ != nullptr},
          {"cernereUrl", service_ == nullptr ? Json() : Json(service_->config.cernere_public_url)},
          {"user", Json()}});
-    const std::string cookie = cookie_of(request, access::kSessionCookie);
-    if (cookie.empty()) return json_reply(session);
-    const std::optional<access::SessionUser> user =
-        service_ == nullptr ? std::nullopt : service_->sessions.check(cookie);
-    if (!user) {
-        // cookie を持って来た人を、名無しの人として扱わない
-        session.set("error", "ログインをやり直してください");
-        return json_reply(session, kForbidden);
+    const SessionState state = current_session(request, service_);
+    switch (state.status) {
+        case SessionStatus::Anonymous: break;
+        case SessionStatus::Expired:
+            // cookie を持って来た人を、名無しの人として扱わない
+            session.set("error", "ログインをやり直してください");
+            return json_reply(session, kForbidden);
+        case SessionStatus::Unconfirmed:
+            return error_reply(kUnavailable, "ログインを確認できません");
+        case SessionStatus::Active:
+            session.set("user",
+                        Json::object({{"displayName", state.user->display_name.value_or("")}}));
     }
-    session.set("user", Json::object({{"displayName", user->display_name.value_or("")}}));
-    const bool is_confirmed = service_->sessions.run(
-        cookie, user->user_id, operation_of(request, "tendentia.personal.session"), [] {});
-    return is_confirmed ? json_reply(session)
-                        : error_reply(kUnavailable, "ログインを確認できません");
+    return json_reply(session);
 }
 
 Reply SessionApi::log_out(RequestContext& request) const {
@@ -249,6 +250,20 @@ Reply SessionApi::exchange(const RequestContext& request, const Json& written,
 
 } // namespace
 
+SessionState current_session(const RequestContext& request, login::LoginService* service) {
+    const std::string cookie = cookie_of(request, access::kSessionCookie);
+    if (cookie.empty()) return {};
+    std::optional<access::SessionUser> user =
+        service == nullptr ? std::nullopt : service->sessions.check(cookie);
+    if (!user) return {.status = SessionStatus::Expired, .user = std::nullopt};
+    const bool is_confirmed = service->sessions.run(
+        cookie, user->user_id,
+        operation_of(request, {.action = "tendentia.personal.session", .path = "/api/session"}),
+        [] {});
+    if (!is_confirmed) return {.status = SessionStatus::Unconfirmed, .user = std::nullopt};
+    return {.status = SessionStatus::Active, .user = std::move(user)};
+}
+
 std::vector<portus::RouteDef> session_routes(const access::Gate& gate,
                                              login::LoginService* service) {
     const SessionApi api(gate, service);
@@ -266,12 +281,12 @@ std::vector<portus::RouteDef> session_routes(const access::Gate& gate,
 
 PersonalRunner personal_runner(login::LoginService& service) {
     return [&service](const RequestContext& request, const access::SessionUser& user,
-                      std::string_view action,
+                      const PersonalOperationView& operation,
                       const std::function<Reply()>& execute) -> support::Expected<Reply> {
         std::optional<Reply> reply;
         const bool is_executed =
             service.sessions.run(cookie_of(request, access::kSessionCookie), user.user_id,
-                                 operation_of(request, action), [&] { reply = execute(); });
+                                 operation_of(request, operation), [&] { reply = execute(); });
         if (!is_executed || !reply) return support::failure("本人の操作を確認できません");
         return *std::move(reply);
     };

@@ -6,7 +6,10 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src|tests)/(?:trend(?:_store|_source)?|crawl|replica)/(?:golden/)?[^/]+\\.(?:cpp|h|json)$"
+      "pathPattern": "^native/(?:src|tests)/(?:trend(?:_store|_source)?|crawl|replica|screens)/(?:golden/)?[^/]+\\.(?:cpp|h|json)$"
+    },
+    {
+      "pathPattern": "^web/(?:app|login)\\.js$"
     },
     {
       "pathPattern": "(^|/)src/trend/[^/]+\\.ts$"
@@ -53,6 +56,7 @@
     "spec/feature/trend-crawler.md#写し",
     "spec/feature/trend-crawler.md#制約",
     "spec/feature/personal-login.md#学習と傾向",
-    "spec/feature/personal-login.md#決めたこと"
+    "spec/feature/personal-login.md#決めたこと",
+    "spec/feature/screens.md#分担"
   ]
 }

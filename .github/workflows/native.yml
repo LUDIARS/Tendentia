@@ -61,9 +61,15 @@ jobs:
           node tools/generate_trend_golden.mjs
           node tools/generate_shape_golden.mjs
           node tools/generate_source_golden.mjs
+          node tools/generate_screen_golden.mjs
           git diff --exit-code -- tests
           node parity/run.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
           node parity/transfer.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server
+      - name: Operate the screens in Chrome
+        if: matrix.parity
+        run: |
+          node --test browser/login.test.mjs
+          node browser/run.mjs --native build/${{ matrix.preset }}/src/app/tendentia-server --chrome "$(command -v google-chrome)"
 
   windows:
     name: windows (msvc)

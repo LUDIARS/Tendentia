@@ -29,7 +29,6 @@ constexpr int kUnauthorized = 401;
 constexpr int kForbidden = 403;
 constexpr int kNotFound = 404;
 constexpr int kConflict = 409;
-constexpr int kUnavailable = 503;
 
 // JSON でなければ null。形の検査が、間違いとして返す
 Json written_json(const portus::RequestContext& request) {
@@ -101,16 +100,8 @@ portus::Handler TrendApi::guarded(Method method, access::Scope scope) {
 
 Reply TrendApi::personal(Call& call, std::string_view action,
                          const std::function<Reply()>& execute) {
-    if (!call.caller.user) return execute();
-    if (!options_.run_personal)
-        throw std::logic_error("ログインした人の操作を確かめる口が渡されていません");
-    support::Expected<Reply> reply =
-        options_.run_personal(call.http, *call.caller.user, action, execute);
-    if (!reply) {
-        return error_reply(kUnavailable,
-                           "本人の操作を確認できません。ログインをやり直してください");
-    }
-    return std::move(reply).value();
+    return run_personal(options_.run_personal, call.http, call.caller.user,
+                        {.action = action, .path = call.http.path}, execute);
 }
 
 bool TrendApi::is_busy() const {
@@ -152,13 +143,13 @@ Reply TrendApi::put_config(Call& call) {
 }
 
 Reply TrendApi::get_overview(Call& /*call*/) {
-    return json_text_reply(views_.overview_body(*options_.database.borrow(), is_busy()));
+    return json_text_reply(options_.views.overview_body(*options_.database.borrow(), is_busy()));
 }
 
 Reply TrendApi::get_map(Call& call) {
     return personal(call, "tendentia.personal.map", [&] {
-        return json_text_reply(views_.map_body(*options_.database.borrow(), id_of(call.caller.user),
-                                               is_busy(), options_.clock()));
+        return json_text_reply(options_.views.map_body(
+            *options_.database.borrow(), id_of(call.caller.user), is_busy(), options_.clock()));
     });
 }
 
@@ -222,7 +213,7 @@ Reply TrendApi::post_refresh(Call& call) {
     const crawl::CrawlResult result = value_or_throw(crawling->get());
     return json_reply(Json::object(
         {{"result", crawl::to_json(result)},
-         {"overview", trend::to_json(*views_.overview(*options_.database.borrow()))}}));
+         {"overview", trend::to_json(*options_.views.overview(*options_.database.borrow()))}}));
 }
 
 Reply TrendApi::no_such_route(Call& call) {

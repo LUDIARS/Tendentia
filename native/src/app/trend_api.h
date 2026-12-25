@@ -2,10 +2,10 @@
 #pragma once
 // /api/trend-crawler/* の経路。入口の判定をしてから、保存した分と巡回を呼ぶ
 #include "access/gate.h"
+#include "app/personal.h"
 #include "app/view_cache.h"
 #include "crawl/crawl_worker.h"
 #include "store/connection_pool.h"
-#include "support/expected.h"
 #include "support/utc_time.h"
 
 #include <portus/http.hpp>
@@ -16,15 +16,10 @@
 
 namespace tendentia::app {
 
-// ログインした本人の操作を、本人の確認と一緒に行う。確かめられなければ失敗。execute
-// の例外はそのまま通す
-using PersonalRunner = std::function<support::Expected<portus::Reply>(
-    const portus::RequestContext& request, const access::SessionUser& user, std::string_view action,
-    const std::function<portus::Reply()>& execute)>;
-
 struct TrendApiOptions {
     store::ConnectionPool& database;
     const access::Gate& gate;
+    ViewCache& views;
     crawl::CrawlWorker* crawler = nullptr; // viewer は巡回しない
     PersonalRunner run_personal;           // gate がログインを扱うなら必ず渡す
     std::function<support::UtcTime()> clock = support::current_time;
@@ -62,7 +57,6 @@ private:
     portus::Reply no_such_route(Call& call);
 
     TrendApiOptions options_;
-    ViewCache views_;
 };
 
 } // namespace tendentia::app

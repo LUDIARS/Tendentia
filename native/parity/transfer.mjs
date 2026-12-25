@@ -7,9 +7,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import Database from 'better-sqlite3';
 import { repoDir } from './lib/editions.mjs';
-import { rowsOf, seed } from './lib/seed.mjs';
+import { open, rowsOf, seed } from './lib/seed.mjs';
 
 const { values: args } = parseArgs({ options: { native: { type: 'string' } } });
 assert(args.native, '--native <tendentia-server> が要ります');
@@ -36,7 +35,7 @@ try {
   const source = join(work, 'source');
   assert.equal(run([native, 'migrate'], ['--data', source], source).status, 0);
   seed(source);
-  const db = new Database(join(source, 'tendentia.db'));
+  const db = open(source);
   db.prepare('INSERT INTO app_settings (key, value) VALUES (?, ?)').run('other.setting', '運ばない');
   db.prepare('INSERT INTO user_interest (user_id, value, updated_at) VALUES (?, ?, ?)').run('u1', '{"keywords":["猫"]}', '2026-10-14T02:00:00.000Z');
   db.prepare('INSERT INTO user_clicks (user_id, item_key, title, genre, source_id, clicked_at) VALUES (?, ?, ?, ?, ?, ?)')

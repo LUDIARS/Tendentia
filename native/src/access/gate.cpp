@@ -16,9 +16,12 @@ constexpr const char* kLoginToRecord = "ログインすると自分の好みを�
 constexpr const char* kOtherSite = "別のサイトからの要求は受け付けません";
 
 // 本人の分を返す読み取り
-constexpr std::array<std::string_view, 4> kPersonalReads{
-    "/api/trend-crawler/access", "/api/trend-crawler/map", "/api/trend-crawler/interest",
-    "/api/trend-crawler/tendency"};
+constexpr std::array<std::string_view, 6> kPersonalReads{"/api/trend-crawler/access",
+                                                         "/api/trend-crawler/map",
+                                                         "/api/trend-crawler/interest",
+                                                         "/api/trend-crawler/tendency",
+                                                         "/screen/map",
+                                                         "/screen/tendency"};
 
 Decision allow(bool can_edit) {
     return {.is_allowed = true, .can_edit = can_edit, .user = std::nullopt, .reason = {}};
@@ -82,6 +85,10 @@ Decision Gate::decide_site(const portus::RequestContext& request, bool reading) 
     return allow(!options_.is_read_only);
 }
 
+bool Gate::is_public_host(const portus::RequestContext& request) const {
+    return matches_host(request.headers.get("host"), options_.entrance.hosts);
+}
+
 bool Gate::is_from_own_page(const portus::RequestContext& request) const {
     return options_.entrance.origin &&
            request.headers.combined("origin").value_or("") == *options_.entrance.origin;
@@ -89,16 +96,16 @@ bool Gate::is_from_own_page(const portus::RequestContext& request) const {
 
 Decision Gate::decide_personal_write(const portus::RequestContext& request, Scope scope,
                                      bool is_logged_in) const {
-    const bool is_public_host = matches_host(request.headers.get("host"), options_.entrance.hosts);
+    const bool is_public = is_public_host(request);
     if ((options_.is_read_only || scope == Scope::Session || is_logged_in) &&
-        (!is_public_host || !is_from_own_page(request) || !is_json(request))) {
+        (!is_public || !is_from_own_page(request) || !is_json(request))) {
         return refuse("同じサイトの JSON 要求だけを受け付けます");
     }
     if (is_same_machine(request, options_.machine_names())) {
         if (!options_.is_read_only) return allow(true);
         return scope == Scope::Session || is_logged_in ? allow(false) : refuse(kLoginToRecord);
     }
-    if (!is_public_host) return refuse(kUnknownEntrance);
+    if (!is_public) return refuse(kUnknownEntrance);
     // cookie の付く書き込みなので、別のサイトから送らせる要求と、Origin の無い要求を断る
     if (!is_from_own_page(request)) return refuse(kOtherSite);
     if (scope == Scope::Personal && !is_logged_in) return refuse(kLoginToRecord);

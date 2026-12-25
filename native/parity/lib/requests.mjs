@@ -10,8 +10,9 @@ const get = (path, headers = {}) => ({ method: 'GET', path, headers });
 const write = (method, path, body, headers = {}) =>
   ({ method, path, body: typeof body === 'string' ? body : JSON.stringify(body), headers: { ...JSON_TYPE, ...headers } });
 
+// 画面 (/ と /screen/*) は作り直したので比べない。native/browser/ が、本物の Chrome で確かめる
 const reads = [
-  '/health', '/', '/index.html', '/unknown/page', '/api/unknown', '/api/session', `${API}`, `${API}/unknown`,
+  '/health', '/api/unknown', '/api/session', `${API}`, `${API}/unknown`,
   '/api/sync/export', '/api/sync/export?after=20', '/api/sync/export?after=-1', '/api/sync/export?after=x', '/api/sync/export?after=',
   ...['access', 'tendency', 'config', 'overview', 'map', 'interest'].map((name) => `${API}/${name}`),
 ];
