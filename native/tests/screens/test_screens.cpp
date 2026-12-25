@@ -330,6 +330,15 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
                              .last = 12345,
                              .direction = analysis::Direction::Falling,
                              .forecasts = {}});
+    analysis::TopicCause& cause = topic.cause.emplace();
+    cause.cause.started_at = support::time_from_iso("2026-12-24T03:00:00.000Z").value();
+    cause.cause.is_start_known = true;
+    cause.cause.triggers = {{.trigger = analysis::Trigger::Release, .site_count = 3}};
+    cause.cause.evidence = {{.text = "<b>発売",
+                             .site = "s",
+                             .site_name = "架空新聞",
+                             .genre = trend::Genre::General,
+                             .at = cause.cause.started_at}};
     outlook.scores.stay = {{.horizon_days = 1,
                             .count = 80,
                             .brier = 0.2,
@@ -342,6 +351,8 @@ TENDENTIA_TEST("見通しの画面: 幅と件数を付けて出し、出せな�
                     html.contains("出た日 の話題 57 件から"));
     TENDENTIA_CHECK(html.contains("7 日後</span><span class=\"muted\">出せない"));
     TENDENTIA_CHECK(html.contains("百科: 12,345、これから減りそう"));
+    TENDENTIA_CHECK(html.contains("きっかけの候補: 発売 (3 媒体)。12/24 12:00 ごろから広がった"));
+    TENDENTIA_CHECK(html.contains("&lt;b&gt;発売 <span class=\"muted\">架空新聞・12/24 12:00"));
     TENDENTIA_CHECK(html.contains("30 件に足りない"));
     TENDENTIA_CHECK(html.contains("<strong>目安にならない</strong>")); // 全体の割合に負けている
 }

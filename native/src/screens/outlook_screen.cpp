@@ -78,6 +78,35 @@ Html amount_line(const AmountOutlook& amount, const OutlookView& view) {
         next);
 }
 
+Html hint_line(const analysis::TopicCause& found) {
+    std::string line;
+    const auto add = [&](const std::string& text) { line += (line.empty() ? "" : "。") + text; };
+    std::string kinds;
+    for (const analysis::TriggerHint& hint : found.cause.triggers)
+        kinds += std::format("{}{} ({} 媒体)", kinds.empty() ? "" : "、",
+                             analysis::trigger_label(hint.trigger), hint.site_count);
+    add(kinds.empty() ? "きっかけの種類は分からない" : "きっかけの候補: " + kinds);
+    const std::string start = time_text(support::iso_text(found.cause.started_at));
+    add(found.cause.is_start_known ? start + " ごろから広がった" : start + " より前から出ていた");
+    if (found.seen_before) add("前に出ていたのは " + analysis::day_text(*found.seen_before));
+    std::string related;
+    for (const std::string& title : found.related) related += (related.empty() ? "" : "、") + title;
+    if (!related.empty()) add("一緒に出ている話題: " + related);
+    return html(R"(<p class="to-amount">{}</p>)", line);
+}
+
+Html cause_part(const TopicOutlook& topic) {
+    if (!topic.cause) return {};
+    Html evidence;
+    for (const analysis::Mention& mention : topic.cause->cause.evidence) {
+        evidence += html(R"(<li>{} <span class="muted">{}・{}</span></li>)", mention.text,
+                         mention.site_name, time_text(support::iso_text(mention.at)));
+    }
+    return html(R"(<details class="to-cause"><summary>理由の手がかり ({} 件)</summary>{})"
+                R"(<ol>{}</ol></details>)",
+                topic.cause->cause.evidence.size(), hint_line(*topic.cause), evidence);
+}
+
 Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidden) {
     const analysis::Topic& facts = topic.topic.topic;
     Html stays;
@@ -87,11 +116,12 @@ Html topic_row(const TopicOutlook& topic, const OutlookView& view, bool is_hidde
     return html(
         R"(<li class="to-topic{}"><div class="to-head"><span class="tt-dot" data-style="{}"></span>)"
         R"(<strong class="to-title">{}</strong><span class="muted">{}・{} サイト・{}・{}</span></div>)"
-        R"(<div class="to-stays">{}</div>{}</li>)",
+        R"(<div class="to-stays">{}</div>{}{}</li>)",
         is_hidden ? " hidden" : "", hue_style(facts.genre), facts.title,
         trend::genre_label(facts.genre), facts.site_count,
         analysis::momentum_label(topic.topic.momentum),
-        analysis::age_label(topic.topic.segment_on(view.outlook->day).age), stays, amounts);
+        analysis::age_label(topic.topic.segment_on(view.outlook->day).age), stays, amounts,
+        cause_part(topic));
 }
 
 Html topic_list(const OutlookView& view) {

@@ -5,6 +5,7 @@
 
 #include <chrono>
 #include <cmath>
+#include <tuple>
 #include <utility>
 
 namespace tendentia::analysis {
@@ -66,6 +67,29 @@ CREATE TABLE IF NOT EXISTS analysis_forecasts (
   PRIMARY KEY (day, topic_key, subject, horizon_days),
   FOREIGN KEY (day, topic_key) REFERENCES analysis_topics(day, topic_key)
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS analysis_causes (
+  day            TEXT NOT NULL,
+  topic_key      TEXT NOT NULL,
+  started_at     TEXT NOT NULL,
+  is_start_known INTEGER NOT NULL,
+  triggers       TEXT NOT NULL,
+  genres         TEXT NOT NULL,
+  related        TEXT NOT NULL,
+  seen_before    TEXT,
+  PRIMARY KEY (day, topic_key),
+  FOREIGN KEY (day, topic_key) REFERENCES analysis_topics(day, topic_key)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS analysis_evidence (
+  day       TEXT NOT NULL,
+  topic_key TEXT NOT NULL,
+  number    INTEGER NOT NULL,
+  origin    TEXT NOT NULL,
+  site_name TEXT NOT NULL,
+  at        TEXT NOT NULL,
+  text      TEXT NOT NULL,
+  PRIMARY KEY (day, topic_key, number),
+  FOREIGN KEY (day, topic_key) REFERENCES analysis_topics(day, topic_key)
+) WITHOUT ROWID;
 CREATE TRIGGER IF NOT EXISTS analysis_topics_are_final BEFORE UPDATE ON analysis_topics
   BEGIN SELECT RAISE(ABORT, 'topics are final'); END;
 CREATE TRIGGER IF NOT EXISTS analysis_followups_are_final BEFORE UPDATE ON analysis_followups
@@ -86,6 +110,17 @@ TrendDay day_in(const Statement& row, int column) {
 
 int flag(bool is_set) { return is_set ? 1 : 0; }
 
+int weight_of(Momentum momentum) {
+    switch (momentum) {
+        case Momentum::Up: return 3;
+        case Momentum::New: return 2;
+        case Momentum::Same: return 1;
+        case Momentum::Down:
+        case Momentum::Unknown: return 0;
+    }
+    return 0;
+}
+
 } // namespace
 
 Database open_analysis_database(const std::filesystem::path& data_dir) {
@@ -104,6 +139,14 @@ Segment RecordedTopic::segment_on(TrendDay day) const {
     return {.momentum = momentum,
             .group = group_of(topic.genre),
             .age = age_of((day - first_day).count(), is_start_known)};
+}
+
+bool is_wider(const RecordedTopic& a, const RecordedTopic& b) {
+    const auto place = [](const RecordedTopic& recorded) {
+        return std::tuple(-static_cast<std::int64_t>(recorded.topic.site_count),
+                          -weight_of(recorded.momentum), recorded.topic.best_rank);
+    };
+    return place(a) < place(b);
 }
 
 std::optional<TrendDay> last_day(Database& analysis) {
@@ -186,7 +229,9 @@ std::vector<RecordedTopic> topics_on(Database& analysis, TrendDay day) {
 
 void prune_days_before(Database& analysis, TrendDay day) {
     for (const char* sql :
-         {"DELETE FROM analysis_forecasts WHERE day < ?", // 親の行より先に消す
+         {"DELETE FROM analysis_evidence WHERE day < ?", // 親の行より先に消す
+          "DELETE FROM analysis_causes WHERE day < ?",
+          "DELETE FROM analysis_forecasts WHERE day < ?",
           "DELETE FROM analysis_followups WHERE day < ?",
           "DELETE FROM analysis_signals WHERE day < ?", "DELETE FROM analysis_topics WHERE day < ?",
           "DELETE FROM analysis_days WHERE day < ?"}) {

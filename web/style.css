@@ -204,6 +204,9 @@ body[data-personal="false"] .td-personal { display: none !important; }
 .to-stay { display: grid; grid-template-columns: 4em 1fr 3em 7em; gap: 8px; align-items: center; }
 .to-amount { margin: 6px 0 0; font-size: 12px; overflow-wrap: anywhere; }
 .to-scores { font-size: 12px; }
+.to-cause { margin-top: 6px; font-size: 12px; }
+.to-cause summary { cursor: pointer; }
+.to-cause ol { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 4px; overflow-wrap: anywhere; }
 
 /* スマホのマップ: ジャンル別ブロック (市場規模マップの形)。 位置と大きさは trend-treemap-view.ts が px で決める。 */
 .tt-treemap { position: relative; width: 100%; margin-top: 8px; }

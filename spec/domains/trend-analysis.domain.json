@@ -21,6 +21,9 @@
     "spec/feature/trend-forecast.md#話題",
     "spec/feature/trend-forecast.md#予測",
     "spec/feature/trend-forecast.md#答え合わせ",
-    "spec/feature/trend-forecast.md#制約"
+    "spec/feature/trend-forecast.md#制約",
+    "spec/feature/trend-cause.md#目的",
+    "spec/feature/trend-cause.md#集め方",
+    "spec/feature/trend-cause.md#制約"
   ]
 }

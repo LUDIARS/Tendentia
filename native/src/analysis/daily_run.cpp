@@ -1,12 +1,16 @@
 // Domain: trend-analysis
 #include "analysis/daily_run.h"
 
+#include "analysis/cause_store.h"
 #include "analysis/day_list.h"
+#include "analysis/source_book.h"
+#include "trend_store/settings.h"
 
 #include <algorithm>
 #include <chrono>
 #include <map>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -128,11 +132,20 @@ std::vector<RecordedForecast> forecast_day(Database& analysis, TrendDay day,
     return forecasts;
 }
 
-void run_day(Database& analysis, TrendDay day, const DayList& list, support::UtcTime now) {
+struct DayInput {
+    TrendDay day{};
+    DayList list;
+    const SourceBook& sources;
+    std::vector<Mention> mentions; // きっかけを調べる日だけ
+};
+
+void run_day(Database& analysis, const DayInput& input, support::UtcTime now) {
     constexpr days kKeptDays{400};                // 去年の同じころと比べられるだけ残す
     constexpr std::chrono::hours kStillAhead{12}; // これより遅れて作った予測は「試し」に数える
     lapilli::sqlite::Transaction transaction(analysis);
-    const ListedDay listed(list.entries, list.common_words);
+    const TrendDay day = input.day;
+    const DayList& list = input.list;
+    const ListedDay listed(list.entries, input.sources.search_words());
     const std::vector<RecordedTopic> topics = compare_with_before(analysis, day, listed.topics());
     record_day(analysis, day, list.observed_at, topics);
     follow_up(analysis, day, list, listed);
@@ -140,8 +153,24 @@ void run_day(Database& analysis, TrendDay day, const DayList& list, support::Utc
                                 .made_at = now,
                                 .is_replay = now - list.observed_at > kStillAhead,
                                 .forecasts = forecast_day(analysis, day, topics)});
+    if (!input.mentions.empty()) {
+        record_causes(
+            analysis, day,
+            find_causes(analysis, topics, input.mentions, list.observed_at - kCauseWindow));
+    }
     prune_days_before(analysis, day - kKeptDays);
     transaction.commit();
+}
+
+// 過去をたどる日には、きっかけまでは調べない (画面に出るのは最新の日だけ)
+bool needs_causes(const DayList& list, support::UtcTime now) {
+    return now - list.observed_at < std::chrono::hours(36);
+}
+
+SourceBook read_sources(Database& trends) {
+    const support::Expected<trend::CrawlerConfig> config = trend_store::load_crawler_config(trends);
+    if (!config) throw std::runtime_error(config.error().message);
+    return SourceBook(*config);
 }
 
 } // namespace
@@ -152,11 +181,22 @@ int run_due_days(Database& trends, Database& analysis, support::UtcTime now,
     const std::optional<TrendDay> first =
         last ? std::optional(*last + days(1)) : first_recorded_day(trends);
     if (!first) return 0;
+    const SourceBook sources = read_sources(trends);
     int done = 0;
     for (TrendDay day = *first; day <= trend_day_of(now) && !should_stop(); day += days(1)) {
-        const std::optional<DayList> list = read_day_list(trends, day, now);
+        std::optional<DayList> list = read_day_list(trends, sources, day, now);
         if (!list) continue; // 巡回の無かった日は抜ける
-        run_day(analysis, day, *list, now);
+        std::vector<Mention> mentions;
+        if (needs_causes(*list, now)) {
+            mentions =
+                read_mentions(trends, sources, list->observed_at - kCauseWindow, list->observed_at);
+        }
+        run_day(analysis,
+                {.day = day,
+                 .list = *std::move(list),
+                 .sources = sources,
+                 .mentions = std::move(mentions)},
+                now);
         ++done;
     }
     return done;

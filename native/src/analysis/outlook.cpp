@@ -2,31 +2,10 @@
 #include "analysis/outlook.h"
 
 #include <algorithm>
-#include <tuple>
 #include <utility>
 
 namespace tendentia::analysis {
 namespace {
-
-int weight_of(Momentum momentum) {
-    switch (momentum) {
-        case Momentum::Up: return 3;
-        case Momentum::New: return 2;
-        case Momentum::Same: return 1;
-        case Momentum::Down:
-        case Momentum::Unknown: return 0;
-    }
-    return 0;
-}
-
-bool is_wider(const TopicOutlook& a, const TopicOutlook& b) {
-    const auto place = [](const TopicOutlook& outlook) {
-        const Topic& topic = outlook.topic.topic;
-        return std::tuple(-static_cast<std::int64_t>(topic.site_count),
-                          -weight_of(outlook.topic.momentum), topic.best_rank);
-    };
-    return place(a) < place(b);
-}
 
 std::vector<AmountOutlook> amounts_of(const Topic& topic,
                                       const std::map<std::string, AmountSeries>& all_series) {
@@ -69,8 +48,14 @@ std::optional<Outlook> read_outlook(lapilli::sqlite::Database& analysis) {
     for (RecordedTopic& topic : topics_on(analysis, *day)) {
         places.emplace(topic.topic.key, outlook.topics.size());
         std::vector<AmountOutlook> amounts = amounts_of(topic.topic, all_series);
-        outlook.topics.push_back(
-            {.topic = std::move(topic), .stay = {}, .amounts = std::move(amounts)});
+        outlook.topics.push_back({.topic = std::move(topic),
+                                  .stay = {},
+                                  .amounts = std::move(amounts),
+                                  .cause = std::nullopt});
+    }
+    for (auto& [key, cause] : causes_on(analysis, *day)) {
+        const auto place = places.find(key);
+        if (place != places.end()) outlook.topics[place->second].cause = std::move(cause);
     }
     for (RecordedForecast& forecast : forecasts_on(analysis, *day)) {
         const auto place = places.find(forecast.topic_key);
@@ -79,7 +64,7 @@ std::optional<Outlook> read_outlook(lapilli::sqlite::Database& analysis) {
     }
     const auto shortage = stay_history(analysis, *day).forecast({}, kHorizonDays.front());
     if (!shortage) outlook.stay_shortage = shortage.error().message;
-    std::ranges::stable_sort(outlook.topics, is_wider);
+    std::ranges::stable_sort(outlook.topics, is_wider, &TopicOutlook::topic);
     return outlook;
 }
 

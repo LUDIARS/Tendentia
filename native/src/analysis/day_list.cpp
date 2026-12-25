@@ -1,17 +1,9 @@
 // Domain: trend-analysis
 #include "analysis/day_list.h"
 
-#include "trend/crawler_config.h"
-#include "trend/trend_key.h"
-#include "trend_store/settings.h"
+#include "analysis/private_text.h"
 
-#include <portus/web/net/web_url.hpp>
-
-#include <algorithm>
 #include <chrono>
-#include <map>
-#include <stdexcept>
-#include <string_view>
 #include <utility>
 
 namespace tendentia::analysis {
@@ -21,45 +13,6 @@ using lapilli::sqlite::Database;
 using lapilli::sqlite::Statement;
 
 constexpr std::chrono::hours kFreshFor{24};
-
-// 題名がそのまま話題の名前になる取得元か。残りは見出しが並ぶ
-bool lists_names(const trend::Source& source) {
-    switch (source.kind) {
-        case trend::SourceKind::AppleTop:
-        case trend::SourceKind::WikipediaTop:
-        case trend::SourceKind::AnilistAnime:
-        case trend::SourceKind::AnilistManga:
-        case trend::SourceKind::NarouRanking: return true;
-        case trend::SourceKind::HackerNewsTop: return false;
-        case trend::SourceKind::Rss: break;
-    }
-    return portus::web::net::host_name_of(source.url).starts_with("trends.google.");
-}
-
-// 名前に書いてある検索の言葉。その取得元のどの見出しにも出るので、話題にしない
-void add_search_words(const trend::Source& source, WordSet& words) {
-    constexpr std::string_view kOpen = "「";
-    constexpr std::string_view kClose = "」";
-    const std::size_t open = source.name.find(kOpen);
-    const std::size_t close = source.name.find(kClose);
-    if (open == std::string::npos || close == std::string::npos || close < open) return;
-    const std::string written =
-        source.name.substr(open + kOpen.size(), close - open - kOpen.size());
-    for (const Term& term : terms_in(written)) words.insert(term.key);
-}
-
-struct SourceFacts {
-    std::string site;
-    bool is_name = false;
-    bool is_news_search = false; // 媒体が 1 件ごとに違い、題名の終わりに書いてある
-};
-
-SourceFacts facts_of(const trend::Source& source) {
-    const std::string host = portus::web::net::host_name_of(source.url);
-    return {.site = host.empty() ? source.id : host,
-            .is_name = lists_names(source),
-            .is_news_search = host == "news.google.com"};
-}
 
 // その日の中で、24 時間に取れた取得元の半分以上がそろった、最初の巡回
 std::optional<support::UtcTime> first_full_crawl(Database& trends, TrendDay day) {
@@ -114,40 +67,55 @@ ListedEntry entry_of(const Statement& row, const SnapshotId& snapshot, const Sou
             entry.amount = amount_in(*metric);
         return entry;
     }
-    Headline headline = split_publisher(entry.title);
-    entry.title = std::move(headline.text);
-    if (facts.is_news_search && headline.publisher)
-        entry.site = trend::trend_key(*headline.publisher);
+    PlacedHeadline placed = place_headline(entry.title, facts);
+    entry.title = std::move(placed.text);
+    entry.site = std::move(placed.site);
     return entry;
 }
 
 } // namespace
 
-std::optional<DayList> read_day_list(Database& trends, TrendDay day, support::UtcTime now) {
+std::optional<DayList> read_day_list(Database& trends, const SourceBook& sources, TrendDay day,
+                                     support::UtcTime now) {
     const std::optional<support::UtcTime> observed_at = first_full_crawl(trends, day);
     if (!observed_at || now - *observed_at < kCrawlSettles) return std::nullopt;
-    const support::Expected<trend::CrawlerConfig> config = trend_store::load_crawler_config(trends);
-    if (!config) throw std::runtime_error(config.error().message);
-
-    DayList list{.observed_at = *observed_at, .source_ids = {}, .entries = {}, .common_words = {}};
-    std::map<std::string, SourceFacts> facts;
-    for (const trend::Source& source : config->sources) {
-        facts.emplace(source.id, facts_of(source));
-        add_search_words(source, list.common_words);
-    }
+    DayList list{.observed_at = *observed_at, .source_ids = {}, .entries = {}};
     Statement items = trends.prepare(
         "SELECT rank, title, metric FROM trend_items WHERE snapshot_id = ? ORDER BY rank");
     for (const SnapshotId& snapshot : snapshots_at(trends, *observed_at)) {
         list.source_ids.insert(snapshot.source_id);
-        const auto known = facts.find(snapshot.source_id);
-        // 設定から消えた取得元は、見出しとして扱う
-        const SourceFacts source =
-            known == facts.end() ? SourceFacts{.site = snapshot.source_id} : known->second;
+        const SourceFacts facts = sources.facts(snapshot.source_id);
         items.bind_all(snapshot.id).for_each([&](const Statement& row) {
-            list.entries.push_back(entry_of(row, snapshot, source));
+            list.entries.push_back(entry_of(row, snapshot, facts));
         });
     }
     return list;
+}
+
+// 同じ見出しが何度も取れていても、媒体ごとに最初の 1 回だけを数える
+std::vector<Mention> read_mentions(Database& trends, const SourceBook& sources,
+                                   support::UtcTime since, support::UtcTime until) {
+    std::vector<Mention> mentions;
+    trends
+        .prepare(
+            "SELECT s.source_id, s.genre, i.title, MIN(s.fetched_at) FROM trend_items i "
+            "JOIN trend_snapshots s ON s.id = i.snapshot_id WHERE s.ok = 1 AND s.fetched_at >= ? "
+            "AND s.fetched_at <= ? GROUP BY s.source_id, i.item_key ORDER BY 4, 1, i.rank")
+        .bind_all(support::iso_text(since), support::iso_text(until))
+        .for_each([&](const Statement& row) {
+            const SourceFacts facts = sources.facts(row.column_text(0));
+            if (facts.is_name || facts.is_user_posts) return;
+            const auto at = support::time_from_iso(row.column_text(3));
+            PlacedHeadline placed = place_headline(row.column_text(2), facts);
+            if (!at || has_personal_mark(placed.text)) return;
+            mentions.push_back(
+                {.text = std::move(placed.text),
+                 .site = std::move(placed.site),
+                 .site_name = std::move(placed.site_name),
+                 .genre = trend::genre_from_id(row.column_text(1)).value_or(trend::Genre::General),
+                 .at = *at});
+        });
+    return mentions;
 }
 
 std::optional<TrendDay> first_recorded_day(Database& trends) {
