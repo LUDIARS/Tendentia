@@ -34,6 +34,10 @@
       "layer": "presentation"
     },
     {
+      "glob": "native/src/access/*",
+      "layer": "infrastructure"
+    },
+    {
       "glob": "native/src/app/*",
       "layer": "application"
     },
@@ -56,6 +60,14 @@
     {
       "glob": "native/src/trend_source/*",
       "layer": "domain-logic"
+    },
+    {
+      "glob": "native/src/login/*",
+      "layer": "infrastructure"
+    },
+    {
+      "glob": "native/src/replica/*",
+      "layer": "application"
     },
     {
       "glob": "native/src/crawl/*",

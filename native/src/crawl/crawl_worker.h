@@ -31,15 +31,17 @@ struct WorkerOptions {
 class CrawlWorker {
 public:
     explicit CrawlWorker(WorkerOptions options); // DB を開けなければ例外
-    ~CrawlWorker();                              // 動いている巡回を打ち切り、終わるのを待つ
+    ~CrawlWorker();                              // stop() して、終わるのを待つ
     CrawlWorker(const CrawlWorker&) = delete;
     CrawlWorker& operator=(const CrawlWorker&) = delete;
 
     using Result = support::Expected<CrawlResult>;
-    // ほかの巡回が動いていれば nullopt。only_source_id があれば、その取得元だけ
+    // ほかの巡回が動いているか、止めたあとなら nullopt。only_source_id があれば、その取得元だけ
     [[nodiscard]] std::optional<std::future<Result>> request(
         std::optional<std::string> only_source_id);
     [[nodiscard]] bool is_busy() const;
+    // 動いている巡回を打ち切り、以後は巡回しない。待っている future には失敗か例外が入る
+    void stop();
 
 private:
     struct Job {
@@ -52,6 +54,7 @@ private:
     void check_schedule(lapilli::sqlite::Database& database, const std::stop_token& stop);
     [[nodiscard]] Result crawl(lapilli::sqlite::Database& database, const std::stop_token& stop,
                                CrawlRequest request);
+    void refuse_jobs();
     [[nodiscard]] bool begin();
     void end();
 

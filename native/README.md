@@ -16,13 +16,16 @@ cmake --preset verify && cmake --build --preset verify && ctest --preset verify
 | 場所 | 中身 |
 |---|---|
 | `src/support/` | 失敗の型、環境変数、パス、時刻 |
-| `src/store/` | `tendentia.db` を開き、表をそろえる |
+| `src/store/` | `tendentia.db` を開き、表をそろえる。要求ごとに接続を貸す |
 | `src/trend/` | 比較キー、順位の動き、注目、興味、マップ、設定の形、応答の JSON。DB は知らない |
 | `src/trend_store/` | 取得の記録、設定、開いた記録の読み書きと、一覧と傾向の組み立て |
 | `src/trend_source/` | 取得元 7 種類の応答を一覧にする。通信は差し替えられる |
 | `src/crawl/` | 巡回 1 回分、サイトごとの間隔、巡回を受け持つスレッド |
+| `src/access/` | だれの、どの要求を通すか。公開の入口、同じ端末の判定、Cloudflare Access の JWT |
+| `src/login/` | Cernere のログイン。交換、途中の試み、ログインしている人、操作ごとの許可 |
+| `src/replica/` | 写し。collector の書き出しと、viewer が取りに行って入れるところ |
 | `src/runtime/` | 起動の設定 |
-| `src/app/` | HTTP の経路の表と `main()` |
+| `src/app/` | HTTP の経路、応答の使い回し、画面のファイル、`main()` |
 | `tests/`、`testing/` | 単体テストと、その枠 |
 | `tools/` | Unicode の記号の表と、Node 版を動かして作る見本 (`tests/*/golden/`) の作り直し |
 | `parity/` | Node 版と並べて動かし、DB と応答を比べる (`node parity/run.mjs --native <tendentia-server>`、先にリポの直下で `npm ci`) |

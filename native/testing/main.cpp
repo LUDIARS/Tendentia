@@ -14,8 +14,10 @@
 // 2 つの写しと検査値で書きかけを見分け、中途半端に読んだら読み直す作りになっている。
 // SQLite 自身も、この 2 つの関数を TSan の対象から外している (sqlite3.c の SQLITE_NO_TSAN)。
 // 関数の中の memcpy は、その印では外れない。
-extern "C" const char* __tsan_default_suppressions();  // NOLINT(bugprone-reserved-identifier)
-extern "C" const char* __tsan_default_suppressions() { // NOLINT(bugprone-reserved-identifier)
+// NOLINTNEXTLINE(bugprone-reserved-identifier): TSan が決めた名前 (§C9.4)
+extern "C" const char* __tsan_default_suppressions();
+// NOLINTNEXTLINE(bugprone-reserved-identifier): TSan が決めた名前 (§C9.4)
+extern "C" const char* __tsan_default_suppressions() {
     return "race:walIndexTryHdr\nrace:walIndexWriteHdr\n";
 }
 #endif

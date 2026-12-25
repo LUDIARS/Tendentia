@@ -6,6 +6,10 @@
 
 namespace tendentia::support {
 
+UtcTime current_time() {
+    return std::chrono::floor<std::chrono::milliseconds>(std::chrono::system_clock::now());
+}
+
 std::string iso_text(UtcTime time) { return portus::iso_time(time.time_since_epoch().count()); }
 
 std::optional<UtcTime> time_from_iso(std::string_view text) {

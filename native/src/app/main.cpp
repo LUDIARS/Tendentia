@@ -2,22 +2,39 @@
 // tendentia-server: Tendentia の C++ 版。リポの直下を作業ディレクトリにして、Excubitor が起動する
 //   tendentia-server                       サービスを動かす (設定は環境変数)
 //   tendentia-server migrate --data <dir>  DB の表だけをそろえて終わる
+#include "access/cf_access.h"
+#include "access/entrance.h"
+#include "access/gate.h"
 #include "app/service.h"
+#include "app/session_api.h"
+#include "app/sync_export_route.h"
+#include "app/trend_api.h"
+#include "crawl/crawl_worker.h"
+#include "login/login_config.h"
+#include "login/login_service.h"
+#include "replica/puller.h"
 #include "runtime/config.h"
+#include "store/connection_pool.h"
 #include "store/database.h"
 #include "support/environment.h"
 #include "support/path_text.h"
+#include "trend_source/fetch_source.h"
 
 #include <portus/event_loop.hpp>
 #include <portus/log.hpp>
 #include <portus/stop_signal.hpp>
 
+#include <algorithm>
 #include <cstdio>
 #include <exception>
 #include <filesystem>
+#include <iterator>
+#include <memory>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -34,6 +51,57 @@ int migrate(std::string_view data_dir) {
     return database.is_open() ? 0 : 1;
 }
 
+support::Expected<access::Gate> make_gate(access::PublicEntrance entrance, bool is_read_only,
+                                          login::LoginService* login, const portus::Logger& log) {
+    support::Expected<std::optional<access::CfAccessConfig>> cf_access =
+        access::read_cf_access_config(support::read_environment);
+    if (!cf_access) return support::Unexpected(cf_access.error());
+    log.info("public entrance: " + entrance.origin.value_or("none") +
+             " / Cloudflare Access: " + (*cf_access ? "configured" : "not configured (read only)"));
+    access::GateOptions options;
+    options.entrance = std::move(entrance);
+    if (*cf_access) options.verifier = std::make_shared<access::CfAccessVerifier>(**cf_access);
+    options.is_read_only = is_read_only;
+    if (login != nullptr) {
+        options.find_user = [login](const std::string& session) {
+            return login->sessions.check(session);
+        };
+    }
+    return access::Gate(std::move(options));
+}
+
+// 定期の巡回と、画面から頼まれた巡回
+crawl::WorkerOptions crawler_options(const std::filesystem::path& data_dir,
+                                     const portus::Logger& log) {
+    crawl::WorkerOptions options;
+    options.data_dir = data_dir;
+    options.make_fetcher = [](std::shared_ptr<const std::atomic<bool>> cancel) {
+        return [pages = trend_source::public_pages(std::move(cancel))](
+                   const trend::Source& source, std::size_t limit, support::UtcTime now) {
+            return trend_source::fetch_source(source, limit, now, pages);
+        };
+    };
+    options.report = [log](const std::string& message) { log.warn(message); };
+    return options;
+}
+
+// 本社 (collector) からの写し
+replica::PullerOptions puller_options(const runtime::RuntimeConfig& config,
+                                      const portus::Logger& log) {
+    replica::PullerOptions options;
+    options.data_dir = config.data_dir;
+    options.upstream_url = config.upstream_url.value_or("");
+    options.report = [log](const support::Expected<replica::PullResult>& result) {
+        if (!result) {
+            log.warn("replication failed: " + result.error().message);
+        } else if (result->applied.snapshots > 0) {
+            log.info("replicated " + std::to_string(result->applied.snapshots) + " snapshots / " +
+                     std::to_string(result->applied.items) + " items");
+        }
+    };
+    return options;
+}
+
 int serve(const portus::Logger& log) {
     const auto config =
         runtime::read_runtime_config(support::read_environment, std::filesystem::current_path());
@@ -41,12 +109,60 @@ int serve(const portus::Logger& log) {
         log.error(config.error().message);
         return 1;
     }
-    const lapilli::sqlite::Database database = store::open_database(config->data_dir);
+    const bool is_viewer = config->role == runtime::Role::Viewer;
+    support::Expected<access::PublicEntrance> entrance =
+        access::read_public_entrance(support::read_environment);
+    if (!entrance) {
+        log.error(entrance.error().message);
+        return 1;
+    }
+    // ログインを出すのは、公開の URL を持つ viewer だけ
+    support::Expected<std::optional<login::LoginConfig>> login_config =
+        std::optional<login::LoginConfig>();
+    if (is_viewer && entrance->origin)
+        login_config = login::read_login_config(support::read_environment);
+    if (!login_config) {
+        log.error(login_config.error().message);
+        return 1;
+    }
+    std::optional<login::LoginService> login;
+    if (*login_config) login.emplace(**login_config);
+    login::LoginService* const login_service = login ? &*login : nullptr;
+    log.info(std::string("Cernere login: ") +
+             (login ? login->config.cernere_public_url : std::string("off")));
+    const support::Expected<access::Gate> gate =
+        make_gate(std::move(entrance).value(), is_viewer, login_service, log);
+    if (!gate) {
+        log.error(gate.error().message);
+        return 1;
+    }
+    store::ConnectionPool database(config->data_dir);
+    (void)database.borrow(); // 表をそろえる。開けなければ、ここで止まる
+    std::optional<crawl::CrawlWorker> crawler;
+    std::optional<replica::ReplicaPuller> puller;
+    if (is_viewer) {
+        puller.emplace(puller_options(*config, log));
+    } else {
+        crawler.emplace(crawler_options(config->data_dir, log));
+    }
+    app::TrendApi trend({.database = database,
+                         .gate = *gate,
+                         .crawler = crawler ? &*crawler : nullptr,
+                         .run_personal = login ? app::personal_runner(*login) : nullptr});
+    std::vector<portus::RouteDef> api_routes = trend.routes();
+    std::ranges::move(app::session_routes(*gate, login_service), std::back_inserter(api_routes));
+    if (!is_viewer) api_routes.push_back(app::sync_export_route(database, *gate));
 
     portus::EventLoop loop;
-    portus::HttpServer http(loop, app::http_options({.version = TENDENTIA_APP_VERSION}, log));
+    portus::HttpServer http(loop, app::http_options({.version = TENDENTIA_APP_VERSION,
+                                                     .web_dir = config->web_dir,
+                                                     .gate = *gate,
+                                                     .api_routes = std::move(api_routes)},
+                                                    log));
     const portus::StopSignal stop(loop, [&](portus::StopReason reason) {
         log.info(std::string("stopping (") + portus::stop_reason_name(reason) + ")");
+        if (crawler) crawler->stop(); // 巡回を待つ応答が残っていると、閉じるのを待たされる
+        if (login) login->client.stop();
         http.drain(kDrainTimeoutMs, [&] { loop.stop(); });
     });
     const int port = http.listen(config->port, config->host);
