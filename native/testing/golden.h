@@ -3,6 +3,7 @@
 // Node 版を動かして作った見本 (tests/<単位>/golden) を読む
 #include <portus/json.hpp>
 
+#include <stdexcept>
 #include <string>
 #include <string_view>
 
