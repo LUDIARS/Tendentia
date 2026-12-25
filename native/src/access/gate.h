@@ -63,6 +63,8 @@ public:
 
     [[nodiscard]] Decision decide(const portus::RequestContext& request,
                                   Scope scope = Scope::Site) const;
+    // 公開の URL の名前で来た要求か
+    [[nodiscard]] bool is_public_host(const portus::RequestContext& request) const;
 
 private:
     [[nodiscard]] Decision decide_site(const portus::RequestContext& request,

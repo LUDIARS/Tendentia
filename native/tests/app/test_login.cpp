@@ -1,6 +1,7 @@
 // Domain: service-runtime
 // ログインを、偽の Cernere (この端末の HTTP) を相手に通しで試す
 #include "access/gate.h"
+#include "app/screen_api.h"
 #include "app/session_api.h"
 #include "app/trend_api.h"
 #include "login/login_config.h"
@@ -210,8 +211,15 @@ public:
           gate_(gate_options()),
           trend_({.database = pool_,
                   .gate = gate_,
+                  .views = views_,
                   .crawler = nullptr,
                   .run_personal = app::personal_runner(login_)}),
+          screens_({.database = pool_,
+                    .gate = gate_,
+                    .views = views_,
+                    .login = &login_,
+                    .run_personal = app::personal_runner(login_),
+                    .is_busy = {}}),
           router_(routes()) {}
 
     Reply send(const std::string& method, const std::string& path, const std::string& cookie = {},
@@ -276,6 +284,7 @@ private:
     }
     [[nodiscard]] std::vector<portus::RouteDef> routes() {
         std::vector<portus::RouteDef> routes = trend_.routes();
+        std::ranges::move(screens_.routes(), std::back_inserter(routes));
         std::ranges::move(app::session_routes(gate_, &login_), std::back_inserter(routes));
         return routes;
     }
@@ -284,7 +293,9 @@ private:
     testing::TempFolder folder_;
     store::ConnectionPool pool_;
     access::Gate gate_;
+    app::ViewCache views_;
     app::TrendApi trend_;
+    app::ScreenApi screens_;
     portus::Router router_;
 };
 
@@ -398,6 +409,30 @@ TENDENTIA_TEST("本人の読み書き: 受け取った本文のままで許可�
     // サイトの設定は、ログインしても変えられない
     TENDENTIA_CHECK(viewer.send("PUT", "/api/trend-crawler/config", alice, "{}").status == 403);
     TENDENTIA_CHECK(viewer.cernere.count("login") == 1); // サービスの資格は使い回す
+}
+
+TENDENTIA_TEST("画面の部品: 本人の分は、登録してある API の操作として許可を取る") {
+    Viewer viewer;
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/account")
+                        .body.contains("data-login=\"https://cr.example.com\""));
+    TENDENTIA_CHECK(!viewer.send("GET", "/screen/map").body.contains("data-prefs"));
+    const std::string cookie = viewer.log_in("alice");
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/account", cookie).body.contains("alice さん"));
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/map", cookie).body.contains("data-prefs"));
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/tendency", cookie).body.contains("あなたの傾向"));
+    for (const std::string name : {"map", "tendency"}) {
+        const Json permit = viewer.cernere.last_body("authorize", "tendentia.personal." + name);
+        TENDENTIA_CHECK_TEXT(permit.at("resource").as_string(), "self:/api/trend-crawler/" + name);
+    }
+    viewer.cernere.fail("consume");
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/map", cookie).status == 503);
+    const std::string other = viewer.log_in("bob");
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/account", other).body.empty());
+
+    // 切れたログインの人には、やり直すボタンを出す
+    TENDENTIA_CHECK(viewer.send("GET", "/screen/map", "td_session=gone").status == 403);
+    TENDENTIA_CHECK(
+        viewer.send("GET", "/screen/account", "td_session=gone").body.contains("data-login"));
 }
 
 TENDENTIA_TEST("ログアウト: ほかのサイトからは断り、終わったら同じ cookie は使えない") {

@@ -54,7 +54,7 @@ support::Expected<RuntimeConfig> read_runtime_config(const support::EnvironmentL
         config.host = std::move(host);
 
     config.data_dir = read_data_dir(environment, root_dir);
-    config.web_dir = root_dir / "dist" / "web";
+    config.web_dir = root_dir / "web";
 
     const std::string role = trimmed(environment("TENDENTIA_ROLE"));
     if (role == "viewer") {

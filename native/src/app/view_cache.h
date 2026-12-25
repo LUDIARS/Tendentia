@@ -5,6 +5,7 @@
 // Thread-safety: thread-safe。組み立てる間は、ほかの要求を待たせる (同じものを 2
 // 度組み立てないため)
 #include "support/utc_time.h"
+#include "trend/trend_map.h"
 #include "trend/types.h"
 
 #include <lapilli/sqlite.hpp>
@@ -36,6 +37,10 @@ public:
     [[nodiscard]] std::string map_body(lapilli::sqlite::Database& database,
                                        const std::optional<std::string>& user_id, bool is_busy,
                                        support::UtcTime now);
+    // 覚えてある一覧から、そのつど組み立てる
+    [[nodiscard]] trend::TrendMap map(lapilli::sqlite::Database& database,
+                                      const std::optional<std::string>& user_id,
+                                      support::UtcTime now);
     // 設定が壊れていれば std::runtime_error
     [[nodiscard]] std::shared_ptr<const trend::Overview> overview(
         lapilli::sqlite::Database& database);
@@ -49,6 +54,9 @@ private:
     // どちらも mutex_ を持って呼ぶ
     [[nodiscard]] std::shared_ptr<const trend::Overview> current_overview(
         lapilli::sqlite::Database& database);
+    [[nodiscard]] trend::TrendMap current_map(lapilli::sqlite::Database& database,
+                                              const std::optional<std::string>& user_id,
+                                              support::UtcTime now);
     [[nodiscard]] std::string body(const std::string& name, const std::string& version,
                                    const std::function<std::string()>& build);
 

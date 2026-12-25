@@ -42,7 +42,7 @@ portus::HttpServerOptions http_options(ServiceOptions options, const portus::Log
         "GET", "/{rest:*}",
         [&gate = options.gate, web_dir = options.web_dir](portus::RequestContext& request) {
             const access::Decision decision = gate.decide(request);
-            return decision.is_allowed ? page_reply(web_dir, request.path)
+            return decision.is_allowed ? page_reply(web_dir, request.path, decision.can_edit)
                                        : text_reply(kForbidden, decision.reason);
         });
     return http;

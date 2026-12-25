@@ -66,6 +66,10 @@
       "layer": "infrastructure"
     },
     {
+      "glob": "native/src/screens/*",
+      "layer": "presentation"
+    },
+    {
       "glob": "native/src/transfer/*",
       "layer": "infrastructure"
     },

@@ -7,6 +7,7 @@
 #include "access/cf_access.h"
 #include "access/entrance.h"
 #include "access/gate.h"
+#include "app/screen_api.h"
 #include "app/service.h"
 #include "app/session_api.h"
 #include "app/sync_export_route.h"
@@ -162,11 +163,22 @@ int serve(const portus::Logger& log) {
     } else {
         crawler.emplace(crawler_options(config->data_dir, log));
     }
+    const app::PersonalRunner run_personal =
+        login ? app::personal_runner(*login) : app::PersonalRunner();
+    app::ViewCache views;
     app::TrendApi trend({.database = database,
                          .gate = *gate,
+                         .views = views,
                          .crawler = crawler ? &*crawler : nullptr,
-                         .run_personal = login ? app::personal_runner(*login) : nullptr});
+                         .run_personal = run_personal});
+    app::ScreenApi screens({.database = database,
+                            .gate = *gate,
+                            .views = views,
+                            .login = login_service,
+                            .run_personal = run_personal,
+                            .is_busy = [&] { return crawler && crawler->is_busy(); }});
     std::vector<portus::RouteDef> api_routes = trend.routes();
+    std::ranges::move(screens.routes(), std::back_inserter(api_routes));
     std::ranges::move(app::session_routes(*gate, login_service), std::back_inserter(api_routes));
     if (!is_viewer) api_routes.push_back(app::sync_export_route(database, *gate));
 

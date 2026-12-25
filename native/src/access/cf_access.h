@@ -15,6 +15,7 @@
 #include <string>
 #include <string_view>
 
+// NOLINTNEXTLINE(readability-identifier-naming): OpenSSL が決めた名前 (§C9.4)
 using EVP_PKEY = struct evp_pkey_st;
 
 namespace tendentia::access {

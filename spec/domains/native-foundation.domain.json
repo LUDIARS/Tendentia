@@ -5,7 +5,7 @@
   "templateRules": [],
   "membership": [
     {
-      "pathPattern": "^native/(?:src/support|tests/support|testing|tools|parity|cmake)/(?:.*/)?[^/]+$"
+      "pathPattern": "^native/(?:src/support|tests/support|testing|tools|parity|browser|cmake)/(?:.*/)?[^/]+$"
     },
     {
       "pathPattern": "^native/[^/]+$"

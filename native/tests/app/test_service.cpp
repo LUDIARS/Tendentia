@@ -1,5 +1,6 @@
 // Domain: service-runtime
 #include "access/gate.h"
+#include "app/screen_api.h"
 #include "app/service.h"
 #include "app/session_api.h"
 #include "app/sync_export_route.h"
@@ -59,9 +60,18 @@ public:
         if (fetch) start_crawler(std::move(fetch));
         trend_.emplace(app::TrendApiOptions{.database = pool_,
                                             .gate = gate_,
+                                            .views = views_,
                                             .crawler = crawler_ ? &*crawler_ : nullptr,
-                                            .run_personal = std::move(run_personal)});
+                                            .run_personal = run_personal});
+        screens_.emplace(
+            app::ScreenApiOptions{.database = pool_,
+                                  .gate = gate_,
+                                  .views = views_,
+                                  .login = nullptr,
+                                  .run_personal = std::move(run_personal),
+                                  .is_busy = [this] { return crawler_ && crawler_->is_busy(); }});
         std::vector<portus::RouteDef> routes = trend_->routes();
+        std::ranges::move(screens_->routes(), std::back_inserter(routes));
         routes.push_back(app::sync_export_route(pool_, gate_));
         std::ranges::move(app::session_routes(gate_, nullptr), std::back_inserter(routes));
         const portus::HttpServerOptions options =
@@ -126,7 +136,9 @@ private:
     store::ConnectionPool pool_;
     access::Gate gate_;
     std::optional<crawl::CrawlWorker> crawler_;
+    app::ViewCache views_;
     std::optional<app::TrendApi> trend_;
+    std::optional<app::ScreenApi> screens_;
     portus::LoopThread loop_;
     std::optional<portus::Router> router_;
     std::optional<portus::HttpServer> http_;
@@ -154,20 +166,21 @@ TENDENTIA_TEST("/health は、Node 版と同じ本文と見出しを返す") {
     TENDENTIA_CHECK_TEXT(response.headers.get("content-type"), "application/json");
 }
 
-TENDENTIA_TEST(
-    "画面: 決まったファイルだけを返し、ほかのパスは index.html、API の知らないパスは 404") {
+TENDENTIA_TEST("画面: 決まったファイルだけを返し、ほかのパスは画面の枠、API の知らないパスは 404") {
     const RunningService service;
-    TENDENTIA_CHECK(service.send("GET", "/").status == 503);
+    TENDENTIA_CHECK(service.send("GET", "/app.js").status == 503);
     std::filesystem::create_directory(service.folder() / "web");
-    std::ofstream(service.folder() / "web" / "index.html") << "<!doctype html>";
+    std::ofstream(service.folder() / "web" / "app.js") << "// js";
     std::ofstream(service.folder() / "web" / "secret.txt") << "secret";
     for (const char* path : {"/", "/index.html", "/secret.txt", "/../data/tendentia.db", "/a/b/"}) {
         const portus::FetchResponse page = service.send("GET", path);
-        TENDENTIA_CHECK_TEXT(page.body, "<!doctype html>");
+        TENDENTIA_CHECK(page.body.starts_with("<!doctype html>") && !page.body.contains("secret"));
         TENDENTIA_CHECK_TEXT(page.headers.get("content-type"), "text/html; charset=utf-8");
         TENDENTIA_CHECK_TEXT(page.headers.get("cache-control"), "no-cache");
     }
-    TENDENTIA_CHECK(service.send("GET", "/app.js").status == 503);
+    const portus::FetchResponse script = service.send("GET", "/app.js");
+    TENDENTIA_CHECK_TEXT(script.body, "// js");
+    TENDENTIA_CHECK_TEXT(script.headers.get("content-type"), "text/javascript; charset=utf-8");
     TENDENTIA_CHECK_TEXT(service.send("GET", "/api/nope").body, R"({"error":"not found"})");
     TENDENTIA_CHECK_TEXT(service.send("POST", "/api/trend-crawler/nope").body, "404 Not Found");
 }
@@ -198,6 +211,56 @@ TENDENTIA_TEST("設定と好み: 正しい形だけを保存し、次の読み�
     TENDENTIA_CHECK_TEXT(service.get("/api/trend-crawler/map").at("map").at("prefs").dump(), prefs);
     TENDENTIA_CHECK(service.send("PUT", "/api/trend-crawler/interest", "[]").status == 400);
     TENDENTIA_CHECK(service.send("POST", "/api/trend-crawler/click", "{}").status == 400);
+}
+
+TENDENTIA_TEST("画面の部品: 選び方は cookie に残り、設定は確かめてから保存する") {
+    const RunningService service(local_gate(), two_topics);
+    TENDENTIA_CHECK(service.send("POST", "/api/trend-crawler/refresh").status == 200);
+    const portus::FetchResponse map = service.send("GET", "/screen/map?width=500");
+    TENDENTIA_CHECK_TEXT(map.headers.get("content-type"), "text/html; charset=utf-8");
+    TENDENTIA_CHECK_TEXT(map.headers.get("cache-control"), "no-store");
+    TENDENTIA_CHECK(map.body.contains("共通の話題") && map.body.contains("data-prefs"));
+    TENDENTIA_CHECK(map.headers.get("set-cookie").empty());
+
+    const portus::FetchResponse cleared = service.send("GET", "/screen/map?width=x&do=clear");
+    TENDENTIA_CHECK(cleared.body.contains("ジャンルが選ばれていません"));
+    const std::string cookie = cleared.headers.get("set-cookie");
+    TENDENTIA_CHECK(cookie.starts_with("td_maps=") &&
+                    cookie.ends_with("; Max-Age=31536000; Path=/; SameSite=Lax"));
+    TENDENTIA_CHECK(
+        service.send("GET", "/screen/map", {}, {{"cookie", cookie.substr(0, cookie.find(';'))}})
+            .body.contains("ジャンルが選ばれていません"));
+
+    const portus::FetchResponse list = service.send("GET", "/screen/list?genre=nope");
+    TENDENTIA_CHECK(list.body.contains("oneだけの話題") && list.body.contains("data-refresh"));
+    TENDENTIA_CHECK_TEXT(list.headers.get("x-tendentia-busy"), "0");
+    TENDENTIA_CHECK(
+        service.send("GET", "/screen/settings").body.contains("data-source-id=\"two\""));
+    TENDENTIA_CHECK(service.send("GET", "/screen/settings/source").body.contains("新しいソース"));
+    Json config = service.get("/api/trend-crawler/config");
+    config.set("intervalHours", 0);
+    const portus::FetchResponse refused = service.send("PUT", "/screen/settings", config.dump());
+    TENDENTIA_CHECK_TEXT(refused.body, R"({"error":"巡回間隔は 1〜24 の整数で入力してください"})");
+    TENDENTIA_CHECK(refused.status == 400);
+    TENDENTIA_CHECK(service.send("PUT", "/screen/settings", "{").status == 400);
+    config.set("intervalHours", 7);
+    TENDENTIA_CHECK(service.send("PUT", "/screen/settings", config.dump()).status == 200);
+    TENDENTIA_CHECK(service.get("/api/trend-crawler/config").at("intervalHours") == Json(7));
+    TENDENTIA_CHECK(service.send("GET", "/screen/account").body.empty()); // ログインの口が無い
+    TENDENTIA_CHECK(service.send("GET", "/screen/tendency").body.empty());
+    TENDENTIA_CHECK(service.send("GET", "/screen/nope").status == 404);
+}
+
+TENDENTIA_TEST("公開の URL の画面: 見るだけなら、操作の部品を出さない") {
+    access::GateOptions gate = local_gate();
+    gate.entrance = {.origin = "https://td.example.com", .hosts = {"td.example.com"}};
+    RunningService service(std::move(gate));
+    TENDENTIA_CHECK(!service.send_to("td.example.com", "GET", "/").body.contains("data-refresh"));
+    TENDENTIA_CHECK(
+        !service.send_to("td.example.com", "GET", "/screen/map").body.contains("data-prefs"));
+    TENDENTIA_CHECK(service.send_to("td.example.com", "GET", "/screen/settings").status == 403);
+    TENDENTIA_CHECK(service.send_to("td.example.com", "PUT", "/screen/settings").status == 403);
+    TENDENTIA_CHECK(service.send_to("rebind.example", "GET", "/screen/map").status == 403);
 }
 
 TENDENTIA_TEST("巡回を頼むと、終わってから結果と新しい一覧を返す。動いている間は 409") {
@@ -238,7 +301,7 @@ TENDENTIA_TEST("ログインした人: 自分の好みと記録だけで作っ�
     RunningService service(
         std::move(gate), two_topics,
         [&](const portus::RequestContext& /*request*/, const access::SessionUser& /*user*/,
-            std::string_view /*action*/,
+            const app::PersonalOperationView& /*action*/,
             const std::function<portus::Reply()>& execute) -> support::Expected<portus::Reply> {
             if (!is_confirmed) return support::failure("revoked");
             return execute();
