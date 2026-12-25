@@ -89,13 +89,18 @@ std::vector<PickedTopic> candidates_in(const trend::Overview& overview,
 // 日付は「12/15 21:10」の形で書く。「12月15日」と書くと、集計が予定と読んでしまう
 std::string attention_of(const PickedTopic& topic) {
     std::string text = support::japan_time_text(topic.first_seen_at) + " に初めて一覧に出た。";
-    if (topic.site_count > 1) text += std::format("{} つのサイトに出ている。", topic.site_count);
+    if (topic.site_count > 1) text += std::format("{} サイトに出ている。", topic.site_count);
     return text + std::format("{} の {} 位。",
                               portus::web::js::collapse_whitespace(topic.source_name), topic.rank);
 }
 
+// 今までの報告と同じ分野の名前。画面の名前とは、総合だけが違う
+std::string_view report_genre(trend::Genre genre) {
+    return genre == trend::Genre::General ? "総合" : trend::genre_label(genre);
+}
+
 std::string section_of(std::size_t number, trend::Genre genre, const PickedTopic* topic) {
-    const std::string heading = std::format("\n## {}. {}\n\n", number, trend::genre_label(genre));
+    const std::string heading = std::format("\n## {}. {}\n\n", number, report_genre(genre));
     if (topic == nullptr) return heading + "- 未取得: この時間に新しく出た話題が見つからない\n";
     return heading + std::format("- 話題: {}\n- 何が注目されたか: {}\n- 根拠: {} {} ／ {}\n",
                                  topic->topic, attention_of(*topic),
@@ -135,7 +140,7 @@ support::Expected<WrittenReport> write_report(const trend::Overview& overview,
     for (const trend::Genre genre : trend::all_genres()) {
         const auto topic = std::ranges::find(topics, genre, &PickedTopic::genre);
         const bool is_missing = topic == topics.end();
-        if (is_missing) missing.emplace_back(trend::genre_label(genre));
+        if (is_missing) missing.emplace_back(report_genre(genre));
         sections += section_of(++number, genre, is_missing ? nullptr : &*topic);
     }
     const std::string date = analysis::day_text(today);

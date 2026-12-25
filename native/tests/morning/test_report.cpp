@@ -102,6 +102,7 @@ TENDENTIA_TEST("前の日の 7 時から後に出た話題を、分野ごとに 
     TENDENTIA_CHECK(text.contains("- 話題の件数: 2件"));
     const auto report = parse_report(text, "2026-12-16.md");
     TENDENTIA_CHECK(report && report->date == "2026-12-16" && report->entries.size() == 24);
+    TENDENTIA_CHECK(text.contains("\n## 1. 総合\n")); // 今までの報告と同じ分野の名前
     if (!report) return;
     const ReportEntry* const music = entry_of(*report, "音楽");
     const ReportEntry* const game = entry_of(*report, "ゲーム");
@@ -110,9 +111,8 @@ TENDENTIA_TEST("前の日の 7 時から後に出た話題を、分野ごとに 
     if (music == nullptr || game == nullptr || anime == nullptr) return;
     // ゲームが先に並ぶので、二つの新聞の歌はゲームに載り、音楽は次の話題になる
     TENDENTIA_CHECK_TEXT(game->topic.value_or(""), "二つの新聞の歌");
-    TENDENTIA_CHECK_TEXT(
-        game->attention.value_or(""),
-        "12/16 05:30 に初めて一覧に出た。3 つのサイトに出ている。う新聞 の 1 位。");
+    TENDENTIA_CHECK_TEXT(game->attention.value_or(""),
+                         "12/16 05:30 に初めて一覧に出た。3 サイトに出ている。う新聞 の 1 位。");
     TENDENTIA_CHECK_TEXT(music->topic.value_or(""), "順位の高い歌");
     TENDENTIA_CHECK(game->sources.size() == 1 && game->sources[0].is_evidence);
     TENDENTIA_CHECK(!anime->topic && anime->missing_reason);
