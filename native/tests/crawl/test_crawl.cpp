@@ -150,7 +150,8 @@ TENDENTIA_TEST("受け持つスレッド: 巡回は 1 つずつ。終わる前�
         WorkerOptions{.data_dir = fixture.folder.path(),
                       .make_fetcher = [&](const auto&) -> SourceFetcher {
                           return [&](const auto&, auto, auto) {
-                              started.count_down();
+                              // 0 より先へは数えられない。2 回目の巡回では数えない
+                              if (!started.try_wait()) started.count_down();
                               may_finish.wait();
                               return titles({"A"});
                           };
