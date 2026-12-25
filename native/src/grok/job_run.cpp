@@ -1,11 +1,11 @@
 // Domain: trend-analysis
 #include "grok/job_run.h"
 
+#include "support/file_text.h"
+
 #include <portus/crypto.hpp>
 
 #include <cstdint>
-#include <fstream>
-#include <iterator>
 #include <optional>
 #include <string>
 #include <system_error>
@@ -37,9 +37,10 @@ Attempt read_answer(const std::filesystem::path& path) {
         std::filesystem::file_size(path, error) > kMaxBytes || error) {
         return failed(Next::Retry, "結果のファイルがありません");
     }
-    std::ifstream file(path, std::ios::binary);
+    const std::optional<std::string> text = support::read_file(path);
+    if (!text) return failed(Next::Retry, "結果のファイルを読めません");
     try {
-        Json answer = Json::parse(std::string(std::istreambuf_iterator<char>(file), {}));
+        Json answer = Json::parse(*text);
         if (answer.is_object())
             return {.answer = std::move(answer), .next = Next::GiveUp, .error = {}};
     } catch (const portus::JsonError&) { // 下で、形が違うとして扱う
