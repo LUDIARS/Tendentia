@@ -49,7 +49,7 @@ public:
         const std::string topics = support::utf8_from_path(folder_.path() / "topics.json");
         const std::vector<std::string_view> arguments{"--root",     root,       "--date",
                                                       "2026-12-16", "--topics", topics};
-        const auto done = run_morning_command("audience-compare", arguments, {});
+        const auto done = run_morning_command("audience-compare", arguments, {}, {});
         return done ? *done : done.error().message;
     }
     [[nodiscard]] std::filesystem::path output() const {

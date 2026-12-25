@@ -7,9 +7,15 @@
 #include "morning/evidence_sites.h"
 #include "morning/report_summary.h"
 #include "morning/report_text.h"
+#include "morning/report_writer.h"
+#include "store/database.h"
 #include "support/command_options.h"
 #include "support/file_text.h"
 #include "support/path_text.h"
+#include "trend_store/overview.h"
+#include "trend_store/settings.h"
+
+#include <lapilli/sqlite.hpp>
 
 #include <portus/json.hpp>
 #include <portus/text.hpp>
@@ -112,6 +118,31 @@ Expected<std::string> write_summary(std::span<const std::string_view> arguments)
         return failure("集計を書き出せません");
     return std::format("morning-summary: {} 本 ({} 〜 {}) を集計しました\n", reports->size(),
                        summary.report_dates.front(), summary.latest_date());
+}
+
+Expected<std::string> write_morning_report(std::span<const std::string_view> arguments,
+                                           const path& data_dir, support::UtcTime now) {
+    constexpr std::array<support::CommandOptionView, 1> kOptions{{{.name = "--reports"}}};
+    const auto options = support::read_options(arguments, kOptions);
+    if (!options) return Unexpected(options.error());
+    const path database_file = data_dir / store::kDatabaseFile;
+    if (!std::filesystem::exists(database_file)) return failure("巡回の記録がありません");
+    lapilli::sqlite::OpenOptions read_only;
+    read_only.read_only = true;
+    lapilli::sqlite::Database database =
+        lapilli::sqlite::Database::open(support::utf8_from_path(database_file), read_only);
+    const auto config = trend_store::load_crawler_config(database);
+    if (!config) return Unexpected(config.error());
+    const auto report = write_report(trend_store::build_overview(database, *config),
+                                     analysis::SourceBook(*config), now);
+    if (!report) return Unexpected(report.error());
+    if (has_personal(report->text))
+        return failure("報告に個人を指す文字列があるので、書き出しません");
+    const path file = support::path_from_utf8(options->front()) /
+                      support::path_from_utf8(report->date + std::string(kReportSuffix));
+    if (!support::create_file(file, report->text))
+        return failure(shown(file) + " がもうあるか、書けません");
+    return "morning-report: " + shown(file) + " を書きました\n";
 }
 
 struct MorningTopics {
@@ -295,12 +326,13 @@ Expected<std::string> write_comparison(std::span<const std::string_view> argumen
 } // namespace
 
 bool is_morning_command(std::string_view name) {
-    return name == "morning-summary" || name == "audience-compare";
+    return name == "morning-report" || name == "morning-summary" || name == "audience-compare";
 }
 
 Expected<std::string> run_morning_command(std::string_view name,
                                           std::span<const std::string_view> arguments,
-                                          support::UtcTime now) {
+                                          const path& data_dir, support::UtcTime now) {
+    if (name == "morning-report") return write_morning_report(arguments, data_dir, now);
     if (name == "morning-summary") return write_summary(arguments);
     if (name == "audience-compare") return write_comparison(arguments, now);
     return failure("unknown command: " + std::string(name));
