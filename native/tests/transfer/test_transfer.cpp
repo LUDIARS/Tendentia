@@ -152,7 +152,7 @@ TENDENTIA_TEST("移行ファイル: 人ごとの記録が無い版 1 も読む")
 
 TENDENTIA_TEST("移行ファイル: 上書きせず、持ち主だけが読める。SHA-256 が違えば読まない") {
     testing::TempFolder folder;
-    const std::filesystem::path path = folder.path() / "書き出し.bundle";
+    const std::filesystem::path path = folder.path() / support::path_from_utf8("書き出し.bundle");
     const std::string text = bundle_text(nullptr);
     const auto hash = create_bundle_file(path, text);
     TENDENTIA_CHECK(hash && *hash == file_hash(path));
@@ -177,6 +177,19 @@ TENDENTIA_TEST("移行ファイル: 上書きせず、持ち主だけが読め�
     };
     TENDENTIA_CHECK(refused("not-utf8.bundle", "{\"service\":\"\xFF\"}"));
     TENDENTIA_CHECK(refused("not-json.bundle", "{"));
+}
+
+TENDENTIA_TEST("移行ファイル: 日本語と絵文字の名前で作成して読み直せる") {
+    testing::TempFolder folder;
+    constexpr char name[] = "書き出し 🐈.bundle";
+    const std::filesystem::path path = folder.path() / support::path_from_utf8(name);
+    TENDENTIA_CHECK_TEXT(text_of(path.filename()), name);
+    const std::string text = bundle_text(nullptr);
+    const auto hash = create_bundle_file(path, text);
+    TENDENTIA_CHECK(hash.has_value());
+    if (!hash) return;
+    TENDENTIA_CHECK(!create_bundle_file(path, "replacement"));
+    TENDENTIA_CHECK(read_verified_bundle(path, *hash).has_value());
 }
 
 TENDENTIA_TEST("移行のコマンド: 書き出しと取り込みができ、失敗した取り込みは新しい DB を残さない") {
