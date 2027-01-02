@@ -1,0 +1,9 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "ranking",
+  "title": "順位",
+  "about": "ジャンルごと、サイトごとの順位と、前の回からの動きです。",
+  "needs": [{ "part": "ranking-list", "why": "サイトごとに、何が上がって何が下がったかを見ます。" }, { "part": "ranking-cross", "why": "いくつものサイトに出ている、大きい話題を見つけます。" }],
+  "body": [{ "type": "part", "part": "crawl-now" }, { "type": "part", "part": "ranking-cross" }, { "type": "part", "part": "ranking-list" }]
+}

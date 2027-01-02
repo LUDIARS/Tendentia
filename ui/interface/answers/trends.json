@@ -1,0 +1,148 @@
+{
+  "access.get": {
+    "level": "read",
+    "about": "この端末と、この人にできる事",
+    "route": "GET /api/trend-crawler/access",
+    "at": "native/src/app/trend_api.cpp",
+    "output": { "canEdit": "flag", "canPersonalize": "flag", "user": { "?": true, "displayName": "text?" } },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "本人の操作を確認できません。ログインをやり直してください"]
+  },
+  "trends.map": {
+    "level": "read",
+    "about": "話題を、興味の度合いの大きい順に",
+    "route": "GET /api/trend-crawler/map",
+    "at": "native/src/app/trend_api.cpp",
+    "output": {
+      "map": {
+        "lastCrawledAt": "iso?",
+        "prefs": { "genreWeights": { "*": "number" }, "keywords": ["text"] },
+        "genres": [
+          {
+            "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+            "label": "text",
+            "weight": "number",
+            "count": "integer"
+          }
+        ],
+        "tiles": [
+          {
+            "key": "text",
+            "title": "text",
+            "subtitle": "text?",
+            "url": "text?",
+            "metric": "text?",
+            "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+            "sourceId": "text",
+            "sourceName": "text",
+            "rank": "integer",
+            "movement": { "status": "=new|up|down|same|unknown", "delta": "integer?" },
+            "reasons": ["text"],
+            "interest": "number"
+          }
+        ]
+      },
+      "busy": "flag"
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "本人の操作を確認できません。ログインをやり直してください"],
+    "note": "ログインした人には、その人の好みで並べ替えて返す。"
+  },
+  "trends.ranking": {
+    "level": "read",
+    "about": "ジャンルごと、サイトごとの順位",
+    "route": "GET /api/trend-crawler/overview",
+    "at": "native/src/app/trend_api.cpp",
+    "output": {
+      "overview": {
+        "lastCrawledAt": "iso?",
+        "crossHits": [
+          {
+            "key": "text",
+            "title": "text",
+            "sources": [
+              {
+                "sourceId": "text",
+                "name": "text",
+                "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+                "rank": "integer"
+              }
+            ]
+          }
+        ],
+        "genres": [
+          {
+            "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+            "label": "text",
+            "highlights": [{ "title": "text", "url": "text?", "sourceName": "text", "rank": "integer", "reasons": ["=cross|new|up"] }],
+            "sources": [
+              {
+                "sourceId": "text",
+                "name": "text",
+                "kind": "=rss|apple_top|wikipedia_top|anilist_anime|anilist_manga|hn_top|narou_ranking",
+                "url": "text",
+                "fetchedAt": "iso?",
+                "error": "text?",
+                "items": [
+                  {
+                    "rank": "integer",
+                    "title": "text",
+                    "subtitle": "text?",
+                    "url": "text?",
+                    "metric": "text?",
+                    "key": "text",
+                    "movement": { "status": "=new|up|down|same|unknown", "delta": "integer?" },
+                    "firstSeenAt": "iso?"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "busy": "flag"
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "trends.crawl": {
+    "level": "write",
+    "about": "今すぐ集め直す。source を書くと、そのサイトだけ",
+    "route": "POST /api/trend-crawler/refresh",
+    "at": "native/src/app/trend_api.cpp",
+    "input": { "source?": "text" },
+    "output": { "result": { "crawledAt": "iso", "ok": "integer", "failed": [{ "sourceId": "text", "error": "text" }] } },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "unknown source",
+      "この Tendentia は巡回しません",
+      "trend crawl already running"
+    ],
+    "note": "今は終わるまで答えを待たせる。全部だと 3〜5 分かかる。答えには、新しい順位 (overview) も付く。"
+  },
+  "trends.open": {
+    "level": "write",
+    "about": "話題を開いた事を記録する",
+    "route": "POST /api/trend-crawler/click",
+    "at": "native/src/app/trend_api.cpp",
+    "input": {
+      "key": "text:200",
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+      "sourceId": "text:80",
+      "title?": "text:1000"
+    },
+    "output": { "ok": "flag" },
+    "errors": [
+      "invalid click",
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "ログインをやり直してください",
+      "本人の操作を確認できません。ログインをやり直してください",
+      "別のサイトからの要求は受け付けません",
+      "ログインすると自分の好みを記録できます",
+      "同じサイトの JSON 要求だけを受け付けます"
+    ],
+    "note": "宣言の道 (`link`) は、開くと同時に操作を行えない。部品 `trend-treemap` が直に呼ぶ。一覧から開いた分の記録は `載せ替えに要る事.md` を見る。"
+  }
+}

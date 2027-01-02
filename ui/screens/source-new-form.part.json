@@ -1,0 +1,71 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "source-new-form",
+  "title": "集めるサイトを足す所",
+  "reads": { "access": { "op": "access.get" } },
+  "emits": { "made": ["id"] },
+  "body": [
+    { "type": "text", "value": "変えられるのは、Tendentia を動かしている端末からだけです。", "tone": "soft", "when": { "path": "$reads.access.canEdit", "is": false } },
+    {
+      "type": "form",
+      "when": { "path": "$reads.access.canEdit", "is": true },
+      "fields": [
+        { "name": "name", "label": "名前", "input": "text", "required": true, "max": 80 },
+        {
+          "name": "genre",
+          "label": "ジャンル",
+          "input": "select",
+          "required": true,
+          "value": "general",
+          "options": [
+            { "value": "general", "label": "総合 (検索・閲覧)" },
+            { "value": "youth", "label": "若者 (Z世代)" },
+            { "value": "news", "label": "ニュース・社会" },
+            { "value": "stock", "label": "株価・マーケット" },
+            { "value": "tech", "label": "IT" },
+            { "value": "ai", "label": "AI" },
+            { "value": "gadget", "label": "ガジェット" },
+            { "value": "game", "label": "ゲーム" },
+            { "value": "anime", "label": "アニメ" },
+            { "value": "manga", "label": "マンガ" },
+            { "value": "novel", "label": "小説" },
+            { "value": "book", "label": "本" },
+            { "value": "music", "label": "音楽" },
+            { "value": "celebrity", "label": "芸能" },
+            { "value": "entertainment", "label": "エンタメ" },
+            { "value": "fashion", "label": "ファッション" },
+            { "value": "drink", "label": "飲料" },
+            { "value": "packaged_food", "label": "レトルト・加工食品" },
+            { "value": "food", "label": "食品" },
+            { "value": "restaurant", "label": "レストラン・外食" },
+            { "value": "meme", "label": "ネットミーム" },
+            { "value": "app", "label": "アプリ" },
+            { "value": "life", "label": "暮らし・知識" },
+            { "value": "global", "label": "海外" }
+          ]
+        },
+        {
+          "name": "kind",
+          "label": "種類",
+          "input": "select",
+          "required": true,
+          "value": "rss",
+          "options": [
+            { "value": "rss", "label": "RSS / Atom" },
+            { "value": "apple_top", "label": "Apple ランキング" },
+            { "value": "wikipedia_top", "label": "Wikipedia 閲覧数" },
+            { "value": "anilist_anime", "label": "AniList アニメ" },
+            { "value": "anilist_manga", "label": "AniList マンガ" },
+            { "value": "hn_top", "label": "Hacker News" },
+            { "value": "narou_ranking", "label": "小説家になろう API" }
+          ],
+          "hint": "RSS / Atom なら、どのサイトでも足せます。並び順を順位として扱います。"
+        },
+        { "name": "url", "label": "URL", "input": "text", "required": true, "hint": "Apple ランキングは、URL の国、種類、件数を変えると別のランキングになります。" },
+        { "name": "enabled", "label": "集める", "input": "checkbox", "value": true, "blank": false }
+      ],
+      "submit": { "label": "足す", "op": "sources.add", "look": "main", "done": "足しました。次に集める時から入ります。", "emit": { "event": "made", "with": { "id": "{$result.id}" } } }
+    }
+  ]
+}

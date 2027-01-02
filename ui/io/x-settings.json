@@ -1,0 +1,74 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "x-settings",
+ "title": "X から取る量",
+ "address": "#x-settings",
+ "menu": false,
+ "own": true,
+ "state": {},
+ "needs": [{"part":"x-form","why":"使った額を見て、月の上限を決めます。"}],
+ "parts": ["x-form"],
+ "reads": [
+  {
+   "op": "x.get",
+   "level": "read",
+   "about": "X から取る量と、月の上限額と、今月使った額",
+   "route": "GET /api/trend-crawler/x",
+   "planned": {"route":"GET /api/trend-crawler/x","why":"今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。"},
+   "input": {},
+   "output": {
+    "countedTopics": {"type":"integer","text":"整数","required":true},
+    "enabled": {"type":"boolean","text":"真偽","required":true},
+    "monthlyCapDollars": {"type":["integer","null"],"text":"整数 (空あり)","required":true},
+    "monthlyDollars": {"type":"string","text":"文字","required":true},
+    "overCap": {"type":"boolean","text":"真偽","required":true},
+    "postsPerTopic": {"type":"integer","text":"整数","required":true},
+    "problem": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "spentDollars": {"type":"string","text":"文字","required":true},
+    "stoppedBy": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "topicsPerDay": {"type":"integer","text":"整数","required":true},
+    "usualPeople": {"type":"integer","text":"整数","required":true},
+    "usualPerWeek": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": [],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。","見通しは、本社の Tendentia を動かす端末だけで見られます":"見通しは、Tendentia を動かしている端末だけで見られます。"},
+   "parts": ["x-form"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "x.save",
+   "level": "human",
+   "about": "X から取る量と、月の上限額を決める",
+   "route": "PUT /api/trend-crawler/x",
+   "planned": {"route":"PUT /api/trend-crawler/x","why":"今の口 (`PUT /screen/outlook/x`) は、答えを HTML でだけ返す。"},
+   "input": {
+    "enabled": {"type":"boolean","required":true,"from":["入力欄「X から件数と標本を取る (お金がかかります)」"]},
+    "monthlyCapDollars": {"type":["integer","null"],"required":true,"from":["入力欄「月の上限額 (ドル)」"]},
+    "topicsPerDay": {"type":"integer","required":true,"from":["入力欄「標本を取る話題 (1 日)」"]},
+    "postsPerTopic": {"type":"integer","required":true,"from":["入力欄「1 話題の標本 (件)」"]},
+    "usualPerWeek": {"type":"integer","required":true,"from":["入力欄「ふだんの標本 (週の件数)」"]},
+    "countedTopics": {"type":"integer","required":true,"from":["入力欄「件数を見る話題 (1 日)」"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "見通しは、本社の Tendentia を動かす端末だけで見られます": "見通しは、Tendentia を動かしている端末だけで見られます。",
+    "月の上限額は 1〜1000 ドルの整数で入力してください": "月の上限額は 1〜1000 ドルの整数で入力してください。",
+    "X から取るには、月の上限額を入力してください": "X から取るには、月の上限額を入力してください。",
+    "標本を取る話題は 0〜20 の整数で入力してください": "標本を取る話題は 0〜20 の整数で入力してください。",
+    "1 話題の標本は 40〜400 の整数で入力してください": "1 話題の標本は 40〜400 の整数で入力してください。",
+    "ふだんの標本は 0〜2000 の整数で入力してください": "ふだんの標本は 0〜2000 の整数で入力してください。",
+    "件数を見る話題は 0〜200 の整数で入力してください": "件数を見る話題は 0〜200 の整数で入力してください。"
+   },
+   "note": "入れると、契約している人に課金される。",
+   "parts": ["x-form"]
+  }
+ ],
+ "links": ["#audience","#outlook","#outlook-scores","#research","#x-settings"]
+}

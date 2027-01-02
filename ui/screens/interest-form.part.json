@@ -1,0 +1,76 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "interest-form",
+  "title": "ジャンルの興味を変える所",
+  "reads": { "access": { "op": "access.get" }, "maps": { "op": "maps.get" } },
+  "words": { "weight": { "0": "ほぼ興味なし", "1": "ふつう", "2": "興味あり", "3": "とても興味あり", "0.5": "少し" } },
+  "body": [
+    { "type": "text", "value": "変えるには、ログインしてください。", "tone": "soft", "when": { "path": "$reads.access.canPersonalize", "is": false } },
+    {
+      "type": "section",
+      "title": "ジャンルの興味",
+      "body": [
+        {
+          "type": "form",
+          "when": { "path": "$reads.access.canPersonalize", "is": true },
+          "fields": [
+            {
+              "name": "genre",
+              "label": "ジャンル",
+              "input": "select",
+              "required": true,
+              "options": [
+                { "value": "general", "label": "総合 (検索・閲覧)" },
+                { "value": "youth", "label": "若者 (Z世代)" },
+                { "value": "news", "label": "ニュース・社会" },
+                { "value": "stock", "label": "株価・マーケット" },
+                { "value": "tech", "label": "IT" },
+                { "value": "ai", "label": "AI" },
+                { "value": "gadget", "label": "ガジェット" },
+                { "value": "game", "label": "ゲーム" },
+                { "value": "anime", "label": "アニメ" },
+                { "value": "manga", "label": "マンガ" },
+                { "value": "novel", "label": "小説" },
+                { "value": "book", "label": "本" },
+                { "value": "music", "label": "音楽" },
+                { "value": "celebrity", "label": "芸能" },
+                { "value": "entertainment", "label": "エンタメ" },
+                { "value": "fashion", "label": "ファッション" },
+                { "value": "drink", "label": "飲料" },
+                { "value": "packaged_food", "label": "レトルト・加工食品" },
+                { "value": "food", "label": "食品" },
+                { "value": "restaurant", "label": "レストラン・外食" },
+                { "value": "meme", "label": "ネットミーム" },
+                { "value": "app", "label": "アプリ" },
+                { "value": "life", "label": "暮らし・知識" },
+                { "value": "global", "label": "海外" }
+              ]
+            },
+            {
+              "name": "weight",
+              "label": "興味",
+              "input": "select",
+              "required": true,
+              "value": "1",
+              "options": [
+                { "value": "0", "label": "ほぼ興味なし" },
+                { "value": "0.5", "label": "少し" },
+                { "value": "1", "label": "ふつう" },
+                { "value": "2", "label": "興味あり" },
+                { "value": "3", "label": "とても興味あり" }
+              ]
+            }
+          ],
+          "submit": { "label": "変える", "op": "interest.set-genre", "look": "main", "done": "変えました。地図の広さが変わります。" }
+        },
+        {
+          "type": "table",
+          "from": "$reads.maps.genres",
+          "key": "genre",
+          "columns": [{ "label": "ジャンル", "value": "{label}" }, { "label": "今の興味", "value": "{weight|words:weight}" }, { "label": "話題", "value": "{count|number} 件" }]
+        }
+      ]
+    }
+  ]
+}

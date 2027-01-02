@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "outlook-topic",
+  "title": "話題 1 つの見通し",
+  "own": true,
+  "needs": [
+    { "part": "topic-outlook", "why": "残る見込みと値の動きを、元にした件数と一緒に見ます。" },
+    { "part": "topic-cause", "why": "なぜ広がったかの手がかりを読みます。" },
+    { "part": "topic-people", "why": "どんな人に届いているかを見ます。" }
+  ],
+  "state": { "key": "" },
+  "body": [
+    { "type": "link", "label": "話題の見込み", "go": "outlook" },
+    { "type": "text", "value": "一覧から話題を選んでください。", "tone": "soft", "when": { "path": "$state.key", "empty": true } },
+    { "type": "part", "part": "topic-outlook", "with": { "key": "{$state.key}" }, "when": { "path": "$state.key", "empty": false } },
+    { "type": "part", "part": "topic-cause", "with": { "key": "{$state.key}" }, "when": { "path": "$state.key", "empty": false } },
+    { "type": "part", "part": "topic-people", "with": { "key": "{$state.key}" }, "when": { "path": "$state.key", "empty": false } }
+  ]
+}

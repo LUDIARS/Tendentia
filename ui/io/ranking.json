@@ -1,0 +1,133 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "ranking",
+ "title": "順位",
+ "about": "ジャンルごと、サイトごとの順位と、前の回からの動きです。",
+ "address": "#ranking",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"ranking-list","why":"サイトごとに、何が上がって何が下がったかを見ます。"},{"part":"ranking-cross","why":"いくつものサイトに出ている、大きい話題を見つけます。"}],
+ "parts": ["crawl-now","ranking-cross","ranking-list"],
+ "reads": [
+  {
+   "op": "access.get",
+   "level": "read",
+   "about": "この端末と、この人にできる事",
+   "route": "GET /api/trend-crawler/access",
+   "input": {},
+   "output": {"canEdit":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["crawl-now","ranking-list"]
+  },
+  {
+   "op": "trends.ranking",
+   "level": "read",
+   "about": "ジャンルごと、サイトごとの順位",
+   "route": "GET /api/trend-crawler/overview",
+   "input": {},
+   "output": {
+    "busy": {"type":"boolean","text":"真偽","required":true},
+    "overview.crossHits": {"type":"array","text":"並び","required":true},
+    "overview.crossHits[].key": {"type":"string","text":"文字","required":true},
+    "overview.crossHits[].sources[].name": {"type":"string","text":"文字","required":true},
+    "overview.crossHits[].sources[].rank": {"type":"integer","text":"整数","required":true},
+    "overview.crossHits[].sources[].sourceId": {"type":"string","text":"文字","required":true},
+    "overview.crossHits[].title": {"type":"string","text":"文字","required":true},
+    "overview.genres": {"type":"array","text":"並び","required":true},
+    "overview.genres[].genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "text": "`general` `youth` `news` `stock` `tech` `ai` `gadget` `game` `anime` `manga` `novel` `book` `music` `celebrity` `entertainment` `fashion` `drink` `packaged_food` `food` `restaurant` `meme` `app` `life` `global`",
+     "required": true
+    },
+    "overview.genres[].highlights": {"type":"array","text":"並び","required":true},
+    "overview.genres[].highlights[].rank": {"type":"integer","text":"整数","required":true},
+    "overview.genres[].highlights[].reasons": {"type":"array","text":"`cross` `new` `up`の並び","required":true},
+    "overview.genres[].highlights[].sourceName": {"type":"string","text":"文字","required":true},
+    "overview.genres[].highlights[].title": {"type":"string","text":"文字","required":true},
+    "overview.genres[].highlights[].url": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "overview.genres[].label": {"type":"string","text":"文字","required":true},
+    "overview.genres[].sources[].error": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "overview.genres[].sources[].fetchedAt": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "overview.genres[].sources[].items": {"type":"array","text":"並び","required":true},
+    "overview.genres[].sources[].items[].firstSeenAt": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true},
+    "overview.genres[].sources[].items[].key": {"type":"string","text":"文字","required":true},
+    "overview.genres[].sources[].items[].metric": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "overview.genres[].sources[].items[].movement.delta": {"type":["integer","null"],"text":"整数 (空あり)","required":true},
+    "overview.genres[].sources[].items[].movement.status": {"type":"string","enum":["new","up","down","same","unknown"],"text":"`new` `up` `down` `same` `unknown`","required":true},
+    "overview.genres[].sources[].items[].rank": {"type":"integer","text":"整数","required":true},
+    "overview.genres[].sources[].items[].subtitle": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "overview.genres[].sources[].items[].title": {"type":"string","text":"文字","required":true},
+    "overview.genres[].sources[].items[].url": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "overview.genres[].sources[].kind": {
+     "type": "string",
+     "enum": ["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"],
+     "text": "`rss` `apple_top` `wikipedia_top` `anilist_anime` `anilist_manga` `hn_top` `narou_ranking`",
+     "required": true
+    },
+    "overview.genres[].sources[].name": {"type":"string","text":"文字","required":true},
+    "overview.genres[].sources[].sourceId": {"type":"string","text":"文字","required":true},
+    "overview.lastCrawledAt": {"type":["string","null"],"text":"ISO 8601 の時刻 (空あり)","required":true}
+   },
+   "empty": ["まだ集めていません。"],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。"},
+   "parts": ["crawl-now","ranking-cross","ranking-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "trends.crawl",
+   "level": "write",
+   "about": "今すぐ集め直す。source を書くと、そのサイトだけ",
+   "route": "POST /api/trend-crawler/refresh",
+   "input": {"source":{"type":"string","required":false,"from":["{sourceId}"]}},
+   "confirm": true,
+   "output": {"result.failed":{"type":"array","text":"並び","required":true},"result.ok":{"type":"integer","text":"整数","required":true}},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "unknown source": "このサイトは、もうありません。",
+    "この Tendentia は巡回しません": "ここでは集めません。集めるのは、Tendentia を動かしている端末です。",
+    "trend crawl already running": "いま集めています。終わるまで待ってください。"
+   },
+   "note": "今は終わるまで答えを待たせる。全部だと 3〜5 分かかる。答えには、新しい順位 (overview) も付く。",
+   "parts": ["crawl-now","ranking-list"]
+  }
+ ],
+ "links": []
+}

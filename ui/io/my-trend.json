@@ -1,0 +1,102 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "my-trend",
+ "title": "自分の傾向",
+ "address": "#my-trend",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"account","why":"だれの傾向かを確かめ、ログインします。"},{"part":"my-tendency","why":"自分がよく開くジャンルと話題を知ります。"}],
+ "parts": ["account","my-tendency","tendency-view"],
+ "reads": [
+  {
+   "op": "session.get",
+   "level": "read",
+   "about": "ログインしている人",
+   "route": "GET /api/session",
+   "input": {},
+   "output": {
+    "loginAvailable": {"type":"boolean","text":"真偽","required":true},
+    "user": {"type":["object","null"],"text":"組 (空あり)","required":true},
+    "user.displayName": {"type":"string","text":"文字","required":false}
+   },
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "ログインを確認できません": "いまはログインを確かめられません。少し待ってください。"
+   },
+   "parts": ["account"]
+  },
+  {
+   "op": "access.get",
+   "level": "read",
+   "about": "この端末と、この人にできる事",
+   "route": "GET /api/trend-crawler/access",
+   "input": {},
+   "output": {"user":{"type":["object","null"],"text":"組 (空あり)","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["my-tendency"]
+  },
+  {
+   "op": "tendency.get",
+   "level": "read",
+   "about": "直近 90 日に開いた話題から見た、自分の傾向",
+   "route": "GET /api/trend-crawler/tendency",
+   "input": {},
+   "output": {
+    "tendency.genres": {"type":"array","text":"並び","required":true},
+    "tendency.genres[].count": {"type":"integer","text":"整数","required":true},
+    "tendency.genres[].genre": {"type":"string","text":"文字","required":true},
+    "tendency.genres[].label": {"type":"string","text":"文字","required":true},
+    "tendency.genres[].share": {"type":"number","text":"数","required":true},
+    "tendency.topics": {"type":"array","text":"並び","required":true},
+    "tendency.topics[].count": {"type":"integer","text":"整数","required":true},
+    "tendency.topics[].title": {"type":"string","text":"文字","required":true},
+    "tendency.total": {"type":"integer","text":"整数","required":true},
+    "tendency.weekly": {"type":"array","text":"並び","required":true},
+    "tendency.weekly[].total": {"type":"integer","text":"整数","required":true},
+    "tendency.weekly[].weekStart": {"type":"string","text":"文字","required":true}
+   },
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。",
+    "ログインすると自分の好みの傾向を見られます": "ログインすると自分の好みの傾向を見られます。"
+   },
+   "parts": ["tendency-view"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "session.logout",
+   "level": "write",
+   "about": "ログアウトする",
+   "route": "POST /api/session/logout",
+   "input": {},
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "ログインすると自分の好みを記録できます": "ログインすると自分の好みを記録できます。",
+    "同じサイトの JSON 要求だけを受け付けます": "Tendentia の画面から行ってください。",
+    "ログアウトしました。Cernere の失効確認はできませんでした": "ログアウトしました。Cernere の側で切れたかは確かめられませんでした。"
+   },
+   "parts": ["account"]
+  }
+ ],
+ "links": ["#interest","/"]
+}

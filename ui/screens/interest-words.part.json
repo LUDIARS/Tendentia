@@ -1,0 +1,32 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "interest-words",
+  "title": "気になる言葉を決める所",
+  "reads": { "access": { "op": "access.get" }, "prefs": { "op": "interest.get" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "気になる言葉",
+      "body": [
+        { "type": "text", "value": "{$reads.prefs.keywords|join|or:まだ決めていません。}" },
+        {
+          "type": "form",
+          "when": { "path": "$reads.access.canPersonalize", "is": true },
+          "fields": [
+            {
+              "name": "words",
+              "label": "気になる言葉",
+              "input": "text",
+              "max": 800,
+              "value": "{$reads.prefs.keywords|join}",
+              "blank": "",
+              "hint": "読点かカンマで区切ります。50 個まで、1 つ 40 文字までです。"
+            }
+          ],
+          "submit": { "label": "保存する", "op": "interest.set-words", "done": "保存しました。" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "trend-treemap",
+  "title": "話題の地図",
+  "reads": { "maps": { "op": "maps.get" }, "map": { "op": "trends.map" } },
+  "body": [
+    { "type": "text", "value": "色はジャンル、広さは興味の度合いです。", "tone": "soft", "when": { "path": "$reads.map.map.tiles", "empty": false } },
+    {
+      "type": "custom",
+      "draw": "trend-treemap",
+      "with": { "tiles": "{$reads.map.map.tiles}", "genres": "{$reads.maps.genres}" },
+      "when": { "path": "$reads.map.map.tiles", "empty": false }
+    }
+  ]
+}

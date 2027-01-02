@@ -1,0 +1,45 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "tendency-view",
+  "title": "開いた話題から見た傾向",
+  "reads": { "mine": { "op": "tendency.get" } },
+  "body": [
+    { "type": "text", "value": "まだ記録がありません。地図から話題を開くと、好みを学んで広さが変わります。", "tone": "soft", "when": { "path": "$reads.mine.tendency.total", "is": 0 } },
+    {
+      "type": "section",
+      "title": "よく見るジャンル",
+      "body": [
+        { "type": "text", "value": "直近 90 日に開いた {$reads.mine.tendency.total|number} 件から出しています。", "tone": "soft" },
+        {
+          "type": "table",
+          "from": "$reads.mine.tendency.genres",
+          "key": "genre",
+          "limit": 8,
+          "columns": [{ "label": "ジャンル", "value": "{label}" }, { "label": "開いた回数", "value": "{count|number}" }, { "label": "割合 (1 が全部)", "value": "{share|number}" }]
+        }
+      ],
+      "when": { "path": "$reads.mine.tendency.genres", "empty": false }
+    },
+    {
+      "type": "section",
+      "title": "週ごとに開いた回数",
+      "body": [
+        { "type": "custom", "draw": "week-bars", "with": { "weeks": "{$reads.mine.tendency.weekly}" } },
+        {
+          "type": "table",
+          "from": "$reads.mine.tendency.weekly",
+          "key": "weekStart",
+          "columns": [{ "label": "週の始まり", "value": "{weekStart}" }, { "label": "回数", "value": "{total|number}" }]
+        }
+      ],
+      "when": { "path": "$reads.mine.tendency.genres", "empty": false }
+    },
+    {
+      "type": "section",
+      "title": "よく開いた話題",
+      "body": [{ "type": "list", "from": "$reads.mine.tendency.topics", "key": "title", "title": "{title}", "badges": [{ "value": "{count|number} 回" }] }],
+      "when": { "path": "$reads.mine.tendency.topics", "empty": false }
+    }
+  ]
+}

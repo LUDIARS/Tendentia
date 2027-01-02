@@ -1,0 +1,33 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "crawl-now",
+  "title": "今すぐ集め直す所と、その様子",
+  "reads": { "access": { "op": "access.get" }, "view": { "op": "trends.ranking" } },
+  "body": [
+    {
+      "type": "text",
+      "value": "{$reads.view.overview.lastCrawledAt|datetime} に集めました。",
+      "tone": "soft",
+      "when": { "path": "$reads.view.overview.lastCrawledAt", "empty": false }
+    },
+    {
+      "type": "text",
+      "value": "まだ集めていません。次の自動の回を待ってください。",
+      "tone": "soft",
+      "when": [{ "path": "$reads.view.busy", "is": false }, { "path": "$reads.view.overview.lastCrawledAt", "empty": true }]
+    },
+    { "type": "text", "value": "いま集めています。", "tone": "accent", "when": { "path": "$reads.view.busy", "is": true } },
+    {
+      "type": "action",
+      "label": "今すぐ集める",
+      "op": "trends.crawl",
+      "when": [{ "path": "$reads.access.canEdit", "is": true }, { "path": "$reads.view.busy", "is": false }],
+      "confirm": "全部のサイトから集め直します。同じサイトへは間を空けるので、3〜5 分かかります。",
+      "done": [
+        { "when": { "path": "$result.result.failed", "empty": false }, "value": "{$result.result.ok} か所から集めました。{$result.result.failed|count} か所は失敗しました。" },
+        "{$result.result.ok} か所から集めました。"
+      ]
+    }
+  ]
+}

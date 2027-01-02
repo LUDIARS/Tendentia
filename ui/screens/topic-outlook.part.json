@@ -1,0 +1,76 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "topic-outlook",
+  "title": "話題 1 つの見込みと値の動き",
+  "own": true,
+  "props": { "key": { "type": "text" } },
+  "reads": { "one": { "op": "outlook.topic", "input": { "key": "{$props.key}" } } },
+  "words": { "direction": { "rising": "これから増えそうです", "peak": "頂点のあたりです", "flat": "横ばいです", "falling": "これから減りそうです" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "{$reads.one.topic.title}",
+      "body": [
+        {
+          "type": "text",
+          "value": "{$reads.one.topic.genreLabel}。{$reads.one.topic.siteCount|number} サイトに出ています。{$reads.one.topic.momentumLabel}。{$reads.one.topic.ageLabel}",
+          "tone": "soft"
+        },
+        {
+          "type": "detail",
+          "rows": [
+            {
+              "label": "明日も残る見込み",
+              "value": [
+                {
+                  "when": { "path": "$reads.one.topic.stay.day1.percent", "empty": false },
+                  "value": "{$reads.one.topic.stay.day1.percent}% ({$reads.one.topic.stay.day1.lowPercent}〜{$reads.one.topic.stay.day1.highPercent}%)。{$reads.one.topic.stay.day1.basis} の話題 {$reads.one.topic.stay.day1.sampleCount|number} 件から"
+                },
+                "出せません"
+              ]
+            },
+            {
+              "label": "3 日後も残る見込み",
+              "value": [
+                {
+                  "when": { "path": "$reads.one.topic.stay.day3.percent", "empty": false },
+                  "value": "{$reads.one.topic.stay.day3.percent}% ({$reads.one.topic.stay.day3.lowPercent}〜{$reads.one.topic.stay.day3.highPercent}%)。{$reads.one.topic.stay.day3.basis} の話題 {$reads.one.topic.stay.day3.sampleCount|number} 件から"
+                },
+                "出せません"
+              ]
+            },
+            {
+              "label": "7 日後も残る見込み",
+              "value": [
+                {
+                  "when": { "path": "$reads.one.topic.stay.day7.percent", "empty": false },
+                  "value": "{$reads.one.topic.stay.day7.percent}% ({$reads.one.topic.stay.day7.lowPercent}〜{$reads.one.topic.stay.day7.highPercent}%)。{$reads.one.topic.stay.day7.basis} の話題 {$reads.one.topic.stay.day7.sampleCount|number} 件から"
+                },
+                "出せません"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "値の動き",
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.one.topic.amounts",
+              "key": "sourceId",
+              "title": "{sourceName}: {last}",
+              "lines": [
+                { "value": "{direction|words:direction}", "when": { "path": "direction", "empty": false } },
+                { "value": "明日は {tomorrow.low}〜{tomorrow.high}", "when": { "path": "tomorrow", "empty": false } }
+              ]
+            }
+          ],
+          "when": { "path": "$reads.one.topic.amounts", "empty": false }
+        }
+      ],
+      "when": { "path": "$reads.one.topic", "empty": false }
+    }
+  ]
+}

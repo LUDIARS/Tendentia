@@ -1,0 +1,66 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "topic-cause",
+  "title": "話題が出てきた訳の手がかり",
+  "own": true,
+  "props": { "key": { "type": "text" } },
+  "reads": { "one": { "op": "outlook.topic", "input": { "key": "{$props.key}" } } },
+  "body": [
+    {
+      "type": "section",
+      "title": "訳の手がかり",
+      "body": [
+        {
+          "type": "section",
+          "title": "証拠からのまとめ (Claude)",
+          "body": [{ "type": "list", "from": "$reads.one.topic.cause.notes", "key": "text", "title": "{text}", "lines": ["証拠の番号 {evidence|join}"] }],
+          "when": { "path": "$reads.one.topic.cause.notes", "empty": false }
+        },
+        { "type": "text", "value": "きっかけの種類は分かりません。", "tone": "soft", "when": { "path": "$reads.one.topic.cause.triggers", "empty": true } },
+        {
+          "type": "list",
+          "from": "$reads.one.topic.cause.triggers",
+          "key": "label",
+          "title": "きっかけの候補: {label}",
+          "lines": ["{siteCount|number} 媒体"],
+          "when": { "path": "$reads.one.topic.cause.triggers", "empty": false }
+        },
+        {
+          "type": "detail",
+          "rows": [
+            {
+              "label": "広がり始め",
+              "value": [
+                { "when": { "path": "$reads.one.topic.cause.startKnown", "is": true }, "value": "{$reads.one.topic.cause.startedAt|datetime} ごろ" },
+                "{$reads.one.topic.cause.startedAt|datetime} より前"
+              ]
+            },
+            { "label": "前に出ていた日", "value": "{$reads.one.topic.cause.seenBefore}", "when": { "path": "$reads.one.topic.cause.seenBefore", "empty": false } },
+            { "label": "一緒に出ている話題", "value": "{$reads.one.topic.cause.related|join}", "when": { "path": "$reads.one.topic.cause.related", "empty": false } }
+          ]
+        },
+        {
+          "type": "fold",
+          "title": "証拠 {$reads.one.topic.cause.evidence|count} 件",
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.one.topic.cause.evidence",
+              "key": "number",
+              "title": "{number}. {text}",
+              "lines": ["{siteName}。{at|datetime}", { "value": "Grok が見つけました。ページは確かめてあります。", "tone": "soft", "when": { "path": "fromGrok", "is": true } }]
+            }
+          ]
+        }
+      ],
+      "when": { "path": "$reads.one.topic.cause", "empty": false }
+    },
+    {
+      "type": "text",
+      "value": "訳の手がかりはありません。広がりが小さいか、証拠が足りません。",
+      "tone": "soft",
+      "when": [{ "path": "$reads.one.topic", "empty": false }, { "path": "$reads.one.topic.cause", "empty": true }]
+    }
+  ]
+}

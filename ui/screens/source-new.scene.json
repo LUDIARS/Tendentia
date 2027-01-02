@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "source-new",
+  "title": "サイトを足す",
+  "needs": [{ "part": "source-new-form", "why": "見たい分野のサイトを足します。" }],
+  "body": [{ "type": "link", "label": "集めるサイト", "go": "sources" }, { "type": "part", "part": "source-new-form", "on": { "made": { "go": "sources" } } }]
+}

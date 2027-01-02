@@ -1,0 +1,132 @@
+{
+  "outlook.list": {
+    "level": "read",
+    "about": "話題ごとの、これから残る見込み。広がりの大きい順",
+    "route": "GET /api/trend-crawler/outlook",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "output": {
+      "ready": "flag",
+      "day": "text?",
+      "stayShortage": "text?",
+      "topics": [
+        {
+          "key": "text",
+          "title": "text",
+          "genreLabel": "text",
+          "siteCount": "integer",
+          "momentumLabel": "text",
+          "ageLabel": "text",
+          "stay": {
+            "day1": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" },
+            "day3": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" },
+            "day7": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" }
+          }
+        }
+      ]
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます"],
+    "note": "割合は、画面で計算しないように 0〜100 の整数で返す。"
+  },
+  "outlook.topic": {
+    "level": "read",
+    "about": "話題 1 つの見込みと、値の動き、訳の手がかり、届く人",
+    "route": "GET /api/trend-crawler/outlook/topics/{key}",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "input": { "key": "text" },
+    "output": {
+      "topic": {
+        "?": true,
+        "key": "text",
+        "title": "text",
+        "genreLabel": "text",
+        "siteCount": "integer",
+        "momentumLabel": "text",
+        "ageLabel": "text",
+        "stay": {
+          "day1": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" },
+          "day3": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" },
+          "day7": { "?": true, "percent": "integer", "lowPercent": "integer", "highPercent": "integer", "sampleCount": "integer", "basis": "text" }
+        },
+        "amounts": [
+          {
+            "sourceId": "text",
+            "sourceName": "text",
+            "last": "text",
+            "direction": "=rising|peak|flat|falling?",
+            "tomorrow": { "?": true, "low": "text", "high": "text" }
+          }
+        ],
+        "reach": { "?": true, "hobbyLabel": "text", "people": "text", "low": "text", "high": "text", "confidence": "=high|middle|low" },
+        "x": {
+          "?": true,
+          "counts": { "?": true, "lastDay": "integer", "dayBefore": "integer" },
+          "speaking": { "?": true, "low": "text", "high": "text" },
+          "speakingShortage": "text?",
+          "sampledPeople": "integer",
+          "ageShortage": "text?",
+          "ages": [
+            {
+              "band": "=teens|twenties|thirties|forties|fifties|sixties|seventies",
+              "percent": "integer",
+              "lowPercent": "integer",
+              "highPercent": "integer",
+              "lift": { "value": "number", "low": "number", "high": "number" }
+            }
+          ],
+          "groups": [{ "label": "text", "lift": { "value": "number", "low": "number", "high": "number" } }]
+        },
+        "population": [{ "number": "integer", "text": "text" }],
+        "cause": {
+          "?": true,
+          "notes": [{ "text": "text", "evidence": ["integer"] }],
+          "triggers": [{ "label": "text", "siteCount": "integer" }],
+          "startedAt": "iso",
+          "startKnown": "flag",
+          "seenBefore": "text?",
+          "related": ["text"],
+          "evidence": [{ "number": "integer", "text": "text", "siteName": "text", "at": "iso", "fromGrok": "flag" }]
+        }
+      }
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます", "not found"],
+    "note": "人数と値は、推定の幅より細かく見せないように、サービスの側で丸めた文で返す。"
+  },
+  "outlook.scores": {
+    "level": "read",
+    "about": "これまでの見込みの当たり方",
+    "route": "GET /api/trend-crawler/outlook/scores",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "output": {
+      "ahead": {
+        "stay": [{ "days": "=1|3|7", "count": "integer", "miss": "number", "unchangedMiss": "number", "overallMiss": "number", "useful": "flag" }],
+        "amount": [{ "days": "=1|3|7", "count": "integer", "inRangePercent": "integer", "miss": "number", "unchangedMiss": "number", "useful": "flag" }]
+      },
+      "replay": {
+        "stay": [{ "days": "=1|3|7", "count": "integer", "miss": "number", "unchangedMiss": "number", "overallMiss": "number", "useful": "flag" }],
+        "amount": [{ "days": "=1|3|7", "count": "integer", "inRangePercent": "integer", "miss": "number", "unchangedMiss": "number", "useful": "flag" }]
+      }
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます"]
+  },
+  "audience.get": {
+    "level": "read",
+    "about": "公の統計から見積もった、年代と、分野ごとの人の数",
+    "route": "GET /api/trend-crawler/audience",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "output": {
+      "usual": [{ "band": "=teens|twenties|thirties|forties|fifties|sixties|seventies", "percent": "integer", "lowPercent": "integer", "highPercent": "integer" }],
+      "hobbies": [
+        {
+          "hobby": "=game|manga|reading|music",
+          "people": "text",
+          "low": "text",
+          "high": "text",
+          "confidence": "=high|middle|low",
+          "ages": [{ "band": "=teens|twenties|thirties|forties|fifties|sixties|seventies", "people": "text", "percent": "integer" }]
+        }
+      ],
+      "publications": [{ "name": "text", "edition": "text" }]
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます"]
+  }
+}

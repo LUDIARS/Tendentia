@@ -1,0 +1,43 @@
+{
+  "screens": [
+    { "title": "枠と、今すぐ集めるボタン", "route": "/", "file": "native/src/screens/page.cpp", "scenes": ["map", "ranking", "my-trend"], "note": "最後に見ていた表示を覚える動きは、道 (#) に代わる。" },
+    {
+      "title": "マップ",
+      "route": "/screen/map",
+      "file": "native/src/screens/map_screen.cpp",
+      "scenes": ["map", "interest"],
+      "note": "地図は部品で描き、同じ話題を字の一覧でも出す。ジャンルの興味と気になる言葉は、別のシーンに分けた。話題を開いた記録は、地図の部品だけが送る。"
+    },
+    {
+      "title": "リスト",
+      "route": "/screen/list",
+      "file": "native/src/screens/list_screen.cpp",
+      "scenes": ["ranking"],
+      "note": "11 位より下は折りたたみの中に全部出す。24 時間より新しい行に付く印は、はじめて見た時刻で読む。"
+    },
+    { "title": "自分の傾向", "route": "/screen/tendency", "file": "native/src/screens/tendency_screen.cpp", "scenes": ["my-trend"], "note": "割合 (%) は、0〜1 のまま出す。" },
+    { "title": "ログインとログアウトのボタン", "route": "/screen/account", "file": "native/src/screens/page.cpp", "scenes": ["my-trend"], "note": "ログインは別の窓で行うので、今の画面へのリンクにした。" },
+    {
+      "title": "見通し",
+      "route": "/screen/outlook",
+      "file": "native/src/screens/outlook_screen.cpp",
+      "scenes": ["outlook", "outlook-topic", "outlook-scores", "audience", "research", "x-settings"],
+      "note": "1 枚に縦に並んでいた物を 6 つに分けた。話題ごとの訳と人は、話題を選んでから読む。"
+    },
+    {
+      "title": "巡回するソースの設定",
+      "route": "/screen/settings",
+      "file": "native/src/screens/settings_screen.cpp",
+      "scenes": ["sources", "source", "source-new"],
+      "note": "全部をまとめて保存する形を、1 つずつ直す形に替えた。見るだけの人にも、集め方と一覧は読める (今の JSON の口がそう返すため)。"
+    },
+    { "title": "ログインの窓", "route": "/ の「Cernere でログイン」", "file": "web/login.js", "without": "ログインの画面。ブラウザの中で鍵の交換をするので、今の画面に残す。" },
+    {
+      "title": "Node 版の画面",
+      "route": "/ (Node 版)",
+      "file": "web/src/main.ts",
+      "scenes": ["map", "interest", "ranking", "my-trend", "sources", "source", "source-new"],
+      "note": "C++ の画面と項目を 1 つずつ比べた。落ちている物は無い。「見通し」は C++ 版にだけある。"
+    }
+  ]
+}

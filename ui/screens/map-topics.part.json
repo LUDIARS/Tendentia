@@ -1,0 +1,44 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "map-topics",
+  "title": "地図と同じ話題の一覧",
+  "reads": { "maps": { "op": "maps.get" }, "map": { "op": "trends.map" } },
+  "body": [
+    {
+      "type": "text",
+      "value": "まだ話題がありません。次の自動の回を待ってください。",
+      "tone": "soft",
+      "when": [{ "path": "$reads.maps.maps", "empty": false }, { "path": "$reads.map.map.tiles", "empty": true }]
+    },
+    {
+      "type": "list",
+      "from": "$reads.maps.genres",
+      "key": "genre",
+      "title": "{label}",
+      "when": { "path": "$reads.map.map.tiles", "empty": false },
+      "where": { "path": "chosen", "is": true },
+      "empty": "出すジャンルが選ばれていません。「出すジャンルを選ぶ」で選んでください。",
+      "lines": ["話題 {count|number} 件"],
+      "body": [
+        {
+          "type": "fold",
+          "title": "{label} の話題を見る",
+          "body": [
+            {
+              "type": "list",
+              "from": "$reads.map.map.tiles",
+              "key": "key",
+              "title": "{title}",
+              "where": { "path": "genre", "is": "{$up.genre}" },
+              "limit": 1000,
+              "empty": "このジャンルの話題はありません。",
+              "lines": ["{sourceName} の {rank} 位。興味の度合い {interest|number} (1 が最高)"],
+              "body": [{ "type": "link", "label": "元のページを開く", "to": "{url}", "when": { "path": "url", "empty": false } }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

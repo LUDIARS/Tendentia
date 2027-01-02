@@ -1,0 +1,50 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "audience-view",
+  "title": "年代と、分野ごとの人の数",
+  "own": true,
+  "reads": { "all": { "op": "audience.get" } },
+  "words": {
+    "band": { "teens": "10代 (13 歳から)", "twenties": "20代", "thirties": "30代", "forties": "40代", "fifties": "50代", "sixties": "60代", "seventies": "70代" },
+    "conf": { "high": "高い", "middle": "中くらい", "low": "低い" },
+    "hobby": { "game": "ゲームをする人", "manga": "マンガを読む人", "reading": "趣味で本を読む人", "music": "音楽を聴く人" }
+  },
+  "body": [
+    { "type": "text", "value": "公の統計だけから出した、分野ごとの見積もりです。13〜79 歳だけを数えています。話題ごとの差は、X の標本を取った話題にだけ出ます。", "tone": "soft" },
+    {
+      "type": "section",
+      "title": "X を使う人の年代",
+      "body": [
+        {
+          "type": "table",
+          "from": "$reads.all.usual",
+          "key": "band",
+          "columns": [{ "label": "年代", "value": "{band|words:band}" }, { "label": "割合", "value": "{percent}% ({lowPercent}〜{highPercent}%)" }]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.all.hobbies",
+      "key": "hobby",
+      "title": "{hobby|words:hobby}で、X も使う人",
+      "lines": ["約 {people} ({low}〜{high})。確かさは{confidence|words:conf}です。"],
+      "body": [
+        {
+          "type": "fold",
+          "title": "年代ごとに見る",
+          "body": [
+            {
+              "type": "table",
+              "from": "ages",
+              "key": "band",
+              "columns": [{ "label": "年代", "value": "{band|words:band}" }, { "label": "人数", "value": "{people}" }, { "label": "割合", "value": "{percent}%" }]
+            }
+          ]
+        }
+      ]
+    },
+    { "type": "fold", "title": "元にした統計", "body": [{ "type": "list", "from": "$reads.all.publications", "key": "name", "title": "{name}", "lines": ["{edition}"] }] }
+  ]
+}

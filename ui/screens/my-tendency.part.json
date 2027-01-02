@@ -1,0 +1,11 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "my-tendency",
+  "title": "自分の傾向を出すかどうか",
+  "reads": { "access": { "op": "access.get" } },
+  "body": [
+    { "type": "text", "value": "ログインすると、開いた話題から自分の傾向が分かります。", "tone": "soft", "when": { "path": "$reads.access.user", "empty": true } },
+    { "type": "part", "part": "tendency-view", "when": { "path": "$reads.access.user", "empty": false } }
+  ]
+}

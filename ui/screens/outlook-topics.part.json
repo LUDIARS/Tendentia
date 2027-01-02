@@ -1,0 +1,46 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "outlook-topics",
+  "title": "話題ごとの残る見込み",
+  "own": true,
+  "emits": { "open": ["key"] },
+  "reads": { "view": { "op": "outlook.list" } },
+  "body": [
+    { "type": "text", "value": "見込みはまだありません。朝 7 時より後に集め終わると作ります。", "tone": "soft", "when": { "path": "$reads.view.ready", "is": false } },
+    { "type": "text", "value": "{$reads.view.day} の朝の時点です。過去に似た話題がどれだけ残ったかを数えました。かっこの中は 90% の範囲です。", "tone": "soft", "when": { "path": "$reads.view.ready", "is": true } },
+    { "type": "text", "value": "残る見込みはまだ出せません: {$reads.view.stayShortage}", "tone": "warn", "when": { "path": "$reads.view.stayShortage", "empty": false } },
+    {
+      "type": "list",
+      "from": "$reads.view.topics",
+      "key": "key",
+      "title": "{title}",
+      "when": { "path": "$reads.view.ready", "is": true },
+      "limit": 1000,
+      "empty": "話題はありません。",
+      "badges": [{ "value": "{genreLabel}" }, { "value": "{momentumLabel}", "tone": "soft" }],
+      "lines": [
+        "{siteCount|number} サイトに出ています。{ageLabel}",
+        {
+          "value": [
+            { "when": { "path": "stay.day1.percent", "empty": false }, "value": "明日も残る見込み {stay.day1.percent}% ({stay.day1.lowPercent}〜{stay.day1.highPercent}%)" },
+            "明日の見込みは出せません"
+          ]
+        },
+        {
+          "value": [
+            { "when": { "path": "stay.day3.percent", "empty": false }, "value": "3 日後も残る見込み {stay.day3.percent}% ({stay.day3.lowPercent}〜{stay.day3.highPercent}%)" },
+            "3 日後の見込みは出せません"
+          ]
+        },
+        {
+          "value": [
+            { "when": { "path": "stay.day7.percent", "empty": false }, "value": "7 日後も残る見込み {stay.day7.percent}% ({stay.day7.lowPercent}〜{stay.day7.highPercent}%)" },
+            "7 日後の見込みは出せません"
+          ]
+        }
+      ],
+      "body": [{ "type": "link", "label": "訳と、届く人を見る", "emit": { "event": "open", "with": { "key": "{key}" } } }]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "account",
+  "title": "ログインしている人",
+  "reads": { "session": { "op": "session.get" } },
+  "body": [
+    { "type": "text", "value": "ここでは、ログインは使えません。", "tone": "soft", "when": { "path": "$reads.session.loginAvailable", "is": false } },
+    {
+      "type": "link",
+      "label": "今の画面でログインする",
+      "screen": "/",
+      "when": [{ "path": "$reads.session.loginAvailable", "is": true }, { "path": "$reads.session.user", "empty": true }]
+    },
+    {
+      "type": "section",
+      "body": [
+        { "type": "text", "value": "{$reads.session.user.displayName|or:名前なし} さんでログインしています。" },
+        { "type": "action", "label": "ログアウトする", "op": "session.logout", "done": "ログアウトしました。" }
+      ],
+      "when": { "path": "$reads.session.user", "empty": false }
+    }
+  ]
+}

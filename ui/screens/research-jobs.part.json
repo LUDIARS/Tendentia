@@ -1,0 +1,63 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "research-jobs",
+  "title": "Grok と Claude に頼む仕事",
+  "own": true,
+  "reads": { "all": { "op": "research.get" } },
+  "body": [
+    { "type": "text", "value": "Grok の仕事は止まっています: {$reads.all.grokProblem}", "tone": "warn", "when": { "path": "$reads.all.grokProblem", "empty": false } },
+    { "type": "text", "value": "Grok が続けて失敗したので、今日はもう頼みません。", "tone": "warn", "when": { "path": "$reads.all.grokStopped", "is": true } },
+    { "type": "text", "value": "Claude が続けて失敗したので、今日はもう頼みません。", "tone": "warn", "when": { "path": "$reads.all.writerStopped", "is": true } },
+    {
+      "type": "list",
+      "from": "$reads.all.jobs",
+      "key": "job",
+      "title": "{label}",
+      "badges": [
+        { "value": "動いています", "tone": "good", "when": { "path": "enabled", "is": true } },
+        { "value": "切っています", "tone": "soft", "when": { "path": "enabled", "is": false } }
+      ],
+      "lines": [{ "value": "1 日 {dailyCap} 件まで", "when": { "path": "scheduled", "is": false } }],
+      "body": [
+        {
+          "type": "fold",
+          "title": "変える",
+          "body": [
+            {
+              "type": "form",
+              "fields": [
+                { "name": "enabled", "label": "この仕事を頼む", "input": "checkbox", "value": "{enabled}", "blank": false },
+                { "name": "dailyCap", "label": "1 日の上限 (件)", "input": "number", "value": "{dailyCap}", "hint": "1〜50", "when": { "path": "scheduled", "is": false } }
+              ],
+              "submit": {
+                "label": "保存する",
+                "op": "research.set-job",
+                "input": { "job": "{job}" },
+                "confirm": "「{label}」の設定を変えます。入れると、契約している AI の枠を使って自動で動きます。",
+                "done": "保存しました。"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "最近の結果",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.all.recent",
+          "key": "id",
+          "title": "{finishedOn} {label}",
+          "empty": "まだ動いていません。",
+          "lines": [
+            { "value": "使えた物 {kept|number} 件、捨てた物 {dropped|number} 件", "when": { "path": "ok", "is": true } },
+            { "value": "失敗しました: {reason}", "tone": "warn", "when": { "path": "ok", "is": false } }
+          ]
+        }
+      ]
+    }
+  ]
+}

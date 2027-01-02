@@ -1,0 +1,70 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "tendentia",
+ "contract": "td-front/1",
+ "operations": {
+  "access.get": {"level":"read","about":"この端末と、この人にできる事","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "crawler.get": {"level":"read","about":"集める間隔と、集めるサイトの一覧","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "crawler.save": {
+   "level": "write",
+   "about": "集め方とサイトの一覧を、まとめて置き換える",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"defaultsVersion":{"type":"integer"},"enabled":{"type":"boolean"},"intervalHours":{"type":"integer"},"itemsPerSource":{"type":"integer"},"retentionDays":{"type":"integer"},"sources":{}},
+    "required": ["enabled","intervalHours","itemsPerSource","retentionDays","sources"]
+   }
+  },
+  "interest.get": {"level":"read","about":"ジャンルごとの興味と、気になる言葉","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "session.get": {"level":"read","about":"ログインしている人","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "session.logout": {"level":"write","about":"ログアウトする","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "tendency.get": {"level":"read","about":"直近 90 日に開いた話題から見た、自分の傾向","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "trends.crawl": {"level":"write","about":"今すぐ集め直す。source を書くと、そのサイトだけ","input":{"type":"object","additionalProperties":false,"properties":{"source":{"type":"string"}}}},
+  "trends.map": {"level":"read","about":"話題を、興味の度合いの大きい順に","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "trends.open": {
+   "level": "write",
+   "about": "話題を開いた事を記録する",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "key": {"type":"string","maxLength":200},
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     },
+     "sourceId": {"type":"string","maxLength":80},
+     "title": {"type":"string","maxLength":1000}
+    },
+    "required": ["key","genre","sourceId"]
+   }
+  },
+  "trends.ranking": {"level":"read","about":"ジャンルごと、サイトごとの順位","input":{"type":"object","additionalProperties":false,"properties":{}}}
+ }
+}

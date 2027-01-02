@@ -1,0 +1,255 @@
+{
+ "format": "ludiars-ui/1",
+ "kind": "operations",
+ "name": "tendentia",
+ "contract": "td-front/1",
+ "operations": {
+  "audience.get": {"level":"read","about":"公の統計から見積もった、年代と、分野ごとの人の数","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "interest.set-genre": {
+   "level": "write",
+   "about": "ジャンル 1 つの興味を変える",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     },
+     "weight": {"type":"string","enum":["0","0.5","1","2","3"]}
+    },
+    "required": ["genre","weight"]
+   }
+  },
+  "interest.set-words": {"level":"write","about":"気になる言葉を置き換える","input":{"type":"object","additionalProperties":false,"properties":{"words":{"type":"string","maxLength":800}},"required":["words"]}},
+  "maps.add": {"level":"write","about":"マップを足す。5 つまで","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "maps.choose": {
+   "level": "write",
+   "about": "開いているマップに、ジャンルを出すか隠す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     },
+     "chosen": {"type":"boolean"}
+    },
+    "required": ["genre","chosen"]
+   }
+  },
+  "maps.choose-all": {"level":"write","about":"開いているマップに、ジャンルを全部出すか、全部隠す","input":{"type":"object","additionalProperties":false,"properties":{"chosen":{"type":"boolean"}},"required":["chosen"]}},
+  "maps.choose-only": {
+   "level": "write",
+   "about": "開いているマップに、そのジャンルだけを出す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     }
+    },
+    "required": ["genre"]
+   }
+  },
+  "maps.get": {"level":"read","about":"名前を付けて残したマップと、開いているマップで出すジャンル","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "maps.open": {"level":"write","about":"ほかのマップを開く","input":{"type":"object","additionalProperties":false,"properties":{"number":{"type":"integer"}},"required":["number"]}},
+  "maps.remove": {"level":"write","about":"マップを消す。最後の 1 つは消せない","input":{"type":"object","additionalProperties":false,"properties":{"number":{"type":"integer"}},"required":["number"]}},
+  "maps.rename": {"level":"write","about":"開いているマップの名前を変える","input":{"type":"object","additionalProperties":false,"properties":{"name":{"type":"string","maxLength":20}},"required":["name"]}},
+  "outlook.list": {"level":"read","about":"話題ごとの、これから残る見込み。広がりの大きい順","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "outlook.scores": {"level":"read","about":"これまでの見込みの当たり方","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "outlook.topic": {"level":"read","about":"話題 1 つの見込みと、値の動き、訳の手がかり、届く人","input":{"type":"object","additionalProperties":false,"properties":{"key":{"type":"string"}},"required":["key"]}},
+  "research.get": {"level":"read","about":"Grok と Claude に頼む仕事の入切と、最近の結果","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "research.set-job": {
+   "level": "human",
+   "about": "仕事 1 つを入れるか切り、1 日の上限を決める",
+   "input": {"type":"object","additionalProperties":false,"properties":{"job":{"type":"string"},"enabled":{"type":"boolean"},"dailyCap":{"type":"integer"}},"required":["job","enabled"]}
+  },
+  "sources.add": {
+   "level": "write",
+   "about": "集めるサイトを 1 つ足す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type":"string","maxLength":80},
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     },
+     "kind": {"type":"string","enum":["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"]},
+     "url": {"type":"string"},
+     "enabled": {"type":"boolean"}
+    },
+    "required": ["name","genre","kind","url","enabled"]
+   }
+  },
+  "sources.remove": {"level":"human","about":"集めるサイトを 1 つ消す","input":{"type":"object","additionalProperties":false,"properties":{"id":{"type":"string"}},"required":["id"]}},
+  "sources.save": {
+   "level": "write",
+   "about": "集めるサイト 1 つを直す",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type":"string"},
+     "name": {"type":"string","maxLength":80},
+     "genre": {
+      "type": "string",
+      "enum": [
+       "general",
+       "youth",
+       "news",
+       "stock",
+       "tech",
+       "ai",
+       "gadget",
+       "game",
+       "anime",
+       "manga",
+       "novel",
+       "book",
+       "music",
+       "celebrity",
+       "entertainment",
+       "fashion",
+       "drink",
+       "packaged_food",
+       "food",
+       "restaurant",
+       "meme",
+       "app",
+       "life",
+       "global"
+      ]
+     },
+     "kind": {"type":"string","enum":["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"]},
+     "url": {"type":"string"},
+     "enabled": {"type":"boolean"}
+    },
+    "required": ["id","name","genre","kind","url","enabled"]
+   }
+  },
+  "x.get": {"level":"read","about":"X から取る量と、月の上限額と、今月使った額","input":{"type":"object","additionalProperties":false,"properties":{}}},
+  "x.save": {
+   "level": "human",
+   "about": "X から取る量と、月の上限額を決める",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "enabled": {"type":"boolean"},
+     "monthlyCapDollars": {"type":["integer","null"]},
+     "topicsPerDay": {"type":"integer"},
+     "postsPerTopic": {"type":"integer"},
+     "usualPerWeek": {"type":"integer"},
+     "countedTopics": {"type":"integer"}
+    },
+    "required": ["enabled","monthlyCapDollars","topicsPerDay","postsPerTopic","usualPerWeek","countedTopics"]
+   }
+  }
+ }
+}

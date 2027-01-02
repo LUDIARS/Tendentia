@@ -1,0 +1,42 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "x-form",
+  "title": "X から取る量と、月の上限額",
+  "own": true,
+  "reads": { "x": { "op": "x.get" } },
+  "body": [
+    { "type": "text", "value": "{$reads.x.problem}", "tone": "warn", "when": { "path": "$reads.x.problem", "empty": false } },
+    { "type": "text", "value": "月の上限額まで残りが少ないので、取るのを止めています。", "tone": "warn", "when": { "path": "$reads.x.overCap", "is": true } },
+    { "type": "text", "value": "続けて失敗したので、今日はもう取りません: {$reads.x.stoppedBy}", "tone": "warn", "when": { "path": "$reads.x.stoppedBy", "empty": false } },
+    {
+      "type": "grid",
+      "columns": 3,
+      "body": [
+        { "type": "stat", "label": "今月使った額 (ドル)", "value": "{$reads.x.spentDollars}" },
+        { "type": "stat", "label": "この量で 30 日取った時の額 (ドル)", "value": "{$reads.x.monthlyDollars}" },
+        { "type": "stat", "label": "ふだんの標本 (人)", "value": "{$reads.x.usualPeople|number}" }
+      ]
+    },
+    { "type": "text", "value": "投稿の本文とアカウント名は残しません。", "tone": "soft" },
+    {
+      "type": "form",
+      "when": { "path": "$reads.x.topicsPerDay", "empty": false },
+      "title": "取る量を決める",
+      "fields": [
+        { "name": "enabled", "label": "X から件数と標本を取る (お金がかかります)", "input": "checkbox", "value": "{$reads.x.enabled}", "blank": false },
+        { "name": "monthlyCapDollars", "label": "月の上限額 (ドル)", "input": "number", "value": "{$reads.x.monthlyCapDollars}", "blank": null, "hint": "1〜1000。取るには、必ず入れます。" },
+        { "name": "topicsPerDay", "label": "標本を取る話題 (1 日)", "input": "number", "required": true, "value": "{$reads.x.topicsPerDay}", "hint": "0〜20" },
+        { "name": "postsPerTopic", "label": "1 話題の標本 (件)", "input": "number", "required": true, "value": "{$reads.x.postsPerTopic}", "hint": "40〜400" },
+        { "name": "usualPerWeek", "label": "ふだんの標本 (週の件数)", "input": "number", "required": true, "value": "{$reads.x.usualPerWeek}", "hint": "0〜2000" },
+        { "name": "countedTopics", "label": "件数を見る話題 (1 日)", "input": "number", "required": true, "value": "{$reads.x.countedTopics}", "hint": "0〜200" }
+      ],
+      "submit": {
+        "label": "保存する",
+        "op": "x.save",
+        "confirm": "X から取る量を変えます。入れると、契約している人に課金されます。\n月の上限: {$input.monthlyCapDollars|or:なし} ドル\n標本を取る話題: 1 日 {$input.topicsPerDay}\n1 話題の標本: {$input.postsPerTopic} 件",
+        "done": "保存しました。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "research",
+ "title": "AI に頼む仕事",
+ "address": "#research",
+ "menu": false,
+ "own": true,
+ "state": {},
+ "needs": [{"part":"research-jobs","why":"AI の枠を使いすぎないように、仕事を入れるか切ります。"}],
+ "parts": ["research-jobs"],
+ "reads": [
+  {
+   "op": "research.get",
+   "level": "read",
+   "about": "Grok と Claude に頼む仕事の入切と、最近の結果",
+   "route": "GET /api/trend-crawler/research",
+   "planned": {"route":"GET /api/trend-crawler/research","why":"今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。"},
+   "input": {},
+   "output": {
+    "grokProblem": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "grokStopped": {"type":"boolean","text":"真偽","required":true},
+    "jobs[].dailyCap": {"type":"integer","text":"整数","required":true},
+    "jobs[].enabled": {"type":"boolean","text":"真偽","required":true},
+    "jobs[].job": {"type":"string","text":"文字","required":true},
+    "jobs[].label": {"type":"string","text":"文字","required":true},
+    "jobs[].scheduled": {"type":"boolean","text":"真偽","required":true},
+    "recent[].dropped": {"type":"integer","text":"整数","required":true},
+    "recent[].finishedOn": {"type":"string","text":"文字","required":true},
+    "recent[].id": {"type":"string","text":"文字","required":true},
+    "recent[].kept": {"type":"integer","text":"整数","required":true},
+    "recent[].label": {"type":"string","text":"文字","required":true},
+    "recent[].ok": {"type":"boolean","text":"真偽","required":true},
+    "recent[].reason": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "writerStopped": {"type":"boolean","text":"真偽","required":true}
+   },
+   "empty": ["まだ動いていません。"],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。","見通しは、本社の Tendentia を動かす端末だけで見られます":"見通しは、Tendentia を動かしている端末だけで見られます。"},
+   "parts": ["research-jobs"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "research.set-job",
+   "level": "human",
+   "about": "仕事 1 つを入れるか切り、1 日の上限を決める",
+   "route": "PUT /api/trend-crawler/research/jobs/{job}",
+   "planned": {"route":"PUT /api/trend-crawler/research/jobs/{job}","why":"今の口 (`PUT /screen/outlook/research`) は全部をまとめて受け、答えは HTML でだけ返す。"},
+   "input": {
+    "enabled": {"type":"boolean","required":true,"from":["入力欄「この仕事を頼む」"]},
+    "dailyCap": {"type":"integer","required":false,"from":["入力欄「1 日の上限 (件)」"]},
+    "job": {"type":"string","required":true,"from":["{job}"]}
+   },
+   "confirm": true,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "見通しは、本社の Tendentia を動かす端末だけで見られます": "見通しは、Tendentia を動かしている端末だけで見られます。",
+    "1 日の上限は 1〜50 の整数で入力してください": "1 日の上限は 1〜50 の整数で入力してください。"
+   },
+   "note": "入れた仕事は、契約している AI の枠を使って自動で動く。",
+   "parts": ["research-jobs"]
+  }
+ ],
+ "links": ["#audience","#outlook","#outlook-scores","#research","#x-settings"]
+}

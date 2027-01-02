@@ -1,0 +1,42 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "audience",
+ "title": "年代と人の数",
+ "address": "#audience",
+ "menu": false,
+ "own": true,
+ "state": {},
+ "needs": [{"part":"audience-view","why":"分野ごとに、届きうる人の数の目安を知ります。"}],
+ "parts": ["audience-view"],
+ "reads": [
+  {
+   "op": "audience.get",
+   "level": "read",
+   "about": "公の統計から見積もった、年代と、分野ごとの人の数",
+   "route": "GET /api/trend-crawler/audience",
+   "planned": {"route":"GET /api/trend-crawler/audience","why":"今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。"},
+   "input": {},
+   "output": {
+    "hobbies[].ages[].band": {"type":"string","enum":["teens","twenties","thirties","forties","fifties","sixties","seventies"],"text":"`teens` `twenties` `thirties` `forties` `fifties` `sixties` `seventies`","required":true},
+    "hobbies[].ages[].people": {"type":"string","text":"文字","required":true},
+    "hobbies[].ages[].percent": {"type":"integer","text":"整数","required":true},
+    "hobbies[].confidence": {"type":"string","enum":["high","middle","low"],"text":"`high` `middle` `low`","required":true},
+    "hobbies[].high": {"type":"string","text":"文字","required":true},
+    "hobbies[].hobby": {"type":"string","enum":["game","manga","reading","music"],"text":"`game` `manga` `reading` `music`","required":true},
+    "hobbies[].low": {"type":"string","text":"文字","required":true},
+    "hobbies[].people": {"type":"string","text":"文字","required":true},
+    "publications[].edition": {"type":"string","text":"文字","required":true},
+    "publications[].name": {"type":"string","text":"文字","required":true},
+    "usual[].band": {"type":"string","enum":["teens","twenties","thirties","forties","fifties","sixties","seventies"],"text":"`teens` `twenties` `thirties` `forties` `fifties` `sixties` `seventies`","required":true},
+    "usual[].highPercent": {"type":"integer","text":"整数","required":true},
+    "usual[].lowPercent": {"type":"integer","text":"整数","required":true},
+    "usual[].percent": {"type":"integer","text":"整数","required":true}
+   },
+   "empty": [],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。","見通しは、本社の Tendentia を動かす端末だけで見られます":"見通しは、Tendentia を動かしている端末だけで見られます。"},
+   "parts": ["audience-view"]
+  }
+ ],
+ "acts": [],
+ "links": ["#audience","#outlook","#outlook-scores","#research","#x-settings"]
+}

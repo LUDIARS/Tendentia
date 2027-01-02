@@ -1,0 +1,8 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "my-trend",
+  "title": "自分の傾向",
+  "needs": [{ "part": "account", "why": "だれの傾向かを確かめ、ログインします。" }, { "part": "my-tendency", "why": "自分がよく開くジャンルと話題を知ります。" }],
+  "body": [{ "type": "part", "part": "account" }, { "type": "part", "part": "my-tendency" }, { "type": "link", "label": "興味を決める", "go": "interest" }]
+}
