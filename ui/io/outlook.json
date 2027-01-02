@@ -1,0 +1,48 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "outlook",
+ "title": "見通し",
+ "about": "話題がこれから残るかどうかの見込みです。Tendentia を動かしている端末だけで見られます。",
+ "address": "#outlook",
+ "menu": true,
+ "own": true,
+ "state": {},
+ "needs": [{"part":"outlook-topics","why":"どの話題が残りそうかを、広がりの大きい順に見ます。"}],
+ "parts": ["outlook-topics"],
+ "reads": [
+  {
+   "op": "outlook.list",
+   "level": "read",
+   "about": "話題ごとの、これから残る見込み。広がりの大きい順",
+   "route": "GET /api/trend-crawler/outlook",
+   "planned": {"route":"GET /api/trend-crawler/outlook","why":"今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。"},
+   "input": {},
+   "output": {
+    "day": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "ready": {"type":"boolean","text":"真偽","required":true},
+    "stayShortage": {"type":["string","null"],"text":"文字 (空あり)","required":true},
+    "topics[].ageLabel": {"type":"string","text":"文字","required":true},
+    "topics[].genreLabel": {"type":"string","text":"文字","required":true},
+    "topics[].key": {"type":"string","text":"文字","required":true},
+    "topics[].momentumLabel": {"type":"string","text":"文字","required":true},
+    "topics[].siteCount": {"type":"integer","text":"整数","required":true},
+    "topics[].stay.day1.highPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day1.lowPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day1.percent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day3.highPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day3.lowPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day3.percent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day7.highPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day7.lowPercent": {"type":"integer","text":"整数","required":false},
+    "topics[].stay.day7.percent": {"type":"integer","text":"整数","required":false},
+    "topics[].title": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["話題はありません。"],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。","見通しは、本社の Tendentia を動かす端末だけで見られます":"見通しは、Tendentia を動かしている端末だけで見られます。"},
+   "note": "割合は、画面で計算しないように 0〜100 の整数で返す。",
+   "parts": ["outlook-topics"]
+  }
+ ],
+ "acts": [],
+ "links": ["#audience","#outlook","#outlook-scores","#outlook-topic","#research","#x-settings"]
+}

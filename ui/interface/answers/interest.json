@@ -1,0 +1,51 @@
+{
+  "interest.get": {
+    "level": "read",
+    "about": "ジャンルごとの興味と、気になる言葉",
+    "route": "GET /api/trend-crawler/interest",
+    "at": "native/src/app/trend_api.cpp",
+    "output": { "genreWeights": { "*": "number" }, "keywords": ["text"] },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "本人の操作を確認できません。ログインをやり直してください"]
+  },
+  "tendency.get": {
+    "level": "read",
+    "about": "直近 90 日に開いた話題から見た、自分の傾向",
+    "route": "GET /api/trend-crawler/tendency",
+    "at": "native/src/app/trend_api.cpp",
+    "output": {
+      "tendency": {
+        "total": "integer",
+        "genres": [{ "genre": "text", "label": "text", "count": "integer", "share": "number" }],
+        "weekly": [{ "weekStart": "text", "total": "integer", "counts": { "*": "integer" } }],
+        "topics": [{ "title": "text", "genre": "text", "count": "integer" }],
+        "prefs": { "genreWeights": { "*": "number" }, "keywords": ["text"] }
+      }
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "本人の操作を確認できません。ログインをやり直してください", "ログインすると自分の好みの傾向を見られます"]
+  },
+  "session.get": {
+    "level": "read",
+    "about": "ログインしている人",
+    "route": "GET /api/session",
+    "at": "native/src/app/session_api.cpp",
+    "output": { "loginAvailable": "flag", "cernereUrl": "text?", "user": { "?": true, "displayName": "text" } },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "ログインを確認できません"]
+  },
+  "session.logout": {
+    "level": "write",
+    "about": "ログアウトする",
+    "route": "POST /api/session/logout",
+    "at": "native/src/app/session_api.cpp",
+    "output": { "ok": "flag" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "ログインをやり直してください",
+      "本人の操作を確認できません。ログインをやり直してください",
+      "別のサイトからの要求は受け付けません",
+      "ログインすると自分の好みを記録できます",
+      "同じサイトの JSON 要求だけを受け付けます",
+      "ログアウトしました。Cernere の失効確認はできませんでした"
+    ]
+  }
+}

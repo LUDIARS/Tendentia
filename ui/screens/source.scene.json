@@ -1,0 +1,14 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "source",
+  "title": "集めるサイト 1 つ",
+  "own": true,
+  "needs": [{ "part": "source-form", "why": "集められなくなったサイトの URL を直すか、消します。" }],
+  "state": { "id": "" },
+  "body": [
+    { "type": "link", "label": "集めるサイト", "go": "sources" },
+    { "type": "text", "value": "一覧からサイトを選んでください。", "tone": "soft", "when": { "path": "$state.id", "empty": true } },
+    { "type": "part", "part": "source-form", "with": { "id": "{$state.id}" }, "on": { "gone": { "go": "sources" } }, "when": { "path": "$state.id", "empty": false } }
+  ]
+}

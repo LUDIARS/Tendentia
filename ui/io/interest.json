@@ -1,0 +1,176 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "interest",
+ "title": "興味",
+ "about": "地図の広さに効きます。ログインした人は自分の分を、動かしている端末では、みんなの初めの値を変えます。",
+ "address": "#interest",
+ "menu": false,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"interest-form","why":"見たいジャンルを大きく、見たくないジャンルを小さくします。"},{"part":"interest-words","why":"気になる言葉の話題を大きくします。"}],
+ "parts": ["interest-form","interest-words"],
+ "reads": [
+  {
+   "op": "access.get",
+   "level": "read",
+   "about": "この端末と、この人にできる事",
+   "route": "GET /api/trend-crawler/access",
+   "input": {},
+   "output": {"canPersonalize":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["interest-form","interest-words"]
+  },
+  {
+   "op": "maps.get",
+   "level": "read",
+   "about": "名前を付けて残したマップと、開いているマップで出すジャンル",
+   "route": "GET /api/trend-crawler/maps",
+   "planned": {"route":"GET /api/trend-crawler/maps","why":"今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。"},
+   "input": {},
+   "output": {
+    "genres[].count": {"type":"integer","text":"整数","required":true},
+    "genres[].genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "text": "`general` `youth` `news` `stock` `tech` `ai` `gadget` `game` `anime` `manga` `novel` `book` `music` `celebrity` `entertainment` `fashion` `drink` `packaged_food` `food` `restaurant` `meme` `app` `life` `global`",
+     "required": true
+    },
+    "genres[].label": {"type":"string","text":"文字","required":true},
+    "genres[].weight": {"type":"number","text":"数","required":true}
+   },
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["interest-form"]
+  },
+  {
+   "op": "interest.get",
+   "level": "read",
+   "about": "ジャンルごとの興味と、気になる言葉",
+   "route": "GET /api/trend-crawler/interest",
+   "input": {},
+   "output": {"keywords":{"type":"array","text":"文字の並び","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["interest-words"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "interest.set-genre",
+   "level": "write",
+   "about": "ジャンル 1 つの興味を変える",
+   "route": "PUT /api/trend-crawler/interest/genres/{genre}",
+   "planned": {"route":"PUT /api/trend-crawler/interest/genres/{genre}","why":"今の口 (`PUT /api/trend-crawler/interest`) は全部をまとめて受け、画面が元の組に 1 つを混ぜて送っている (`web/app.js` の savePrefs)。"},
+   "input": {
+    "genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "required": true,
+     "from": ["入力欄「ジャンル」"]
+    },
+    "weight": {"type":"string","enum":["0","0.5","1","2","3"],"required":true,"from":["入力欄「興味」"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "invalid interest prefs": "言葉は 50 個まで、1 つ 40 文字までにしてください。",
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "ログインすると自分の好みを記録できます": "ログインすると自分の好みを記録できます。",
+    "同じサイトの JSON 要求だけを受け付けます": "Tendentia の画面から行ってください。"
+   },
+   "parts": ["interest-form"]
+  },
+  {
+   "op": "interest.set-words",
+   "level": "write",
+   "about": "気になる言葉を置き換える",
+   "route": "PUT /api/trend-crawler/interest/keywords",
+   "planned": {"route":"PUT /api/trend-crawler/interest/keywords","why":"今の口は言葉の並びを受け、読点で分けるのは画面がしている (`web/app.js` の keywordsIn)。1 つの文を受けて、サービスの側で分ける。50 個まで、1 つ 40 文字まで。"},
+   "input": {"words":{"type":"string","maxLength":800,"required":true,"from":["入力欄「気になる言葉」"]}},
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "invalid interest prefs": "言葉は 50 個まで、1 つ 40 文字までにしてください。",
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "ログインすると自分の好みを記録できます": "ログインすると自分の好みを記録できます。",
+    "同じサイトの JSON 要求だけを受け付けます": "Tendentia の画面から行ってください。"
+   },
+   "parts": ["interest-words"]
+  }
+ ],
+ "links": ["#map"]
+}

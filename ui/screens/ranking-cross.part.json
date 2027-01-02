@@ -1,0 +1,23 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "ranking-cross",
+  "title": "いくつものサイトに出ている話題",
+  "reads": { "view": { "op": "trends.ranking" } },
+  "body": [
+    {
+      "type": "section",
+      "title": "いくつものサイトに出ている話題",
+      "body": [
+        {
+          "type": "list",
+          "from": "$reads.view.overview.crossHits",
+          "key": "key",
+          "title": "{title}",
+          "body": [{ "type": "list", "from": "sources", "key": "sourceId", "title": "{name} の {rank} 位" }]
+        }
+      ],
+      "when": { "path": "$reads.view.overview.crossHits", "empty": false }
+    }
+  ]
+}

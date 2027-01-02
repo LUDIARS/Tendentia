@@ -1,0 +1,133 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "ranking-list",
+  "title": "ジャンルごと、サイトごとの順位",
+  "reads": { "access": { "op": "access.get" }, "view": { "op": "trends.ranking" } },
+  "state": { "genre": "" },
+  "words": {
+    "kind": {
+      "rss": "RSS / Atom",
+      "apple_top": "Apple ランキング",
+      "wikipedia_top": "Wikipedia 閲覧数",
+      "anilist_anime": "AniList アニメ",
+      "anilist_manga": "AniList マンガ",
+      "hn_top": "Hacker News",
+      "narou_ranking": "小説家になろう API"
+    }
+  },
+  "body": [
+    {
+      "type": "text",
+      "value": "集めるサイトがありません。「集めるサイト」で足してください。",
+      "tone": "soft",
+      "when": [{ "path": "$reads.view.busy", "is": false }, { "path": "$reads.view.overview.genres", "empty": true }]
+    },
+    {
+      "type": "filter",
+      "state": "genre",
+      "label": "ジャンル",
+      "as": "buttons",
+      "all": "すべて",
+      "optionsFrom": { "from": "$reads.view.overview.genres", "value": "{genre}", "label": "{label}" },
+      "when": { "path": "$reads.view.overview.genres", "empty": false }
+    },
+    {
+      "type": "list",
+      "from": "$reads.view.overview.genres",
+      "key": "genre",
+      "title": "{label}",
+      "when": { "path": "$reads.view.overview.genres", "empty": false },
+      "where": { "path": "genre", "is": "{$state.genre}" },
+      "body": [
+        {
+          "type": "section",
+          "title": "目立つ話題",
+          "body": [
+            {
+              "type": "list",
+              "from": "highlights",
+              "key": "title",
+              "title": "{title}",
+              "badges": [
+                { "value": "いくつものサイト", "tone": "accent", "when": { "path": "reasons", "has": "cross" } },
+                { "value": "新しく出た", "tone": "good", "when": { "path": "reasons", "has": "new" } },
+                { "value": "急に上がった", "tone": "good", "when": { "path": "reasons", "has": "up" } }
+              ],
+              "lines": ["{sourceName} の {rank} 位"],
+              "body": [{ "type": "link", "label": "元のページを開く", "to": "{url}", "when": { "path": "url", "empty": false } }]
+            }
+          ],
+          "when": { "path": "highlights", "empty": false }
+        },
+        {
+          "type": "list",
+          "from": "sources",
+          "key": "sourceId",
+          "title": "{name}",
+          "lines": [
+            { "value": "{kind|words:kind}。{fetchedAt|datetime} に集めました", "when": { "path": "fetchedAt", "empty": false } },
+            { "value": "{kind|words:kind}", "when": { "path": "fetchedAt", "empty": true } },
+            { "value": "いちばん新しい回は失敗しました: {error}", "tone": "warn", "when": { "path": "error", "empty": false } }
+          ],
+          "body": [
+            {
+              "type": "list",
+              "from": "items",
+              "key": "key",
+              "title": "{rank} 位 {title}",
+              "limit": 10,
+              "empty": "まだ集めていません。",
+              "badges": [
+                { "value": "新しく出た", "tone": "good", "when": { "path": "movement.status", "is": "new" } },
+                { "value": "順位 +{movement.delta}", "tone": "good", "when": { "path": "movement.status", "is": "up" } },
+                { "value": "順位 {movement.delta}", "tone": "warn", "when": { "path": "movement.status", "is": "down" } },
+                { "value": "同じ順位", "tone": "soft", "when": { "path": "movement.status", "is": "same" } }
+              ],
+              "lines": [
+                { "value": "{subtitle}", "when": { "path": "subtitle", "empty": false } },
+                { "value": "{metric}", "when": { "path": "metric", "empty": false } },
+                { "value": "はじめて見た時 {firstSeenAt|datetime}", "tone": "soft", "when": { "path": "firstSeenAt", "empty": false } }
+              ],
+              "body": [{ "type": "link", "label": "元のページを開く", "to": "{url}", "when": { "path": "url", "empty": false } }]
+            },
+            {
+              "type": "fold",
+              "title": "{items|count} 件を全部見る",
+              "body": [
+                {
+                  "type": "list",
+                  "from": "items",
+                  "key": "key",
+                  "title": "{rank} 位 {title}",
+                  "limit": 50,
+                  "badges": [
+                    { "value": "新しく出た", "tone": "good", "when": { "path": "movement.status", "is": "new" } },
+                    { "value": "順位 +{movement.delta}", "tone": "good", "when": { "path": "movement.status", "is": "up" } },
+                    { "value": "順位 {movement.delta}", "tone": "warn", "when": { "path": "movement.status", "is": "down" } },
+                    { "value": "同じ順位", "tone": "soft", "when": { "path": "movement.status", "is": "same" } }
+                  ],
+                  "lines": [
+                    { "value": "{subtitle}", "when": { "path": "subtitle", "empty": false } },
+                    { "value": "{metric}", "when": { "path": "metric", "empty": false } },
+                    { "value": "はじめて見た時 {firstSeenAt|datetime}", "tone": "soft", "when": { "path": "firstSeenAt", "empty": false } }
+                  ],
+                  "body": [{ "type": "link", "label": "元のページを開く", "to": "{url}", "when": { "path": "url", "empty": false } }]
+                }
+              ],
+              "when": { "path": "items.10.key", "empty": false }
+            },
+            {
+              "type": "action",
+              "label": "このサイトだけ集め直す",
+              "op": "trends.crawl",
+              "input": { "source": "{sourceId}" },
+              "when": { "path": "$reads.access.canEdit", "is": true },
+              "done": [{ "when": { "path": "$result.result.failed", "empty": false }, "value": "集められませんでした。" }, "集め直しました。"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

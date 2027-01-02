@@ -1,0 +1,93 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "source-list",
+  "title": "集めるサイトの一覧",
+  "reads": { "access": { "op": "access.get" }, "config": { "op": "crawler.get" } },
+  "state": { "genre": "" },
+  "emits": { "open": ["id"] },
+  "words": {
+    "genre": {
+      "general": "総合 (検索・閲覧)",
+      "youth": "若者 (Z世代)",
+      "news": "ニュース・社会",
+      "stock": "株価・マーケット",
+      "tech": "IT",
+      "ai": "AI",
+      "gadget": "ガジェット",
+      "game": "ゲーム",
+      "anime": "アニメ",
+      "manga": "マンガ",
+      "novel": "小説",
+      "book": "本",
+      "music": "音楽",
+      "celebrity": "芸能",
+      "entertainment": "エンタメ",
+      "fashion": "ファッション",
+      "drink": "飲料",
+      "packaged_food": "レトルト・加工食品",
+      "food": "食品",
+      "restaurant": "レストラン・外食",
+      "meme": "ネットミーム",
+      "app": "アプリ",
+      "life": "暮らし・知識",
+      "global": "海外"
+    },
+    "kind": {
+      "rss": "RSS / Atom",
+      "apple_top": "Apple ランキング",
+      "wikipedia_top": "Wikipedia 閲覧数",
+      "anilist_anime": "AniList アニメ",
+      "anilist_manga": "AniList マンガ",
+      "hn_top": "Hacker News",
+      "narou_ranking": "小説家になろう API"
+    }
+  },
+  "body": [
+    {
+      "type": "filter",
+      "state": "genre",
+      "label": "ジャンル",
+      "as": "select",
+      "all": "すべて",
+      "options": [
+        { "value": "general", "label": "総合 (検索・閲覧)" },
+        { "value": "youth", "label": "若者 (Z世代)" },
+        { "value": "news", "label": "ニュース・社会" },
+        { "value": "stock", "label": "株価・マーケット" },
+        { "value": "tech", "label": "IT" },
+        { "value": "ai", "label": "AI" },
+        { "value": "gadget", "label": "ガジェット" },
+        { "value": "game", "label": "ゲーム" },
+        { "value": "anime", "label": "アニメ" },
+        { "value": "manga", "label": "マンガ" },
+        { "value": "novel", "label": "小説" },
+        { "value": "book", "label": "本" },
+        { "value": "music", "label": "音楽" },
+        { "value": "celebrity", "label": "芸能" },
+        { "value": "entertainment", "label": "エンタメ" },
+        { "value": "fashion", "label": "ファッション" },
+        { "value": "drink", "label": "飲料" },
+        { "value": "packaged_food", "label": "レトルト・加工食品" },
+        { "value": "food", "label": "食品" },
+        { "value": "restaurant", "label": "レストラン・外食" },
+        { "value": "meme", "label": "ネットミーム" },
+        { "value": "app", "label": "アプリ" },
+        { "value": "life", "label": "暮らし・知識" },
+        { "value": "global", "label": "海外" }
+      ]
+    },
+    {
+      "type": "list",
+      "from": "$reads.config.sources",
+      "key": "id",
+      "title": "{name}",
+      "where": { "path": "genre", "is": "{$state.genre}" },
+      "limit": 200,
+      "empty": "集めるサイトはありません。",
+      "badges": [{ "value": "止めています", "tone": "soft", "when": { "path": "enabled", "is": false } }],
+      "lines": ["{genre|words:genre}。{kind|words:kind}", "{url}"],
+      "body": [{ "type": "link", "label": "直す・消す", "emit": { "event": "open", "with": { "id": "{id}" } }, "when": { "path": "$reads.access.canEdit", "is": true } }]
+    }
+  ]
+}

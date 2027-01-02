@@ -1,0 +1,59 @@
+{
+  "crawler.get": {
+    "level": "read",
+    "about": "集める間隔と、集めるサイトの一覧",
+    "route": "GET /api/trend-crawler/config",
+    "at": "native/src/app/trend_api.cpp",
+    "output": {
+      "defaultsVersion": "integer",
+      "enabled": "flag",
+      "intervalHours": "integer",
+      "itemsPerSource": "integer",
+      "retentionDays": "integer",
+      "sources": [
+        {
+          "id": "text",
+          "name": "text",
+          "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+          "kind": "=rss|apple_top|wikipedia_top|anilist_anime|anilist_manga|hn_top|narou_ranking",
+          "url": "text",
+          "enabled": "flag"
+        }
+      ]
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "crawler.save": {
+    "level": "write",
+    "about": "集め方とサイトの一覧を、まとめて置き換える",
+    "route": "PUT /api/trend-crawler/config",
+    "at": "native/src/app/trend_api.cpp",
+    "input": { "defaultsVersion?": "integer", "enabled": "flag", "intervalHours": "integer", "itemsPerSource": "integer", "retentionDays": "integer", "sources": "any" },
+    "output": {
+      "defaultsVersion": "integer",
+      "enabled": "flag",
+      "intervalHours": "integer",
+      "itemsPerSource": "integer",
+      "retentionDays": "integer",
+      "sources": [
+        {
+          "id": "text",
+          "name": "text",
+          "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+          "kind": "=rss|apple_top|wikipedia_top|anilist_anime|anilist_manga|hn_top|narou_ranking",
+          "url": "text",
+          "enabled": "flag"
+        }
+      ]
+    },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "invalid trend-crawler config"
+    ],
+    "note": "`sources` には、読んだ一覧をそのまま入れて返す。ほかの人が同じ時にサイトを直すと、後の方が勝つ。"
+  }
+}

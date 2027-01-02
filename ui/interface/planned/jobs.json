@@ -1,0 +1,85 @@
+{
+  "research.get": {
+    "level": "read",
+    "about": "Grok と Claude に頼む仕事の入切と、最近の結果",
+    "route": "GET /api/trend-crawler/research",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "output": {
+      "jobs": [{ "job": "text", "label": "text", "enabled": "flag", "scheduled": "flag", "dailyCap": "integer" }],
+      "grokProblem": "text?",
+      "grokStopped": "flag",
+      "writerStopped": "flag",
+      "recent": [{ "id": "text", "finishedOn": "text", "label": "text", "ok": "flag", "reason": "text?", "kept": "integer", "dropped": "integer" }]
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます"]
+  },
+  "research.set-job": {
+    "level": "human",
+    "about": "仕事 1 つを入れるか切り、1 日の上限を決める",
+    "route": "PUT /api/trend-crawler/research/jobs/{job}",
+    "why": "今の口 (`PUT /screen/outlook/research`) は全部をまとめて受け、答えは HTML でだけ返す。",
+    "input": { "job": "text", "enabled": "flag", "dailyCap?": "integer" },
+    "output": { "ok": "flag" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "見通しは、本社の Tendentia を動かす端末だけで見られます",
+      "1 日の上限は 1〜50 の整数で入力してください"
+    ],
+    "note": "入れた仕事は、契約している AI の枠を使って自動で動く。"
+  },
+  "x.get": {
+    "level": "read",
+    "about": "X から取る量と、月の上限額と、今月使った額",
+    "route": "GET /api/trend-crawler/x",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_outlook)。",
+    "output": {
+      "enabled": "flag",
+      "monthlyCapDollars": "integer?",
+      "topicsPerDay": "integer",
+      "postsPerTopic": "integer",
+      "usualPerWeek": "integer",
+      "countedTopics": "integer",
+      "problem": "text?",
+      "overCap": "flag",
+      "stoppedBy": "text?",
+      "spentDollars": "text",
+      "monthlyDollars": "text",
+      "usualPeople": "integer"
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "見通しは、本社の Tendentia を動かす端末だけで見られます"]
+  },
+  "x.save": {
+    "level": "human",
+    "about": "X から取る量と、月の上限額を決める",
+    "route": "PUT /api/trend-crawler/x",
+    "why": "今の口 (`PUT /screen/outlook/x`) は、答えを HTML でだけ返す。",
+    "input": {
+      "enabled": "flag",
+      "monthlyCapDollars": "integer?",
+      "topicsPerDay": "integer",
+      "postsPerTopic": "integer",
+      "usualPerWeek": "integer",
+      "countedTopics": "integer"
+    },
+    "output": { "ok": "flag" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "見通しは、本社の Tendentia を動かす端末だけで見られます",
+      "月の上限額は 1〜1000 ドルの整数で入力してください",
+      "X から取るには、月の上限額を入力してください",
+      "標本を取る話題は 0〜20 の整数で入力してください",
+      "1 話題の標本は 40〜400 の整数で入力してください",
+      "ふだんの標本は 0〜2000 の整数で入力してください",
+      "件数を見る話題は 0〜200 の整数で入力してください"
+    ],
+    "note": "入れると、契約している人に課金される。"
+  }
+}

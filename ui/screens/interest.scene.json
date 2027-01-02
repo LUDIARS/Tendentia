@@ -1,0 +1,9 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "interest",
+  "title": "興味",
+  "about": "地図の広さに効きます。ログインした人は自分の分を、動かしている端末では、みんなの初めの値を変えます。",
+  "needs": [{ "part": "interest-form", "why": "見たいジャンルを大きく、見たくないジャンルを小さくします。" }, { "part": "interest-words", "why": "気になる言葉の話題を大きくします。" }],
+  "body": [{ "type": "link", "label": "話題の地図", "go": "map" }, { "type": "part", "part": "interest-form" }, { "type": "part", "part": "interest-words" }]
+}

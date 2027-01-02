@@ -1,0 +1,43 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "map-tabs",
+  "title": "名前を付けて残したマップを選ぶ所",
+  "reads": { "maps": { "op": "maps.get" } },
+  "body": [
+    {
+      "type": "list",
+      "from": "$reads.maps.maps",
+      "key": "number",
+      "title": "{name}",
+      "empty": "マップはありません。",
+      "badges": [{ "value": "開いています", "tone": "accent", "when": { "path": "open", "is": true } }],
+      "body": [
+        { "type": "action", "label": "このマップを開く", "op": "maps.open", "input": { "number": "{number}" }, "when": { "path": "open", "is": false } },
+        {
+          "type": "fold",
+          "title": "名前を変える・消す",
+          "body": [
+            {
+              "type": "form",
+              "fields": [{ "name": "name", "label": "マップの名前", "input": "text", "required": true, "max": 20, "value": "{name}" }],
+              "submit": { "label": "名前を決める", "op": "maps.rename", "done": "変えました。" }
+            },
+            {
+              "type": "action",
+              "label": "このマップを消す",
+              "op": "maps.remove",
+              "input": { "number": "{number}" },
+              "look": "danger",
+              "when": { "path": "$reads.maps.canRemove", "is": true },
+              "confirm": "マップ「{name}」を消します。元には戻せません。",
+              "done": "消しました。"
+            }
+          ],
+          "when": { "path": "open", "is": true }
+        }
+      ]
+    },
+    { "type": "action", "label": "マップを足す", "op": "maps.add", "when": { "path": "$reads.maps.canAdd", "is": true } }
+  ]
+}

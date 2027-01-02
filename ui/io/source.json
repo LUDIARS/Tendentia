@@ -1,0 +1,165 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "source",
+ "title": "集めるサイト 1 つ",
+ "address": "#source",
+ "menu": false,
+ "own": true,
+ "state": {"id":""},
+ "needs": [{"part":"source-form","why":"集められなくなったサイトの URL を直すか、消します。"}],
+ "parts": ["source-form"],
+ "reads": [
+  {
+   "op": "access.get",
+   "level": "read",
+   "about": "この端末と、この人にできる事",
+   "route": "GET /api/trend-crawler/access",
+   "input": {},
+   "output": {"canEdit":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["source-form"]
+  },
+  {
+   "op": "crawler.get",
+   "level": "read",
+   "about": "集める間隔と、集めるサイトの一覧",
+   "route": "GET /api/trend-crawler/config",
+   "input": {},
+   "output": {
+    "sources[].enabled": {"type":"boolean","text":"真偽","required":true},
+    "sources[].genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "text": "`general` `youth` `news` `stock` `tech` `ai` `gadget` `game` `anime` `manga` `novel` `book` `music` `celebrity` `entertainment` `fashion` `drink` `packaged_food` `food` `restaurant` `meme` `app` `life` `global`",
+     "required": true
+    },
+    "sources[].id": {"type":"string","text":"文字","required":true},
+    "sources[].kind": {
+     "type": "string",
+     "enum": ["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"],
+     "text": "`rss` `apple_top` `wikipedia_top` `anilist_anime` `anilist_manga` `hn_top` `narou_ranking`",
+     "required": true
+    },
+    "sources[].name": {"type":"string","text":"文字","required":true},
+    "sources[].url": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["このサイトは、もうありません。"],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。"},
+   "parts": ["source-form"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "sources.save",
+   "level": "write",
+   "about": "集めるサイト 1 つを直す",
+   "route": "PUT /api/trend-crawler/sources/{id}",
+   "planned": {"route":"PUT /api/trend-crawler/sources/{id}","why":"今は設定の全部をまとめて送る口しか無い。1 つだけを直せば、同じ時に直した人の分を消さない。"},
+   "input": {
+    "name": {"type":"string","maxLength":80,"required":true,"from":["入力欄「名前」"]},
+    "genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "required": true,
+     "from": ["入力欄「ジャンル」"]
+    },
+    "kind": {"type":"string","enum":["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"],"required":true,"from":["入力欄「種類」"]},
+    "url": {"type":"string","required":true,"from":["入力欄「URL」"]},
+    "enabled": {"type":"boolean","required":true,"from":["入力欄「集める」"]},
+    "id": {"type":"string","required":true,"from":["{id}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "unknown source": "このサイトは、もうありません。",
+    "名前を入力してください": "名前を入力してください。",
+    "http(s) の URL を指定してください": "http(s) の URL を指定してください。",
+    "Apple ランキングは rss.marketingtools.apple.com の URL が必要です": "Apple ランキングは rss.marketingtools.apple.com の URL が必要です。",
+    "Wikipedia は https://ja.wikipedia.org のような URL が必要です": "Wikipedia は https://ja.wikipedia.org のような URL が必要です。",
+    "小説家になろう API (api.syosetu.com/novelapi/api/) の URL が必要です": "小説家になろう API (api.syosetu.com/novelapi/api/) の URL が必要です。"
+   },
+   "parts": ["source-form"]
+  },
+  {
+   "op": "sources.remove",
+   "level": "human",
+   "about": "集めるサイトを 1 つ消す",
+   "route": "DELETE /api/trend-crawler/sources/{id}",
+   "planned": {"route":"DELETE /api/trend-crawler/sources/{id}","why":"今は、画面で行を消してから設定の全部を送る。"},
+   "input": {"id":{"type":"string","required":true,"from":["{id}"]}},
+   "confirm": true,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "unknown source": "このサイトは、もうありません。"
+   },
+   "parts": ["source-form"]
+  }
+ ],
+ "links": ["#sources"]
+}

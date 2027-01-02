@@ -1,0 +1,117 @@
+{
+ "format": "tendentia-ui-io/1",
+ "scene": "sources",
+ "title": "集めるサイト",
+ "address": "#sources",
+ "menu": true,
+ "own": false,
+ "state": {},
+ "needs": [{"part":"crawler-form","why":"どのくらいの間隔で、何件集めるかを決めます。"},{"part":"source-list","why":"どのサイトから集めているかを見て、直す物を選びます。"}],
+ "parts": ["crawler-form","source-list"],
+ "reads": [
+  {
+   "op": "access.get",
+   "level": "read",
+   "about": "この端末と、この人にできる事",
+   "route": "GET /api/trend-crawler/access",
+   "input": {},
+   "output": {"canEdit":{"type":"boolean","text":"真偽","required":true}},
+   "empty": [],
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "ログインをやり直してください": "ログインをやり直してください。",
+    "本人の操作を確認できません。ログインをやり直してください": "本人だと確かめられませんでした。ログインをやり直してください。"
+   },
+   "parts": ["crawler-form","source-list"]
+  },
+  {
+   "op": "crawler.get",
+   "level": "read",
+   "about": "集める間隔と、集めるサイトの一覧",
+   "route": "GET /api/trend-crawler/config",
+   "input": {},
+   "output": {
+    "defaultsVersion": {"type":"integer","text":"整数","required":true},
+    "enabled": {"type":"boolean","text":"真偽","required":true},
+    "intervalHours": {"type":"integer","text":"整数","required":true},
+    "itemsPerSource": {"type":"integer","text":"整数","required":true},
+    "retentionDays": {"type":"integer","text":"整数","required":true},
+    "sources": {"type":"array","text":"並び","required":true},
+    "sources[].enabled": {"type":"boolean","text":"真偽","required":true},
+    "sources[].genre": {
+     "type": "string",
+     "enum": [
+      "general",
+      "youth",
+      "news",
+      "stock",
+      "tech",
+      "ai",
+      "gadget",
+      "game",
+      "anime",
+      "manga",
+      "novel",
+      "book",
+      "music",
+      "celebrity",
+      "entertainment",
+      "fashion",
+      "drink",
+      "packaged_food",
+      "food",
+      "restaurant",
+      "meme",
+      "app",
+      "life",
+      "global"
+     ],
+     "text": "`general` `youth` `news` `stock` `tech` `ai` `gadget` `game` `anime` `manga` `novel` `book` `music` `celebrity` `entertainment` `fashion` `drink` `packaged_food` `food` `restaurant` `meme` `app` `life` `global`",
+     "required": true
+    },
+    "sources[].id": {"type":"string","text":"文字","required":true},
+    "sources[].kind": {
+     "type": "string",
+     "enum": ["rss","apple_top","wikipedia_top","anilist_anime","anilist_manga","hn_top","narou_ranking"],
+     "text": "`rss` `apple_top` `wikipedia_top` `anilist_anime` `anilist_manga` `hn_top` `narou_ranking`",
+     "required": true
+    },
+    "sources[].name": {"type":"string","text":"文字","required":true},
+    "sources[].url": {"type":"string","text":"文字","required":true}
+   },
+   "empty": ["集めるサイトはありません。"],
+   "errors": {"この端末か公開 URL からだけ開けます":"この開き方では使えません。いつもの URL から開いてください。","Cloudflare Access のログインが必要です":"ページを読み直して、入口のログインをしてください。"},
+   "parts": ["crawler-form","source-list"]
+  }
+ ],
+ "acts": [
+  {
+   "op": "crawler.save",
+   "level": "write",
+   "about": "集め方とサイトの一覧を、まとめて置き換える",
+   "route": "PUT /api/trend-crawler/config",
+   "input": {
+    "enabled": {"type":"boolean","required":true,"from":["入力欄「自動で集める」"]},
+    "intervalHours": {"type":"integer","required":true,"from":["入力欄「間隔 (時間)」"]},
+    "itemsPerSource": {"type":"integer","required":true,"from":["入力欄「1 サイトの件数」"]},
+    "retentionDays": {"type":"integer","required":true,"from":["入力欄「記録を残す日数」"]},
+    "defaultsVersion": {"type":"integer","required":false,"from":["{$reads.config.defaultsVersion}"]},
+    "sources": {"required":true,"from":["{$reads.config.sources}"]}
+   },
+   "confirm": false,
+   "output": {},
+   "errors": {
+    "この端末か公開 URL からだけ開けます": "この開き方では使えません。いつもの URL から開いてください。",
+    "Cloudflare Access のログインが必要です": "ページを読み直して、入口のログインをしてください。",
+    "別のサイトからの要求は受け付けません": "Tendentia の画面から行ってください。",
+    "この Tendentia は閲覧専用です (変更は本社の Tendentia で)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "公開 URL からは閲覧だけできます (変更はこの端末から)": "ここは見るだけです。変えるのは、Tendentia を動かしている端末から行ってください。",
+    "invalid trend-crawler config": "間隔は 1〜24、件数は 1〜50、日数は 1〜365 の整数で入れてください。"
+   },
+   "note": "`sources` には、読んだ一覧をそのまま入れて返す。ほかの人が同じ時にサイトを直すと、後の方が勝つ。",
+   "parts": ["crawler-form"]
+  }
+ ],
+ "links": ["#source","#source-new"]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "crawler-form",
+  "title": "集め方を決める所",
+  "reads": { "access": { "op": "access.get" }, "config": { "op": "crawler.get" } },
+  "body": [
+    { "type": "text", "value": "変えられるのは、Tendentia を動かしている端末からだけです。", "tone": "soft", "when": { "path": "$reads.access.canEdit", "is": false } },
+    {
+      "type": "section",
+      "title": "集め方",
+      "body": [
+        {
+          "type": "detail",
+          "when": { "path": "$reads.access.canEdit", "is": false },
+          "rows": [
+            { "label": "自動で集める", "value": [{ "when": { "path": "$reads.config.enabled", "is": true }, "value": "する" }, "しない"] },
+            { "label": "間隔", "value": "{$reads.config.intervalHours} 時間" },
+            { "label": "1 サイトの件数", "value": "{$reads.config.itemsPerSource}" },
+            { "label": "記録を残す日数", "value": "{$reads.config.retentionDays}" }
+          ]
+        },
+        {
+          "type": "form",
+          "when": { "path": "$reads.access.canEdit", "is": true },
+          "fields": [
+            { "name": "enabled", "label": "自動で集める", "input": "checkbox", "value": "{$reads.config.enabled}", "blank": false },
+            { "name": "intervalHours", "label": "間隔 (時間)", "input": "number", "required": true, "value": "{$reads.config.intervalHours}", "hint": "1〜24" },
+            { "name": "itemsPerSource", "label": "1 サイトの件数", "input": "number", "required": true, "value": "{$reads.config.itemsPerSource}", "hint": "1〜50" },
+            {
+              "name": "retentionDays",
+              "label": "記録を残す日数",
+              "input": "number",
+              "required": true,
+              "value": "{$reads.config.retentionDays}",
+              "hint": "1〜365。短くすると、古い記録は消えます。"
+            }
+          ],
+          "submit": {
+            "label": "集め方を保存する",
+            "op": "crawler.save",
+            "look": "main",
+            "input": { "defaultsVersion": "{$reads.config.defaultsVersion}", "sources": "{$reads.config.sources}" },
+            "done": "保存しました。"
+          }
+        }
+      ],
+      "when": { "path": "$reads.config.intervalHours", "empty": false }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "topic-people",
+  "title": "話題が届く人",
+  "own": true,
+  "props": { "key": { "type": "text" } },
+  "reads": { "one": { "op": "outlook.topic", "input": { "key": "{$props.key}" } } },
+  "words": {
+    "band": { "teens": "10代 (13 歳から)", "twenties": "20代", "thirties": "30代", "forties": "40代", "fifties": "50代", "sixties": "60代", "seventies": "70代" },
+    "conf": { "high": "高い", "middle": "中くらい", "low": "低い" }
+  },
+  "body": [
+    {
+      "type": "section",
+      "title": "届きそうな人",
+      "body": [
+        {
+          "type": "text",
+          "value": "{$reads.one.topic.reach.hobbyLabel}で、X も使う人: 約 {$reads.one.topic.reach.people} ({$reads.one.topic.reach.low}〜{$reads.one.topic.reach.high})。確かさは{$reads.one.topic.reach.confidence|words:conf}です。"
+        }
+      ],
+      "when": { "path": "$reads.one.topic.reach", "empty": false }
+    },
+    {
+      "type": "section",
+      "title": "X での広がり",
+      "body": [
+        {
+          "type": "text",
+          "value": "24 時間の投稿は {$reads.one.topic.x.counts.lastDay|number} 件、その前は {$reads.one.topic.x.counts.dayBefore|number} 件です。",
+          "when": { "path": "$reads.one.topic.x.counts", "empty": false }
+        },
+        {
+          "type": "text",
+          "value": "声を出した人は {$reads.one.topic.x.speaking.low}〜{$reads.one.topic.x.speaking.high} です。",
+          "when": { "path": "$reads.one.topic.x.speaking", "empty": false }
+        },
+        {
+          "type": "text",
+          "value": "声を出した人の数は出せません: {$reads.one.topic.x.speakingShortage}",
+          "tone": "soft",
+          "when": { "path": "$reads.one.topic.x.speakingShortage", "empty": false }
+        },
+        { "type": "text", "value": "X の標本は {$reads.one.topic.x.sampledPeople|number} 人です。", "tone": "soft" },
+        {
+          "type": "text",
+          "value": "年代の差はまだ出せません: {$reads.one.topic.x.ageShortage}",
+          "tone": "soft",
+          "when": { "path": "$reads.one.topic.x.ageShortage", "empty": false }
+        },
+        {
+          "type": "table",
+          "from": "$reads.one.topic.x.ages",
+          "key": "band",
+          "when": { "path": "$reads.one.topic.x.ages", "empty": false },
+          "columns": [
+            { "label": "年代", "value": "{band|words:band}" },
+            { "label": "割合", "value": "{percent}% ({lowPercent}〜{highPercent}%)" },
+            { "label": "ふだんと比べて", "value": "ふだんの {lift.value|number} 倍 ({lift.low|number}〜{lift.high|number})" }
+          ]
+        },
+        {
+          "type": "list",
+          "from": "$reads.one.topic.x.groups",
+          "key": "label",
+          "title": "{label}",
+          "lines": ["ふだんの {lift.value|number} 倍 ({lift.low|number}〜{lift.high|number})"],
+          "when": { "path": "$reads.one.topic.x.groups", "empty": false }
+        }
+      ],
+      "when": { "path": "$reads.one.topic.x", "empty": false }
+    },
+    {
+      "type": "section",
+      "title": "人の数の手がかり",
+      "body": [{ "type": "list", "from": "$reads.one.topic.population", "key": "number", "title": "{text}" }],
+      "when": { "path": "$reads.one.topic.population", "empty": false }
+    }
+  ]
+}

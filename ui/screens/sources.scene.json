@@ -1,0 +1,12 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "sources",
+  "title": "集めるサイト",
+  "needs": [{ "part": "crawler-form", "why": "どのくらいの間隔で、何件集めるかを決めます。" }, { "part": "source-list", "why": "どのサイトから集めているかを見て、直す物を選びます。" }],
+  "body": [
+    { "type": "part", "part": "crawler-form" },
+    { "type": "link", "label": "サイトを足す", "go": "source-new" },
+    { "type": "part", "part": "source-list", "on": { "open": { "go": "source", "with": { "id": "{$event.id}" } } } }
+  ]
+}

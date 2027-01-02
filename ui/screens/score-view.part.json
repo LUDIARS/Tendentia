@@ -1,0 +1,92 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "score-view",
+  "title": "これまでの見込みの当たり方",
+  "own": true,
+  "reads": { "scores": { "op": "outlook.scores" } },
+  "words": { "days": { "1": "明日", "3": "3 日後", "7": "7 日後" } },
+  "body": [
+    { "type": "text", "value": "外れは 0 がいちばん良く、小さいほど当たっています。", "tone": "soft" },
+    {
+      "type": "section",
+      "title": "前もって出した見込みの答え合わせ",
+      "body": [
+        {
+          "type": "text",
+          "value": "まだ答えの出た見込みがありません。",
+          "tone": "soft",
+          "when": [{ "path": "$reads.scores.ahead.stay", "empty": true }, { "path": "$reads.scores.ahead.amount", "empty": true }]
+        },
+        {
+          "type": "table",
+          "from": "$reads.scores.ahead.stay",
+          "key": "days",
+          "when": { "path": "$reads.scores.ahead.stay", "empty": false },
+          "columns": [
+            { "label": "残るかどうか", "value": "{days|words:days}" },
+            { "label": "件数", "value": "{count|number}" },
+            { "label": "外れ", "value": "{miss|number}" },
+            { "label": "今のままと言った時の外れ", "value": "{unchangedMiss|number}" },
+            { "label": "全体の割合だけの時の外れ", "value": "{overallMiss|number}" },
+            { "label": "目安になるか", "value": [{ "when": { "path": "useful", "is": true }, "value": "目安になる" }, "目安にならない"] }
+          ]
+        },
+        {
+          "type": "table",
+          "from": "$reads.scores.ahead.amount",
+          "key": "days",
+          "when": { "path": "$reads.scores.ahead.amount", "empty": false },
+          "columns": [
+            { "label": "値の動き", "value": "{days|words:days}" },
+            { "label": "件数", "value": "{count|number}" },
+            { "label": "幅に入った割合 (目標 90%)", "value": "{inRangePercent}%" },
+            { "label": "外れ", "value": "{miss|number}" },
+            { "label": "今のままと言った時の外れ", "value": "{unchangedMiss|number}" },
+            { "label": "目安になるか", "value": [{ "when": { "path": "useful", "is": true }, "value": "目安になる" }, "目安にならない"] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "過去の記録で試した答え合わせ",
+      "body": [
+        {
+          "type": "text",
+          "value": "まだ答えの出た見込みがありません。",
+          "tone": "soft",
+          "when": [{ "path": "$reads.scores.replay.stay", "empty": true }, { "path": "$reads.scores.replay.amount", "empty": true }]
+        },
+        {
+          "type": "table",
+          "from": "$reads.scores.replay.stay",
+          "key": "days",
+          "when": { "path": "$reads.scores.replay.stay", "empty": false },
+          "columns": [
+            { "label": "残るかどうか", "value": "{days|words:days}" },
+            { "label": "件数", "value": "{count|number}" },
+            { "label": "外れ", "value": "{miss|number}" },
+            { "label": "今のままと言った時の外れ", "value": "{unchangedMiss|number}" },
+            { "label": "全体の割合だけの時の外れ", "value": "{overallMiss|number}" },
+            { "label": "目安になるか", "value": [{ "when": { "path": "useful", "is": true }, "value": "目安になる" }, "目安にならない"] }
+          ]
+        },
+        {
+          "type": "table",
+          "from": "$reads.scores.replay.amount",
+          "key": "days",
+          "when": { "path": "$reads.scores.replay.amount", "empty": false },
+          "columns": [
+            { "label": "値の動き", "value": "{days|words:days}" },
+            { "label": "件数", "value": "{count|number}" },
+            { "label": "幅に入った割合 (目標 90%)", "value": "{inRangePercent}%" },
+            { "label": "外れ", "value": "{miss|number}" },
+            { "label": "今のままと言った時の外れ", "value": "{unchangedMiss|number}" },
+            { "label": "目安になるか", "value": [{ "when": { "path": "useful", "is": true }, "value": "目安になる" }, "目安にならない"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

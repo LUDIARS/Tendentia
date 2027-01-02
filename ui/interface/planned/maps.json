@@ -1,0 +1,91 @@
+{
+  "maps.get": {
+    "level": "read",
+    "about": "名前を付けて残したマップと、開いているマップで出すジャンル",
+    "route": "GET /api/trend-crawler/maps",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "output": {
+      "active": "integer",
+      "canAdd": "flag",
+      "canRemove": "flag",
+      "maps": [{ "number": "integer", "name": "text", "open": "flag" }],
+      "genres": [
+        {
+          "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+          "label": "text",
+          "count": "integer",
+          "weight": "number",
+          "chosen": "flag"
+        }
+      ]
+    },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です", "ログインをやり直してください", "本人の操作を確認できません。ログインをやり直してください"]
+  },
+  "maps.open": {
+    "level": "write",
+    "about": "ほかのマップを開く",
+    "route": "POST /api/trend-crawler/maps/open",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": { "number": "integer" },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.add": {
+    "level": "write",
+    "about": "マップを足す。5 つまで",
+    "route": "POST /api/trend-crawler/maps",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.rename": {
+    "level": "write",
+    "about": "開いているマップの名前を変える",
+    "route": "PUT /api/trend-crawler/maps/name",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": { "name": "text:20" },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.remove": {
+    "level": "write",
+    "about": "マップを消す。最後の 1 つは消せない",
+    "route": "DELETE /api/trend-crawler/maps/{number}",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": { "number": "integer" },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.choose": {
+    "level": "write",
+    "about": "開いているマップに、ジャンルを出すか隠す",
+    "route": "PUT /api/trend-crawler/maps/genres/{genre}",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": {
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+      "chosen": "flag"
+    },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.choose-only": {
+    "level": "write",
+    "about": "開いているマップに、そのジャンルだけを出す",
+    "route": "PUT /api/trend-crawler/maps/only",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": {
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global"
+    },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  },
+  "maps.choose-all": {
+    "level": "write",
+    "about": "開いているマップに、ジャンルを全部出すか、全部隠す",
+    "route": "PUT /api/trend-crawler/maps/genres",
+    "why": "今は HTML でだけ返す (`native/src/app/screen_api.cpp` の get_map。選び方はブラウザの Cookie `td_maps` にあり、`?do=` で変える)。",
+    "input": { "chosen": "flag" },
+    "output": { "ok": "flag" },
+    "errors": ["この端末か公開 URL からだけ開けます", "Cloudflare Access のログインが必要です"]
+  }
+}

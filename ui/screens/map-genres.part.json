@@ -1,0 +1,42 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "part",
+  "name": "map-genres",
+  "title": "マップに出すジャンルを選ぶ所",
+  "reads": { "maps": { "op": "maps.get" } },
+  "words": { "weight": { "0": "ほぼ興味なし", "1": "ふつう", "2": "興味あり", "3": "とても興味あり", "0.5": "少し" } },
+  "body": [
+    {
+      "type": "fold",
+      "title": "出すジャンルを選ぶ",
+      "body": [
+        { "type": "text", "value": "選び方は、マップごとにこのブラウザに残ります。", "tone": "soft" },
+        {
+          "type": "row",
+          "body": [
+            { "type": "action", "label": "全部出す", "op": "maps.choose-all", "input": { "chosen": true } },
+            { "type": "action", "label": "全部隠す", "op": "maps.choose-all", "input": { "chosen": false } }
+          ]
+        },
+        {
+          "type": "list",
+          "from": "$reads.maps.genres",
+          "key": "genre",
+          "title": "{label}",
+          "badges": [{ "value": "出しています", "tone": "accent", "when": { "path": "chosen", "is": true } }, { "value": "{weight|words:weight}", "tone": "soft" }],
+          "lines": ["話題 {count|number} 件"],
+          "body": [
+            {
+              "type": "row",
+              "body": [
+                { "type": "action", "label": "出す", "op": "maps.choose", "input": { "genre": "{genre}", "chosen": true }, "when": { "path": "chosen", "is": false } },
+                { "type": "action", "label": "隠す", "op": "maps.choose", "input": { "genre": "{genre}", "chosen": false }, "when": { "path": "chosen", "is": true } },
+                { "type": "action", "label": "これだけ出す", "op": "maps.choose-only", "input": { "genre": "{genre}" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

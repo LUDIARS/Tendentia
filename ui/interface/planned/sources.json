@@ -1,0 +1,72 @@
+{
+  "sources.add": {
+    "level": "write",
+    "about": "集めるサイトを 1 つ足す",
+    "route": "POST /api/trend-crawler/sources",
+    "why": "今は設定の全部をまとめて送る口 (`PUT /api/trend-crawler/config`) しか無く、番号も画面の部品が作る (`native/src/screens/settings_screen.cpp` の new_source)。",
+    "input": {
+      "name": "text:80",
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+      "kind": "=rss|apple_top|wikipedia_top|anilist_anime|anilist_manga|hn_top|narou_ranking",
+      "url": "text",
+      "enabled": "flag"
+    },
+    "output": { "id": "text" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "名前を入力してください",
+      "http(s) の URL を指定してください",
+      "Apple ランキングは rss.marketingtools.apple.com の URL が必要です",
+      "Wikipedia は https://ja.wikipedia.org のような URL が必要です",
+      "小説家になろう API (api.syosetu.com/novelapi/api/) の URL が必要です"
+    ]
+  },
+  "sources.save": {
+    "level": "write",
+    "about": "集めるサイト 1 つを直す",
+    "route": "PUT /api/trend-crawler/sources/{id}",
+    "why": "今は設定の全部をまとめて送る口しか無い。1 つだけを直せば、同じ時に直した人の分を消さない。",
+    "input": {
+      "id": "text",
+      "name": "text:80",
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+      "kind": "=rss|apple_top|wikipedia_top|anilist_anime|anilist_manga|hn_top|narou_ranking",
+      "url": "text",
+      "enabled": "flag"
+    },
+    "output": { "id": "text" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "unknown source",
+      "名前を入力してください",
+      "http(s) の URL を指定してください",
+      "Apple ランキングは rss.marketingtools.apple.com の URL が必要です",
+      "Wikipedia は https://ja.wikipedia.org のような URL が必要です",
+      "小説家になろう API (api.syosetu.com/novelapi/api/) の URL が必要です"
+    ]
+  },
+  "sources.remove": {
+    "level": "human",
+    "about": "集めるサイトを 1 つ消す",
+    "route": "DELETE /api/trend-crawler/sources/{id}",
+    "why": "今は、画面で行を消してから設定の全部を送る。",
+    "input": { "id": "text" },
+    "output": { "ok": "flag" },
+    "errors": [
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "別のサイトからの要求は受け付けません",
+      "この Tendentia は閲覧専用です (変更は本社の Tendentia で)",
+      "公開 URL からは閲覧だけできます (変更はこの端末から)",
+      "unknown source"
+    ]
+  }
+}

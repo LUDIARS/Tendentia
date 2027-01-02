@@ -1,0 +1,20 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "map",
+  "title": "話題の地図",
+  "about": "24 のジャンルの「いま流行っている物」を、興味の度合いで並べます。",
+  "needs": [
+    { "part": "trend-treemap", "why": "何が流行っているかを、ひと目で見ます。" },
+    { "part": "map-topics", "why": "地図の話題を、字で読んで開きます。" },
+    { "part": "map-genres", "why": "見たいジャンルだけに絞ります。" }
+  ],
+  "body": [
+    { "type": "part", "part": "crawl-now" },
+    { "type": "part", "part": "map-tabs" },
+    { "type": "part", "part": "map-genres" },
+    { "type": "link", "label": "興味を決める", "go": "interest" },
+    { "type": "part", "part": "trend-treemap" },
+    { "type": "part", "part": "map-topics" }
+  ]
+}

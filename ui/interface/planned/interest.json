@@ -1,0 +1,41 @@
+{
+  "interest.set-genre": {
+    "level": "write",
+    "about": "ジャンル 1 つの興味を変える",
+    "route": "PUT /api/trend-crawler/interest/genres/{genre}",
+    "why": "今の口 (`PUT /api/trend-crawler/interest`) は全部をまとめて受け、画面が元の組に 1 つを混ぜて送っている (`web/app.js` の savePrefs)。",
+    "input": {
+      "genre": "=general|youth|news|stock|tech|ai|gadget|game|anime|manga|novel|book|music|celebrity|entertainment|fashion|drink|packaged_food|food|restaurant|meme|app|life|global",
+      "weight": "=0|0.5|1|2|3"
+    },
+    "output": { "genreWeights": { "*": "number" }, "keywords": ["text"] },
+    "errors": [
+      "invalid interest prefs",
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "ログインをやり直してください",
+      "本人の操作を確認できません。ログインをやり直してください",
+      "別のサイトからの要求は受け付けません",
+      "ログインすると自分の好みを記録できます",
+      "同じサイトの JSON 要求だけを受け付けます"
+    ]
+  },
+  "interest.set-words": {
+    "level": "write",
+    "about": "気になる言葉を置き換える",
+    "route": "PUT /api/trend-crawler/interest/keywords",
+    "why": "今の口は言葉の並びを受け、読点で分けるのは画面がしている (`web/app.js` の keywordsIn)。1 つの文を受けて、サービスの側で分ける。50 個まで、1 つ 40 文字まで。",
+    "input": { "words": "text:800" },
+    "output": { "genreWeights": { "*": "number" }, "keywords": ["text"] },
+    "errors": [
+      "invalid interest prefs",
+      "この端末か公開 URL からだけ開けます",
+      "Cloudflare Access のログインが必要です",
+      "ログインをやり直してください",
+      "本人の操作を確認できません。ログインをやり直してください",
+      "別のサイトからの要求は受け付けません",
+      "ログインすると自分の好みを記録できます",
+      "同じサイトの JSON 要求だけを受け付けます"
+    ]
+  }
+}

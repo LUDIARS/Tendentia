@@ -1,0 +1,22 @@
+{
+  "format": "ludiars-ui/1",
+  "kind": "scene",
+  "name": "outlook",
+  "title": "見通し",
+  "own": true,
+  "about": "話題がこれから残るかどうかの見込みです。Tendentia を動かしている端末だけで見られます。",
+  "needs": [{ "part": "outlook-topics", "why": "どの話題が残りそうかを、広がりの大きい順に見ます。" }],
+  "body": [
+    {
+      "type": "row",
+      "body": [
+        { "type": "link", "label": "話題の見込み", "go": "outlook" },
+        { "type": "link", "label": "当たり方", "go": "outlook-scores" },
+        { "type": "link", "label": "年代と人の数", "go": "audience" },
+        { "type": "link", "label": "AI に頼む仕事", "go": "research" },
+        { "type": "link", "label": "X から取る量", "go": "x-settings" }
+      ]
+    },
+    { "type": "part", "part": "outlook-topics", "on": { "open": { "go": "outlook-topic", "with": { "key": "{$event.key}" } } } }
+  ]
+}
